@@ -180,6 +180,7 @@ def normalize(text):
     t = str(text).lower().replace('ё', 'е')
     t = re.sub(r'(\d+)\s*(gb|гб)\b', r'\1gb', t)
     t = re.sub(r'(\d+)\s*(tb|тб)\b', r'\1tb', t)
+    t = re.sub(r'(\d+)\s*(mm|мм)\b', r'\1mm', t)
     return re.sub(r'[^a-zа-я0-9]+', ' ', t).strip()
 
 
@@ -189,11 +190,15 @@ def matches(name, keywords, exclude=()):
     keywords - слова, которые обязаны быть (['galaxy', 'a57', '256']);
     exclude - слова, которых быть не должно (для iPhone 17: ['pro', 'max', 'air']).
     Число совпадает и с единицей измерения: '256' == '256gb'.
+    Подчеркивание означает, что слово пишут и слитно, и раздельно: 'fold_8' == 'Fold8' == 'Fold 8'.
     """
     tokens = normalize(name).split()
+    text = ' %s ' % ' '.join(tokens)
 
     def has(k):
         k = normalize(k)
+        if ' ' in k:
+            return ' %s ' % k in text or k.replace(' ', '') in tokens
         return any(t == k or (t.startswith(k) and t[len(k):] in ('gb', 'tb'))
                    for t in tokens)
 

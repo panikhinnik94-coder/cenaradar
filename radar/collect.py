@@ -15,16 +15,19 @@ SUSPICIOUS_DROP = 0.45      # новая цена ниже 45 % прежней: 
 SUSPICIOUS_RISE = 2.2
 
 
-def plan(con, only=None):
-    """Какие карточки проверять: {магазин: [предложение, ...]}."""
+def plan(con, only=None, home=False):
+    """Какие карточки проверять: {магазин: [предложение, ...]}.
+
+    Некоторые магазины отвечают домашнему интернету, но не серверам GitHub. У них статус home,
+    и без прямой просьбы (home или only) сборщик их не трогает."""
     words = {}
     for r in con.execute('SELECT product_id, word, kind FROM match_words'):
         words.setdefault(r['product_id'], {'must': [], 'never': []})[r['kind']].append(r['word'])
     result = {}
     for r in con.execute("SELECT o.id, o.product_id, o.shop_id, o.url FROM offers o "
                          "JOIN products p ON p.id = o.product_id JOIN shops s ON s.id = o.shop_id "
-                         "WHERE o.active = 1 AND p.active = 1 AND s.status = 'active' "
-                         "ORDER BY o.shop_id, o.product_id"):
+                         "WHERE o.active = 1 AND p.active = 1 AND (s.status = ? OR (? AND s.status <> 'unsupported')) "
+                         "ORDER BY o.shop_id, o.product_id", ('home' if home else 'active', bool(only))):
         if only and r['shop_id'] not in only:
             continue
         w = words.get(r['product_id'], {'must': [], 'never': []})
@@ -106,9 +109,9 @@ def save_failure(con, run_id, offer_id, at, status, detail):
     con.execute('INSERT OR REPLACE INTO run_errors VALUES (?,?,?,?)', (run_id, offer_id, status, detail))
 
 
-def collect(con, only=None, source='manual', make_fetcher=Fetcher, clock=db.now, log=print):
+def collect(con, only=None, source='manual', make_fetcher=Fetcher, clock=db.now, log=print, home=False):
     """Полный обход. Возвращает итоги запуска."""
-    tasks = plan(con, only)
+    tasks = plan(con, only, home)
     run_id = start_run(con, source, clock())
     con.commit()
     results = queue.Queue()

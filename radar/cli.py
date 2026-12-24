@@ -20,7 +20,7 @@ import json
 import os
 import sys
 
-from . import __version__, catalog, collect, db, discover, notify, probe, rates, site
+from . import __version__, catalog, collect, db, details, discover, notify, probe, rates, site
 from .fetcher import Fetcher
 
 ROOT = site.ROOT
@@ -72,7 +72,7 @@ def cmd_check(args):
 
 def cmd_collect(args):
     con = open_db(args)
-    totals = collect.collect(con, args.shop, args.source,
+    totals = collect.collect(con, args.shop, args.source, home=args.home,
                              make_fetcher=lambda: Fetcher(user_agent(), args.delay))
     print('Проверено %(checked)d, получено цен %(ok)d, изменилось %(changed)d, без цены %(failed)d' % totals)
     return 0 if totals['ok'] or not totals['checked'] else 1
@@ -90,7 +90,8 @@ def cmd_rates(args):
 
 def cmd_discover(args):
     return discover.run(path('config', 'catalog.json'), load_catalog(), path('config', 'wanted.json'),
-                        lambda: discover.MapFetcher(user_agent(), args.delay), args.shop, args.product)
+                        lambda: discover.MapFetcher(user_agent(), args.delay), args.shop, args.product,
+                        dump=args.dump, today=db.now()[:10])
 
 
 def cmd_probe(args):
@@ -147,7 +148,9 @@ def main(argv=None):
     parser.add_argument('command', choices=sorted(n[4:] for n in globals() if n.startswith('cmd_')))
     parser.add_argument('--db', default=path('data', 'radar.db'), help='файл базы данных')
     parser.add_argument('--shop', action='append', help='только этот магазин (можно указать несколько раз)')
+    parser.add_argument('--home', action='store_true', help='обойти магазины, которые не отвечают серверам GitHub')
     parser.add_argument('--product', action='append', help='только этот товар')
+    parser.add_argument('--dump', help='куда записать все, что нашла команда discover')
     parser.add_argument('--url', action='append', help='адрес магазина или карточки для команды probe')
     parser.add_argument('--source', default='manual', help='откуда запущен сбор, попадает в журнал')
     parser.add_argument('--delay', type=float, default=3.0, help='пауза между запросами к одному сайту, с')

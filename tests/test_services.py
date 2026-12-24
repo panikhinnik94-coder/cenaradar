@@ -85,8 +85,8 @@ class Discover(unittest.TestCase):
         with web_server(answer) as (base, seen), tempfile.TemporaryDirectory() as folder:
             self.base = base
             data = small_catalog(base, {'b': 'https://shop-b.kz/p/a57'})
-            data['shops'][1]['status'] = 'paused'
-            discover.CARD['a'] = '/p/'
+            data['shops'][1]['status'] = 'home'
+            data['shops'][0]['card'] = '^/p/'
             path = os.path.join(folder, 'catalog.json')
             discover.run(path, data, os.path.join(folder, 'no.json'),
                          lambda: discover.MapFetcher('TestBot/1.0', 0.0, sleep=lambda s: None), log=lambda *a: None)

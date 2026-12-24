@@ -124,10 +124,10 @@ RULES = [
 ]
 
 
-def specs(page, wanted):
-    """Характеристики каталога, которые удалось прочитать на карточке: {id: значение}."""
+def read_specs(found_pairs, wanted):
+    """Характеристики каталога, которые удалось понять: {id: значение}."""
     found = {}
-    for title, value in pairs(page):
+    for title, value in found_pairs:
         low = title.lower()
         for spec, need, avoid, read in RULES:
             if spec in found or spec not in wanted or not re.search(need, low) or (avoid and re.search(avoid, low)):
