@@ -32,6 +32,15 @@
     }).sort((a, b) => (b.inStock > 0) - (a.inStock > 0) || (a.over === null ? 1e9 : a.over) - (b.over === null ? 1e9 : b.over) || b.best - a.best);
   };
 
+  /** Два магазина лицом к лицу: модели, которые сейчас есть в обоих. */
+  CR.duel = (D, a, b, category) => {
+    const at = (p, shop) => D.offers[p.id].find((o) => o.shop === shop && o.fresh && o.av === 'in_stock' && o.price > 0);
+    const rows = pickProducts(D, category).map((p) => ({ p, a: at(p, a), b: at(p, b) })).filter((r) => r.a && r.b)
+      .map((r) => Object.assign(r, { diff: r.b.price - r.a.price })).sort((x, y) => Math.abs(y.diff) - Math.abs(x.diff));
+    const count = (sign) => rows.filter((r) => Math.sign(r.diff) === sign).length;
+    return { rows, a: count(1), b: count(-1), same: count(0), sumA: CR.sum(rows.map((r) => r.a.price)), sumB: CR.sum(rows.map((r) => r.b.price)) };
+  };
+
   /** На сколько процентов цена каждого магазина выше лучшей: для тепловой карты. */
   CR.heat = (D, category) => {
     const shops = D.shops.filter((s) => s.status !== 'unsupported');

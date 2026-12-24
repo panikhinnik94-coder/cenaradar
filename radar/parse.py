@@ -176,8 +176,14 @@ def extract(page, shop_id=None):
 
 
 # ---- Проверка, что страница соответствует нужной модели ----
+# Чехлы и ремешки называются так же, как сама техника, а «SN:...» магазины пишут у уцененных вещей
+NOT_GOODS = ('чехол', 'ремешок', 'пленка', 'накладка', 'кабель', 'держатель', 'переходник', 'амбушюры', 'муляж', 'уцененный',
+             'уценка', 'sn')
+
+
 def normalize(text):
     t = str(text).lower().replace('ё', 'е')
+    t = re.sub(r'(?<=[a-z0-9])\+(?![a-zа-я0-9])', ' plus', t)          # Galaxy S26+ и Galaxy S26 - разные модели
     t = re.sub(r'(\d+)\s*(gb|гб)\b', r'\1gb', t)
     t = re.sub(r'(\d+)\s*(tb|тб)\b', r'\1tb', t)
     t = re.sub(r'(\d+)\s*(mm|мм)\b', r'\1mm', t)
@@ -202,4 +208,5 @@ def matches(name, keywords, exclude=()):
         return any(t == k or (t.startswith(k) and t[len(k):] in ('gb', 'tb'))
                    for t in tokens)
 
-    return all(has(k) for k in keywords) and not any(has(k) for k in exclude)
+    extra = [k for k in NOT_GOODS if k not in keywords]
+    return all(has(k) for k in keywords) and not any(has(k) for k in list(exclude) + extra)

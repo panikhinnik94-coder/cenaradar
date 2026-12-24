@@ -41,14 +41,13 @@ const check = async () => {
   const data = await (await fetch('data/data.json', { cache: 'no-store' })).json();
   const D = CR.dataset(data), profile = CR.cleanProfile(rec.data), fresh = CR.findAlerts(D, profile);
   if (!fresh.length) return;
-  profile.inbox = fresh.map((m) => Object.assign({ read: false }, m)).concat(profile.inbox).slice(0, 100);
-  profile.alertsAt = D.now;
+  CR.receive(D, profile, fresh);
   await ask(db, 'profiles', 'readwrite', (s) => s.put(Object.assign({}, rec, { data: profile, updated: Date.now() })));
   const page = (pid) => new URL((words.lang === 'ru' ? '' : words.lang + '/') + (pid ? 'p/' + pid + '.html' : 'watch.html#inbox'), registration.scope).href;
   if (fresh.length > 3) return registration.showNotification(words.name, { body: words.many, icon: 'assets/img/icon-192.png', data: { url: page() } });
   await Promise.all(fresh.map((m) => {
-    const vars = { title: (D.product[m.product] || {}).title, shop: D.shop[m.shop] ? (words.lang === 'ru' && D.shop[m.shop].name_in) || D.shop[m.shop].name : '', price: money(m.price), was: m.was ? money(m.was) : '' };
-    return registration.showNotification(words.name, { body: words[m.kind].replace(/\{(\w+)\}/g, (x, k) => vars[k] || ''), tag: m.id, icon: 'assets/img/icon-192.png', data: { url: page(m.product) } });
+    const vars = { title: (D.product[m.product] || {}).title, shop: D.shop[m.shop] ? (words.lang === 'ru' && D.shop[m.shop].name_in) || D.shop[m.shop].name : '', price: money(m.price), was: m.was ? money(m.was) : '', search: m.search || '' };
+    return registration.showNotification(words.name, { body: (words[m.kind] || words.many).replace(/\{(\w+)\}/g, (x, k) => vars[k] || ''), tag: m.id, icon: 'assets/img/icon-192.png', data: { url: page(m.product) } });
   }));
 };
 self.addEventListener('periodicsync', (e) => { if (e.tag === 'prices') e.waitUntil(check()); });

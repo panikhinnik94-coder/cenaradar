@@ -2,7 +2,7 @@
 CR.page((D) => {
   'use strict';
   const html = CR.html, q = CR.query(), f = { category: q.c || '', days: q.days === undefined ? 0 : +q.days };
-  let all = false;
+  let all = false, allDisc = false;
   CR.put('#category', CR.options([['', CR.t('f.anycat')]].concat(D.raw.categories.map((c) => [c.id, CR.name(c)])), f.category));
   CR.put('#period', CR.options([0, 180, 90, 30].map((d) => [d, CR.t('period.' + d)]), f.days));
   const color = (id) => CR.seriesColor(D.shop[id].index);
@@ -32,10 +32,11 @@ CR.page((D) => {
     const b = CR.$('#heat-all'); if (b) b.onclick = () => { all = true; heat(); };
   };
   const discounts = () => {
-    const d = CR.discountBoard(D, f.category);
+    const d = CR.discountBoard(D, f.category), shown = allDisc || d.list.length < 20 ? d.list : d.list.slice(0, 15);
     CR.$('#disc-text').textContent = d.list.length ? CR.t(d.seen ? 'a.disc.text' : 'a.disc.text0', { n: d.list.length, m: d.seen }) : CR.t('a.disc.none');
-    CR.put('#disc', d.list.length ? html`<div class="sheet flush"><div class="scroll"><table class="table"><thead><tr><th>${CR.t('table.product')}</th><th>${CR.t('table.shop')}</th><th class="r">${CR.t('table.price')}</th><th class="r">${CR.t('a.disc.old')}</th><th class="r">${CR.t('a.disc.claim')}</th><th>${CR.t('a.disc.check')}</th><th>${CR.t('a.disc.market')}</th></tr></thead><tbody>${d.list.slice(0, 60).map(({ offer: o, check: c }) => html`<tr><td><a href="${CR.productUrl(o.product)}#discounts">${CR.title(D.product[o.product])}</a></td><td>${D.shop[o.shop].name}</td><td class="r num"><b>${CR.money(o.price)}</b></td><td class="r num">${CR.money(c.old)}</td><td class="r num">${CR.pct(-c.claimed)}</td>
-      <td><span class="state ${c.seen ? 'ok' : 'warn'}">${c.seen ? CR.t('a.disc.yes', { d: CR.date(c.seen.from, 'short') }) : CR.t('a.disc.no')}</span></td><td class="num">${c.market ? (c.market > o.price ? CR.t('a.disc.cheaper', { v: CR.money(c.market - o.price) }) : c.market < o.price ? CR.t('a.disc.dearer', { v: CR.money(o.price - c.market) }) : CR.t('label.same')) : ''}</td></tr>`)}</tbody></table></div></div>` : '');
+    CR.put('#disc', d.list.length ? html`<div class="sheet flush"><div class="scroll"><table class="table"><thead><tr><th>${CR.t('table.product')}</th><th>${CR.t('table.shop')}</th><th class="r">${CR.t('table.price')}</th><th class="r">${CR.t('a.disc.old')}</th><th class="r">${CR.t('a.disc.claim')}</th><th>${CR.t('a.disc.check')}</th><th>${CR.t('a.disc.market')}</th></tr></thead><tbody>${shown.map(({ offer: o, check: c }) => html`<tr><td><a href="${CR.productUrl(o.product)}#discounts">${CR.title(D.product[o.product])}</a></td><td>${D.shop[o.shop].name}</td><td class="r num"><b>${CR.money(o.price)}</b></td><td class="r num">${CR.money(c.old)}</td><td class="r num">${CR.pct(-c.claimed)}</td>
+      <td><span class="state ${c.seen ? 'ok' : 'warn'}">${c.seen ? CR.t('a.disc.yes', { d: CR.date(c.seen.from, 'short') }) : CR.t('a.disc.no')}</span></td><td class="num">${c.market ? (c.market > o.price ? CR.t('a.disc.cheaper', { v: CR.money(c.market - o.price) }) : c.market < o.price ? CR.t('a.disc.dearer', { v: CR.money(o.price - c.market) }) : CR.t('label.same')) : ''}</td></tr>`)}</tbody></table></div></div>${shown.length < d.list.length ? html`<p class="center"><button type="button" class="btn line" id="disc-all">${CR.t('a.disc.all', { n: d.list.length })}</button></p>` : ''}` : '');
+    const b = CR.$('#disc-all'); if (b) b.onclick = () => { allDisc = true; discounts(); };
   };
   const show = () => {
     CR.setQuery({ c: f.category, days: f.days || '' });

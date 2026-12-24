@@ -85,3 +85,21 @@ p.partial = Части характеристик на карточках нет
 p.nodata = нет данных | дерек жоқ | no data
 p.first = Лучше всего подходит | Ең қолайлысы | Best match
 p.compare = Сравнить первые три | Алғашқы үшеуін салыстыру | Compare the top three
+
+# Набор под бюджет
+kit.title = Набор техники под общий бюджет | Ортақ бюджетке техника жинағы | A kit of electronics within one budget
+kit.desc = Отметьте, что нужно купить, и назовите общую сумму. Сайт подберет сочетание моделей с лучшими характеристиками за эти деньги. | Не сатып алу керегін белгілеп, жалпы соманы айтыңыз. Сайт осы ақшаға сипаттамасы ең жақсы модельдер тіркесімін табады. | Tick what you need and set one total. The site finds the combination with the best specs for that money.
+kit.h1 = Набор под бюджет | Бюджетке жинақ | Kit within a budget
+kit.lead = Отметьте, что нужно купить, и назовите общую сумму. Сайт сравнит сочетания моделей по характеристикам и лучшим ценам. | Не сатып алу керегін белгілеп, жалпы соманы айтыңыз. Сайт модельдер тіркесімін сипаттамасы мен ең төмен бағасы бойынша салыстырады. | Tick what you need and set one total. The site compares combinations of models by specs and best prices.
+kit.what = Что входит в набор | Жинаққа не кіреді | What goes into the kit
+kit.budget = Бюджет на все | Барлығына бюджет | Budget for everything
+kit.best = Лучшие характеристики | Ең жақсы сипаттама | Best specs
+kit.middle = Золотая середина | Алтын орта | The sweet spot
+kit.cheap = Самый дешевый | Ең арзаны | The cheapest
+kit.only = Набор за эти деньги | Осы ақшаға жинақ | The kit for this money
+kit.left = остается {v} | {v} қалады | {v} left
+kit.exact = весь бюджет | бүкіл бюджет | the whole budget
+kit.take = Положить в корзину | Себетке салу | Put into the basket
+kit.taken = Набор в корзине | Жинақ себетте | The kit is in the basket
+kit.none = Отметьте хотя бы одну категорию. | Кемінде бір санатты белгілеңіз. | Tick at least one category.
+kit.nobrand = У выбранных брендов нет моделей в наличии: {v}. | Таңдалған брендтерде қоймада жоқ: {v}. | The chosen brands have nothing in stock: {v}.

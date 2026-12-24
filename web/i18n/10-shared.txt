@@ -24,7 +24,8 @@ event.new = Появился в {shop} | {shop} дүкенінде пайда б
 alert.hit = {title}: цена опустилась до {price}, это не выше вашей | {title}: баға {price} дейін түсті, бұл сіздің бағаңыздан жоғары емес | {title}: the price is down to {price}, at or below yours
 alert.price_down = {title}: в {shop} теперь {price} вместо {was} | {title}: {shop} дүкенінде енді {was} орнына {price} | {title}: now {price} instead of {was} at {shop}
 alert.in_stock = {title}: снова в наличии в {shop} за {price} | {title}: {shop} дүкенінде қайта бар, бағасы {price} | {title}: back in stock at {shop} for {price}
-alert.many = По отслеживаемым товарам {n:alert} | Бақылаудағы тауарлар бойынша {n:alert} | {n:alert} about watched products
+alert.search = Под поиск «{search}» подошла модель {title}: {price} в {shop} | «{search}» іздеуіне {title} моделі сәйкес келді: {shop} дүкенінде {price} | {title} now matches your search “{search}”: {price} at {shop}
+alert.many = Новых сообщений о ценах: {n:alert} | Баға туралы жаңа хабарлар: {n:alert} | {n:alert} about prices
 alert.many.short = Есть новости по отслеживаемым товарам | Бақылаудағы тауарлар бойынша жаңалық бар | There is news about watched products
 
 lock.title = Профиль закрыт паролем | Профиль құпиясөзбен жабылған | The profile is locked

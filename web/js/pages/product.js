@@ -24,7 +24,7 @@ CR.page((D) => {
   const verdict = () => {
     const v = CR.verdict(D, id, 180);
     if (v.level === 'none') return '';
-    return html`<section class="sheet verdict-box"><h2>${CR.t('verdict.h')}</h2><p class="verdict ${v.level}">${CR.t('verdict.' + v.level, { v: share(v.cheaperShare || 0), n: v.days, m: v.checks })}</p>${v.max > v.min ? html`<p class="soft small">${CR.t('verdict.range', { a: CR.money(v.min), b: CR.money(v.max) })}</p>` : ''}</section>`;
+    return html`<section class="sheet verdict-box"><h2>${CR.t('verdict.h')}</h2><p class="verdict ${v.level}">${CR.t('verdict.' + v.level, { v: share(v.cheaperShare || 0), n: v.days, m: v.checks })}</p>${v.max > v.min ? html`<p class="soft small">${CR.t('verdict.range', { a: CR.money(v.min), b: CR.money(v.max) })}</p>` : ''}<div class="seen"><label for="seen-price">${CR.t('seen.label')}</label><input id="seen-price" inputmode="numeric" autocomplete="off" placeholder="${CR.num(Math.round(s.best.price * 1.03 / 1000) * 1000)}"><output for="seen-price" id="seen-answer"></output></div></section>`;
   };
   const offerRow = (o) => {
     const best = s.pool.includes(o) && o.price === s.min, failed = o.status !== 'ok' && o.status !== 'new';
@@ -83,6 +83,15 @@ CR.page((D) => {
     const src = CR.absolute(CR.link('widget.html', { id })), code = '<iframe src="' + src + '" width="320" height="190" style="border:0" loading="lazy" title="' + title.replace(/"/g, '&quot;') + '"></iframe>';
     CR.dialog(CR.t('widget.h'), html`<p>${CR.t('widget.text')}</p><iframe class="widget-view" src="${src}" width="320" height="190" title="${title}"></iframe><label class="field"><span>${CR.t('widget.code')}</span><textarea class="code" rows="4" readonly>${code}</textarea></label><div class="dlg-foot"><button type="button" class="btn" data-copy>${CR.icon('copy')}${CR.t('do.copy')}</button></div>`, (d) => { CR.$('[data-copy]', d).onclick = () => CR.copy(code); });
   };
+
+  // ---- Цена из другого места ----
+  if (CR.$('#seen-price')) {
+    CR.$('#seen-price').oninput = (e) => {
+      const v = parseInt(e.target.value.replace(/\D/g, ''), 10) || 0, gap = v - s.best.price, low = CR.verdict(D, id, 3650).min;
+      CR.$('#seen-answer').textContent = v < 1000 ? '' : gap > 0 ? CR.t('seen.more', { v: CR.money(gap), p: CR.money(s.best.price), where: CR.whereBest(D, s) })
+        : !gap ? CR.t('seen.same', { where: CR.whereBest(D, s) }) : CR.t('seen.less', { v: CR.money(-gap) }) + (v < low ? ' ' + CR.t('seen.lowest') : '');
+    };
+  }
 
   // ---- График ----
   const h = D.history[id] || {}, firsts = Object.values(h).map((l) => l[0].from), span = firsts.length ? (D.now - Math.min(...firsts)) / CR.DAY : 0;

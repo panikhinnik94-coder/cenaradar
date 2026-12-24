@@ -2,25 +2,14 @@
 CR.page((D) => {
   'use strict';
   const html = CR.html, S = CR.store, SORTS = ['save', 'cheap', 'dear', 'drop', 'new', 'name'];
-  const list = (v) => (v ? v.split(',') : []);
-  const read = () => {
-    const q = CR.query(), specs = {};
-    Object.keys(q).filter((k) => k.startsWith('s.')).forEach((k) => { specs[k.slice(2)] = list(q[k]).map((v) => (isNaN(v) ? v : +v)); });
-    return { q: q.q || '', category: q.c || '', brands: list(q.b), shops: list(q.shop), stock: !!q.stock, deal: !!q.deal, drop: !!q.drop, fav: !!q.fav,
-      min: +q.min || '', max: +q.max || '', sort: q.sort || '', specs };
-  };
+  const read = () => CR.readFilter(location.search);
   let f = read(), limit = 60, rows = [];
   const write = () => {
     const q = { q: f.q, c: f.category, b: f.brands.join(','), shop: f.shops.join(','), stock: f.stock, deal: f.deal, drop: f.drop, fav: f.fav, min: f.min, max: f.max, sort: f.sort };
     Object.entries(f.specs).forEach(([k, v]) => { q['s.' + k] = v.join(','); });
     CR.setQuery(q);
   };
-  const select = (extra) => {
-    const g = Object.assign({}, f, extra);
-    let out = CR.catalog(D, { q: g.q, category: g.category, brands: g.brands, shops: g.shops, stock: g.stock, deal: g.deal, drop: g.drop ? 7 : 0, min: +g.min || 0, max: +g.max || 0, specs: g.specs, sort: g.sort || (g.q ? '' : 'save') });
-    if (g.fav) out = out.filter((r) => S.data.favorites[r.p.id]);
-    return out;
-  };
+  const select = (extra) => CR.filtered(D, Object.assign({}, f, extra), S.data.favorites);
   const count = (extra) => select(extra).length;
 
   const cats = () => CR.put('#cats', html`${[{ id: '' }].concat(D.raw.categories).map((c) => html`<a class="chip" href="${CR.link('catalog.html', { c: c.id })}" data-cat="${c.id}" data-key="cat-${c.id}" aria-current="${f.category === c.id ? 'true' : 'false'}">${c.id ? CR.name(c) : CR.t('cat.all')} <span class="soft">${D.products.filter((p) => !c.id || p.category === c.id).length}</span></a>`)}`);
@@ -97,9 +86,13 @@ CR.page((D) => {
   CR.$('#csv').onclick = () => CR.download('cenaradar-catalog.csv', CR.csv([CR.t('table.product'), CR.t('cat.best'), CR.t('cat.where'), CR.t('table.spread')], rows.map(({ p, s }) => [CR.title(p), s.best ? s.best.price : '', CR.shopNames(D, s.tied), s.spread])), 'text/csv;charset=utf-8');
   CR.$('#save').onclick = () => {
     const name = [f.category ? CR.name(D.raw.categories.find((c) => c.id === f.category)) : '', f.q, f.brands.join(', '), f.max ? CR.t('cat.price.max') + ' ' + CR.money(f.max) : ''].filter(Boolean).join(', ') || CR.t('cat.h1');
-    CR.dialog(CR.t('cat.save'), html`<form class="stack"><p>${CR.t('cat.save.text')}</p><label class="field"><span>${CR.t('cat.save.name')}</span><input maxlength="80" required value="${name}" autofocus></label><div class="dlg-foot"><button class="btn">${CR.t('do.save')}</button></div></form>`, (d, close) => {
-      CR.$('form', d).onsubmit = (e) => { e.preventDefault(); close(CR.$('input', d).value.trim()); };
-    }).then((v) => { if (v && S.update((d) => { d.searches = d.searches.filter((s) => s.name !== v).concat({ name: v, query: location.search }); }, 'searches')) CR.toast(CR.t('cat.saved')); });
+    CR.dialog(CR.t('cat.save'), html`<form class="stack"><p>${CR.t('cat.save.text')}</p><label class="field"><span>${CR.t('cat.save.name')}</span><input maxlength="80" required value="${name}" autofocus></label><label class="check"><input type="checkbox" id="save-notify" checked>${CR.t('cat.save.notify')}</label><div class="dlg-foot"><button class="btn">${CR.t('do.save')}</button></div></form>`, (d, close) => {
+      CR.$('form', d).onsubmit = (e) => { e.preventDefault(); close({ name: CR.$('input', d).value.trim(), notify: CR.$('#save-notify', d).checked }); };
+    }).then((v) => {
+      if (!v || !v.name) return;
+      const search = { name: v.name, query: location.search, notify: v.notify, known: v.notify ? rows.map((r) => r.p.id) : null };
+      if (S.update((d) => { d.searches = d.searches.filter((s) => s.name !== v.name).concat(search); }, 'searches')) CR.toast(CR.t('cat.saved'));
+    });
   };
   window.addEventListener('popstate', () => { f = read(); CR.$('#q').value = f.q; update(); });
   S.on((why) => { if (['favorites', 'switch', 'unlock', 'lock', 'sync'].includes(why) && (f.fav || why !== 'favorites')) update(); });

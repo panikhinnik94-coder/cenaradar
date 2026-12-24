@@ -76,6 +76,13 @@ class Matching(unittest.TestCase):
         self.assertFalse(parse.matches('Samsung Galaxy Z Fold7 256GB 8', ['galaxy', 'fold_8', '256']))
         self.assertTrue(parse.matches('Apple Watch Series 12, 46 мм', ['watch', '12', '46mm']))
 
+    def test_similar_names_are_not_mixed_up(self):
+        self.assertFalse(parse.matches('Смартфон Samsung Galaxy S26+, 12 GB, 512 GB', ['galaxy', 's26', '512'], ['plus']))
+        self.assertTrue(parse.matches('Смартфон Huawei Pura 90s Pro, 12+512GB', ['pura', '90s', 'pro', '512']))
+        self.assertFalse(parse.matches('RHINOSHIELD Защитный чехол для AirPods 4', ['airpods', '4']))
+        self.assertFalse(parse.matches('Колонка портативная JBL GO 4, Red (SN:TL1591-LO0151396)', ['jbl', 'go', '4']))
+        self.assertTrue(parse.matches('Чехол для AirPods 4', ['чехол', 'airpods', '4']))
+
     def test_neighbour_models(self):
         for name in ('Смартфон Apple iPhone 17e 8/256GB', 'Смартфон Apple iPhone 17 Pro 12/256GB',
                      'Смартфон Apple iPhone 17 8/512GB', 'Чехол для Apple iPhone 16 256GB'):

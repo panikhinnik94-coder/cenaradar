@@ -1,7 +1,7 @@
 /* Логика сайта: node --test web/tests/*.test.js */
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('fs'), path = require('path');
-const { CR, offer, make } = require('./helpers.js');
+const { CR, offer, product, make } = require('./helpers.js');
 const eq = assert.deepEqual;
 
 test('формы слова при числе', () => {
@@ -103,6 +103,27 @@ test('подбор: важность качеств меняет порядок'
   eq(CR.qualities(D, 'tv'), []);
 });
 
+test('набор под общий бюджет', () => {
+  const D = make([offer('x', 'a', 600000), offer('y', 'a', 300000), offer('z', 'b', 250000), offer('w', 'a', 50000), offer('v', 'b', 90000)], {}, {
+    products: make([]).products.concat([product('w', 'Наушники 1', 'Apple', { category: 'headphones', specs: { weight: 60 } }), product('v', 'Наушники 2', 'Sony', { category: 'headphones', specs: { weight: 40 } })]) });
+  const kit = (max, brands) => CR.kit(D, { categories: ['smartphone', 'headphones'], max, brands });
+  assert.equal(kit(200000).min, 300000);
+  eq(kit(200000).sets, []);
+  const all = kit(1000000), names = (s) => s.items.map((i) => i.p.id);
+  eq(names(all.sets[0]), ['z', 'w']);                                   // первый набор самый дешевый
+  all.sets.forEach((s, i) => { if (i) assert.ok(s.total > all.sets[i - 1].total && s.score > all.sets[i - 1].score); });
+  assert.ok(kit(400000).sets.every((s) => s.total <= 400000));
+  eq(kit(1000000, ['Samsung']).empty, ['headphones']);
+  const kinds = CR.kitChoices(all.sets).map((c) => c.kind);
+  eq([kinds[0], kinds[kinds.length - 1]], ['best', 'cheap']);
+  eq(CR.kitChoices([]), []);
+});
+test('два магазина лицом к лицу', () => {
+  const D = make([offer('x', 'a', 600000), offer('x', 'b', 660000), offer('y', 'a', 300000), offer('y', 'b', 270000), offer('z', 'a', 200000), offer('z', 'b', 210000, { av: 'out_of_stock' })]), d = CR.duel(D, 'a', 'b');
+  eq(d.rows.map((r) => [r.p.id, r.diff]), [['x', 60000], ['y', -30000]]);
+  eq([d.a, d.b, d.same, d.sumA, d.sumB], [1, 1, 0, 900000, 930000]);
+  eq(CR.duel(D, 'a', 'c').rows, []);
+});
 test('рейтинг магазинов и карта цен', () => {
   const D = make([offer('x', 'a', 600000), offer('x', 'b', 660000), offer('y', 'a', 300000), offer('y', 'b', 270000)]), board = CR.shopBoard(D);
   eq(board.filter((b) => b.inStock).map((b) => [b.shop.id, b.over, b.best]), [['b', 5, 1], ['a', 5.6, 1]]);
@@ -121,6 +142,17 @@ test('уведомления приходят один раз', () => {
   eq(first.map((m) => m.kind).sort(), ['hit', 'price_down']);
   me.inbox = first;
   eq(CR.findAlerts(D, me), []);
+});
+test('сохраненный поиск сообщает о новых моделях один раз', () => {
+  const D = make([offer('y', 'a', 300000), offer('z', 'b', 250000)]);
+  const me = CR.cleanProfile({ searches: [{ name: 'Samsung до 300 000', query: '?b=Samsung&max=300000', notify: true, known: ['y'] }, { name: 'Без уведомлений', query: '?b=Samsung' }, { name: 'Перенесен', query: '?b=Samsung', notify: true }] });
+  const fresh = CR.findAlerts(D, me);
+  eq(fresh.map((m) => [m.kind, m.product, m.price, m.search]), [['search', 'z', 250000, 'Samsung до 300 000']]);
+  CR.receive(D, me, fresh);
+  eq(me.searches.map((s) => s.known), [['y', 'z'], null, ['z', 'y']]);  // перенесенный поиск сначала запоминает, что уже есть
+  me.inbox = [];                                                        // ящик очистили, а повторять все равно не нужно
+  eq(CR.findAlerts(D, me), []);
+  eq(CR.readFilter('?c=tv&b=LG,Sony&s.screen=55&max=300000').specs, { screen: [55] });
 });
 test('данные прежней версии и мусор не ломают профиль', () => {
   const p = CR.cleanProfile({ watch: { x: 500000, y: -1, z: { target: '1e5' } }, basket: { x: '2', y: 0 }, compare: [1, 'x'], purchases: [{ id: 1, product: 'x', price: 5 }, null] });

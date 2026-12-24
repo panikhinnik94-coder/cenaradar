@@ -53,6 +53,7 @@ cat.view.table = Таблица | Кесте | Table
 cat.save = Сохранить поиск | Іздеуді сақтау | Save this search
 cat.save.name = Название | Атауы | Name
 cat.save.text = Сохраненный поиск появится в личном кабинете вместе со всеми фильтрами. | Сақталған іздеу барлық сүзгілерімен жеке кабинетте пайда болады. | The saved search appears in your account with all its filters.
+cat.save.notify = Сообщить, когда подойдет новая модель | Жаңа модель сәйкес келгенде хабарлау | Tell me when a new model matches
 cat.saved = Поиск сохранен | Іздеу сақталды | Search saved
 cat.csv = Скачать таблицу | Кестені жүктеу | Download table
 cat.clear = Сбросить все | Барлығын тазарту | Clear all

@@ -9,6 +9,7 @@ nav.home = Главная | Басты бет | Home
 nav.catalog = Каталог | Каталог | Catalogue
 nav.changes = Изменения цен | Баға өзгерістері | Price changes
 nav.pick = Подбор | Таңдау | Finder
+nav.kit = Набор под бюджет | Бюджетке жинақ | Kit within a budget
 nav.basket = Корзина | Себет | Basket
 nav.analytics = Аналитика | Аналитика | Analytics
 nav.compare = Сравнение моделей | Модельдерді салыстыру | Compare models

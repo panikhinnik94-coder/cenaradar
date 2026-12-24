@@ -44,6 +44,7 @@ buy.fell = подешевел на {v} | {v} арзандады | {v} cheaper no
 buy.deleted = Покупка удалена | Сатып алу жойылды | Purchase deleted
 
 find.saved.h = Сохраненные поиски | Сақталған іздеулер | Saved searches
+find.saved.tell = Сообщать о новых | Жаңалары туралы хабарлау | Tell me about new ones
 find.saved.none = Настройте фильтры в каталоге и нажмите «Сохранить поиск». | Каталогта сүзгілерді баптап, «Іздеуді сақтау» түймесін басыңыз. | Set filters in the catalogue and press “Save this search”.
 
 set.h = Настройки | Баптаулар | Settings

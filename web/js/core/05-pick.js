@@ -68,4 +68,34 @@
     });
     return out.sort((a, b) => b.score - a.score || a.s.best.price - b.s.best.price);
   };
+
+  /**
+   * Набор под общий бюджет: по одной модели из каждой категории. Складываем категории по очереди и каждый раз
+   * оставляем только те сочетания, для которых нет набора дешевле с такими же или лучшими характеристиками.
+   * sets идут от самого дешевого к лучшему по характеристикам, min - цена самого дешевого набора.
+   */
+  CR.kit = (D, opt) => {
+    const useful = (list, by) => list.sort((a, b) => by(a) - by(b) || b.score - a.score)
+      .filter(((top) => (x) => { const better = x.score > top + 1e-9; if (better) top = x.score; return better; })(-1));
+    const groups = opt.categories.map((category) => useful(CR.pick(D, { category, brands: opt.brands, weights: Object.fromEntries(CR.qualities(D, category).map((c) => [c, 1])), thrift: 0 })
+      .map((r) => ({ p: r.p, s: r.s, price: r.s.best.price, score: r.quality })), (x) => x.price));
+    const empty = opt.categories.filter((c, i) => !groups[i].length);
+    if (empty.length || !groups.length) return { empty, min: 0, max: 0, sets: [] };
+    let sets = [{ total: 0, score: 0, items: [] }];
+    groups.forEach((g, i) => {
+      const rest = CR.sum(groups.slice(i + 1).map((x) => x[0].price)), all = [];
+      sets.forEach((set) => g.forEach((x) => { const total = set.total + x.price; if (total + rest <= opt.max) all.push({ total, score: set.score + x.score, items: set.items.concat(x) }); }));
+      sets = useful(all, (x) => x.total);
+    });
+    return { empty, min: CR.sum(groups.map((g) => g[0].price)), max: CR.sum(groups.map((g) => g[g.length - 1].price)), sets };
+  };
+  /** Из всех наборов выбираем понятные: лучший, самый дешевый и золотую середину между ними. */
+  CR.kitChoices = (sets) => {
+    if (!sets.length) return [];
+    const a = sets[0], b = sets[sets.length - 1];
+    if (a === b) return [{ kind: 'best', set: b }];
+    const gain = (x) => (x.score - a.score) / (b.score - a.score) - (x.total - a.total) / (b.total - a.total);
+    const middle = sets.slice(1, -1).sort((x, y) => gain(y) - gain(x))[0];
+    return [{ kind: 'best', set: b }].concat(middle && gain(middle) > 0 ? { kind: 'middle', set: middle } : [], { kind: 'cheap', set: a });
+  };
 })(typeof window === 'undefined' ? globalThis : window);

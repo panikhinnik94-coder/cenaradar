@@ -20,7 +20,8 @@
 .event-price .small{display:block}
 @media (min-width:900px){.events.two{display:grid;grid-template-columns:1fr 1fr}.events.two .event{border-top:0}.events.two .event:nth-child(n+3){border-top:1px solid var(--rule)}.events.two .event:nth-child(even){border-left:1px solid var(--rule)}}
 @media (max-width:520px){.event{grid-template-columns:24px 1fr}.event-price{grid-column:2;text-align:left;display:flex;gap:4px 12px;flex-wrap:wrap}}
-.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));padding:0 1px 1px 0}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 1px 1px 0}
+@media (min-width:860px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cats li{border:1px solid var(--rule);margin:0 -1px -1px 0}
 .cats a{display:block;height:100%;padding:16px 18px;background:var(--paper);text-decoration:none}
 .cats a:hover{background:var(--sunk)}
@@ -361,3 +362,29 @@ body.bare main{padding:0}
 .widget .price{font-size:2.25rem;margin-top:4px}
 .widget .ruler{margin:8px 0 4px}
 .widget-view{display:block;border:0;max-width:100%}
+
+/* Набор под бюджет */
+.checks{display:grid;gap:2px}
+.checks .check{min-height:36px}
+.kits{display:grid;gap:18px}
+.kit header{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}
+.kit h2{font-size:1.75rem}
+.kit header .price{font-size:2.25rem;margin-right:12px}
+.kit ul{margin:14px 0 18px}
+.kit li{display:grid;gap:2px 20px;padding:12px 0;border-top:1px solid var(--rule)}
+.kit li>.soft{grid-column:1/-1}
+.kit-price{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
+@media (min-width:640px){.kit li{grid-template-columns:130px minmax(0,1fr) auto;align-items:baseline}.kit li>.soft{grid-column:auto}.kit-price{justify-content:flex-end}}
+
+/* Магазин против магазина */
+.duel-bar{display:flex;gap:2px;margin:16px 0 22px;font-size:.9375rem}
+.duel-bar span{flex:1 1 0;min-width:max-content;padding:9px 14px;background:var(--ink);color:var(--paper)}
+.duel-bar .second{text-align:right}
+.duel-bar .same{background:var(--sunk);color:var(--ink);text-align:center}
+#duel-result .center{margin-top:18px}
+
+/* Цена из другого места */
+.seen{display:grid;gap:8px 14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);align-items:center}
+.seen label{font-weight:600}
+.seen output:empty{display:none}
+@media (min-width:640px){.seen{grid-template-columns:auto 170px}.seen output{grid-column:1/-1}}

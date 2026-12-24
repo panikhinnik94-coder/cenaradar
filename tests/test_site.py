@@ -139,6 +139,12 @@ class Strings(unittest.TestCase):
         dead = [k for k in self.strings if "'%s'" % k not in text and '"%s"' % k not in text and '{{t %s}}' % k not in text and not any(k.startswith(p) for p in prefixes)]
         self.assertEqual(dead, [])
 
+    def test_used_icons_exist(self):
+        with open(os.path.join(site.WEB, 'img', 'icons.svg'), encoding='utf-8') as f:
+            known = set(re.findall(r'id="i-([a-z]+)"', f.read()))
+        used = set(re.findall(r"CR\.icon\('([a-z]+)'\)|\{\{icon ([a-z]+)\}\}", '\n'.join(self.sources.values())))
+        self.assertEqual({a or b for a, b in used} - known, set())
+
     def test_same_placeholders_in_all_languages(self):
         names = lambda s: set(re.findall(r'\{(\w+)', s))
         for key, value in self.strings.items():

@@ -137,6 +137,17 @@
     return { total, monthly: Math.ceil(total / months), extra: total - price };
   };
 
+  /** Фильтр каталога из адреса страницы, например «?c=tv&b=LG&max=300000». */
+  CR.readFilter = (query) => {
+    const q = Object.fromEntries(new URLSearchParams(query)), list = (v) => (v ? v.split(',') : []), specs = {};
+    Object.keys(q).filter((k) => k.startsWith('s.')).forEach((k) => { specs[k.slice(2)] = list(q[k]).map((v) => (isNaN(v) ? v : +v)); });
+    return { q: q.q || '', category: q.c || '', brands: list(q.b), shops: list(q.shop), stock: !!q.stock, deal: !!q.deal, drop: !!q.drop, fav: !!q.fav,
+      min: +q.min || '', max: +q.max || '', sort: q.sort || '', specs };
+  };
+  /** Модели, которые подходят под такой фильтр. */
+  CR.filtered = (D, f, favorites) => CR.catalog(D, Object.assign({}, f, { drop: f.drop ? 7 : 0, min: +f.min || 0, max: +f.max || 0, sort: f.sort || (f.q ? '' : 'save') }))
+    .filter((r) => !f.fav || (favorites || {})[r.p.id]);
+
   /** Фильтр и сортировка каталога. */
   CR.catalog = (D, f) => {
     f = f || {};

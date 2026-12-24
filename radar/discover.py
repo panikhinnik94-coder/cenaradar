@@ -41,6 +41,7 @@ def card_urls(fetcher, shop, log=print):
     """Все адреса карточек товаров из карт одного магазина."""
     todo = list(shop.get('maps') or fetcher.robots(shop['site']).site_maps() or [urllib.parse.urljoin(shop['site'], '/sitemap.xml')])
     seen, cards, card = set(), set(), re.compile(shop.get('card', '/'))
+    never = re.compile(shop['never']) if shop.get('never') else None     # например, витринные образцы
     while todo and len(seen) < MAX_MAPS:
         url = todo.pop(0)
         if url in seen or (shop.get('skip') and shop['skip'] in url):
@@ -56,7 +57,7 @@ def card_urls(fetcher, shop, log=print):
                 continue
             if shop.get('drop'):                      # адреса с городом приводим к общему виду
                 u = u.replace(shop['drop'] + '/', '/', 1)
-            if card.search(urllib.parse.urlsplit(u).path):
+            if card.search(urllib.parse.urlsplit(u).path) and not (never and never.search(u)):
                 cards.add(u)
     log('  карт прочитано %d, карточек %d' % (len(seen), len(cards)))
     return cards

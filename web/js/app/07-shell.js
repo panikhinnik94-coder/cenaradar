@@ -125,13 +125,13 @@
   CR.demoOn = (on) => { try { if (on) sessionStorage.setItem('cr:demo', '1'); else sessionStorage.removeItem('cr:demo'); } catch (e) { /* без памяти вкладки режим не включить */ } location.reload(); };
 
   // ---- Уведомления ----
-  CR.alertText = (D, m) => CR.t('alert.' + m.kind, { title: D.product[m.product] ? CR.title(D.product[m.product]) : m.product, shop: D.shop[m.shop] ? CR.inShop(D, m.shop) : '', price: CR.money(m.price), was: m.was ? CR.money(m.was) : '' });
+  CR.alertText = (D, m) => CR.t('alert.' + m.kind, { title: D.product[m.product] ? CR.title(D.product[m.product]) : m.product, shop: D.shop[m.shop] ? CR.inShop(D, m.shop) : '', price: CR.money(m.price), was: m.was ? CR.money(m.was) : '', search: m.search || '' });
   const alerts = async () => {
     const D = CR.D;
     if (S.locked || D.raw.demo) return;
     const fresh = CR.findAlerts(D, S.data);
     if (S.data.alertsAt === D.now && !fresh.length) return;
-    S.update((d) => { d.inbox = fresh.map((m) => Object.assign({ read: false }, m)).concat(d.inbox).slice(0, 100); d.alertsAt = D.now; }, 'alerts');
+    S.update((d) => CR.receive(D, d, fresh), 'alerts');
     if (!fresh.length) return;
     CR.toast(fresh.length === 1 ? CR.alertText(D, fresh[0]) : CR.t('alert.many', { n: fresh.length }), { text: CR.t('do.show'), href: CR.link('watch.html') + '#inbox' });
     if (S.data.settings.notify && 'Notification' in window && Notification.permission === 'granted') {
@@ -143,7 +143,7 @@
     }
   };
   /** Фоновая проверка живет отдельно от страниц, поэтому тексты и язык записываются в общую базу. */
-  const forWorker = () => S.setMeta('worker', { lang: CR.lang, name: CR.t('brand.name'), hit: CR.t('alert.hit'), price_down: CR.t('alert.price_down'), in_stock: CR.t('alert.in_stock'), many: CR.t('alert.many.short') }).catch(() => {});
+  const forWorker = () => S.setMeta('worker', { lang: CR.lang, name: CR.t('brand.name'), hit: CR.t('alert.hit'), price_down: CR.t('alert.price_down'), in_stock: CR.t('alert.in_stock'), search: CR.t('alert.search'), many: CR.t('alert.many.short') }).catch(() => {});
 
   /** Таблицы шире экрана можно прокручивать с клавиатуры. */
   const scrollable = CR.debounce(() => CR.$$('.scroll,.codebox').forEach((el) => {
