@@ -1,0 +1,18 @@
+<!--{"title":"cat.title","desc":"cat.desc","script":"catalog","nav":"catalog","history":true}-->
+<div class="wrap">
+<div class="head"><h1>{{t cat.h1}}</h1></div>
+<nav class="chips" id="cats" aria-label="{{t home.cats.h}}"></nav>
+<div class="cat">
+<aside id="side"><form id="filters" aria-label="{{t cat.filters}}"></form></aside>
+<section aria-label="{{t cat.h1}}">
+<div class="cat-bar">
+<label class="cat-search"><span class="sr">{{t cat.search}}</span><input id="q" type="search" autocomplete="off" placeholder="{{t find.placeholder}}"></label>
+<button type="button" class="btn line" id="open-filters">{{icon filter}}{{t cat.filters}}<span class="count" id="filters-count" hidden></span></button>
+<label class="cat-sort"><span class="sr">{{t cat.sort}}</span><select id="sort"></select></label>
+<div class="seg" role="group" aria-label="{{t cat.view}}"><button type="button" data-view="labels" aria-label="{{t cat.view.labels}}" title="{{t cat.view.labels}}">{{icon labels}}</button><button type="button" data-view="table" aria-label="{{t cat.view.table}}" title="{{t cat.view.table}}">{{icon table}}</button></div>
+</div>
+<div class="cat-state"><p id="found" role="status"></p><ul class="chips" id="active"></ul><div class="push row"><button type="button" class="btn bare small" id="save">{{icon note}}{{t cat.save}}</button><button type="button" class="btn bare small" id="csv">{{icon load}}{{t cat.csv}}</button></div></div>
+<div id="results"></div>
+</section>
+</div>
+</div>

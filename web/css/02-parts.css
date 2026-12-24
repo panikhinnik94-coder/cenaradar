@@ -17,7 +17,8 @@
 .field{display:grid;gap:6px}
 .field>span,.field>label,legend{font-weight:600;padding:0}
 .hint{font-size:.875rem;color:var(--ink-2)}
-.wrong{font-size:.875rem;color:var(--up);min-height:1.3em}
+.wrong{font-size:.875rem;color:var(--up)}
+.wrong:empty{display:none}
 input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--edge);border-radius:var(--r);background:var(--paper);color:var(--ink)}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0}
 input[aria-invalid="true"]{border-color:var(--up)}
@@ -38,6 +39,7 @@ input[type=range]{width:100%;height:28px;accent-color:var(--ink)}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed="true"],.chip[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .chip .ico{width:15px;height:15px}
+.chip[aria-pressed="true"] .soft,.chip[aria-current="true"] .soft{color:inherit;opacity:.75}
 
 /* Листы */
 .sheet{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:20px}
@@ -88,13 +90,13 @@ input[type=range]{width:100%;height:28px;accent-color:var(--ink)}
 
 /* Рейка с ценниками: положение ценника на шкале равно цене */
 .rail{position:relative;--h:auto}
+.rail-ticks{position:relative;height:28px}
+.rail-ticks span{position:absolute;bottom:9px;transform:translateX(-50%);font-size:.8125rem;line-height:1;color:var(--ink-2);white-space:nowrap}
+.rail-ticks span::after{content:"";position:absolute;left:50%;bottom:-9px;width:1px;height:6px;background:var(--edge)}
 .rail-line{position:relative;height:9px;background:var(--ink)}
-.rail-ticks{position:relative;height:30px}
-.rail-ticks span{position:absolute;bottom:4px;transform:translateX(-50%);font-size:.8125rem;color:var(--ink-2);white-space:nowrap}
-.rail-ticks span::after{content:"";position:absolute;left:50%;bottom:-6px;width:1px;height:5px;background:var(--edge)}
-.rail svg{position:absolute;left:0;top:39px;width:100%;overflow:visible;pointer-events:none}
+.rail svg{position:absolute;left:0;top:37px;width:100%;overflow:visible;pointer-events:none}
 .rail svg path{fill:none;stroke:var(--ink);stroke-width:1.5}
-.rail svg circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.rail svg circle{fill:var(--plane);stroke:var(--ink);stroke-width:1.5}
 .rail-tags{position:relative}
 .tagcard{position:absolute;top:0;width:var(--w,170px);background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);padding:16px 12px 12px;text-decoration:none;transform-origin:50% -26px}
 .tagcard::before{content:"";position:absolute;left:50%;top:5px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--plane);border:1.5px solid currentColor}
@@ -114,7 +116,7 @@ a.tagcard:hover span{text-decoration:underline}
 .rail.tall{display:grid;grid-template-columns:56px 9px 1fr}
 .rail.tall .rail-line{width:9px;height:100%;grid-column:2;grid-row:1}
 .rail.tall .rail-ticks{height:100%;grid-column:1;grid-row:1}
-.rail.tall .rail-ticks span{left:0;right:10px;bottom:auto;transform:translateY(-50%);text-align:right}
+.rail.tall .rail-ticks span{left:0;right:10px;bottom:auto;transform:translateY(-50%);text-align:right;line-height:1.1}
 .rail.tall .rail-ticks span::after{left:auto;right:-10px;bottom:auto;top:50%;width:6px;height:1px}
 .rail.tall .rail-tags{grid-column:3;grid-row:1;height:var(--h)}
 .rail.tall svg{left:65px;top:0;width:44px;height:100%}

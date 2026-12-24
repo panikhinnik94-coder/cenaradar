@@ -125,7 +125,7 @@
   CR.demoOn = (on) => { try { if (on) sessionStorage.setItem('cr:demo', '1'); else sessionStorage.removeItem('cr:demo'); } catch (e) { /* без памяти вкладки режим не включить */ } location.reload(); };
 
   // ---- Уведомления ----
-  CR.alertText = (D, m) => CR.t('alert.' + m.kind, { title: D.product[m.product] ? CR.title(D.product[m.product]) : m.product, shop: D.shop[m.shop] ? D.shop[m.shop].name : '', price: CR.money(m.price), was: m.was ? CR.money(m.was) : '' });
+  CR.alertText = (D, m) => CR.t('alert.' + m.kind, { title: D.product[m.product] ? CR.title(D.product[m.product]) : m.product, shop: D.shop[m.shop] ? CR.inShop(D, m.shop) : '', price: CR.money(m.price), was: m.was ? CR.money(m.was) : '' });
   const alerts = async () => {
     const D = CR.D;
     if (S.locked || D.raw.demo) return;

@@ -1,0 +1,5 @@
+404.title = Такой страницы нет | Мұндай бет жоқ | This page does not exist
+404.text = Возможно, товар убрали из каталога или в адресе ошибка. | Тауар каталогтан алынған немесе мекенжайда қате болуы мүмкін. | The product may have been removed or the address has a mistake.
+404.catalog = Открыть каталог | Каталогты ашу | Open catalogue
+offline.title = Нет подключения | Байланыс жоқ | You are offline
+offline.text = Эту страницу вы еще не открывали, поэтому без интернета ее не показать. Отслеживание, корзина и каталог работают и без сети. | Бұл бетті әлі ашпағансыз, сондықтан интернетсіз көрсету мүмкін емес. Бақылау, себет және каталог желісіз де жұмыс істейді. | You have not opened this page before, so it cannot be shown without internet. Watched products, the basket and the catalogue still work offline.

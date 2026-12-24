@@ -42,7 +42,7 @@
       const target = t.list.length === 1 ? html`href="${o.url}" target="_blank" rel="noopener nofollow"` : html`href="${opt.offers || CR.productUrl(pid) + '#offers'}"`;
       return html`<a class="tagcard${best ? ' best' : ''}${t.off ? ' off' : ''}" style="--i:${i}" ${target}><span>${CR.shopNames(D, t.list.map((x) => x.shop))}</span><b>${CR.price(t.price)}</b>${note ? html`<em>${note}</em>` : ''}</a>`;
     };
-    CR.put(el, html`<div class="rail${opt.swing ? ' swing' : ''}" role="group" aria-label="${CR.t('rail.label', { title: CR.title(D.product[pid]) })}"><div class="rail-line"></div><div class="rail-ticks" aria-hidden="true"></div><svg aria-hidden="true"></svg><div class="rail-tags">${list.map(card)}</div></div>`);
+    CR.put(el, html`<div class="rail${opt.swing ? ' swing' : ''}" role="group" aria-label="${CR.t('rail.label', { title: CR.title(D.product[pid]) })}"><div class="rail-ticks" aria-hidden="true"></div><div class="rail-line"></div><svg aria-hidden="true"></svg><div class="rail-tags">${list.map(card)}</div></div>`);
     const box = CR.$('.rail', el), cards = CR.$$('.tagcard', box), strings = CR.$('svg', box), ticks = CR.$('.rail-ticks', box), holder = CR.$('.rail-tags', box);
     const layout = () => {
       const W = el.clientWidth, n = list.length;
@@ -61,13 +61,13 @@
         strings.setAttribute('viewBox', '0 0 44 ' + H);
         strings.innerHTML = prices.map((v, i) => { const a = f1(at(v, H)), b = f1(pos[i]); return '<path d="M0 ' + a + 'C22 ' + a + ' 18 ' + b + ' 50 ' + b + '"/><circle cx="0" cy="' + a + '" r="3.500"/>'; }).join('');
       } else {
-        const drop = 30, pos = CR.spread(prices.map((v) => at(v, W)), w, 12, 0, W);
+        const drop = 34, pos = CR.spread(prices.map((v) => at(v, W)), w, 12, 0, W);
         box.style.setProperty('--w', w + 'px');
         cards.forEach((c, i) => { c.style.top = drop + 'px'; c.style.left = f1(pos[i] - w / 2) + 'px'; });
         holder.style.height = drop + Math.max(...cards.map((c) => c.offsetHeight)) + 'px';
         ticks.innerHTML = CR.ticks(lo, hi, Math.max(3, Math.floor(W / 170))).list.map((v) => { const x = at(v, W); return x < 30 || x > W - 36 ? '' : '<span style="left:' + f1(x) + 'px">' + CR.money(v) + '</span>'; }).join('');
         strings.setAttribute('viewBox', '0 0 ' + W + ' ' + drop); strings.style.height = drop + 'px';
-        strings.innerHTML = prices.map((v, i) => { const a = f1(at(v, W)), b = f1(pos[i]); return '<path d="M' + a + ' -34V-10C' + a + ' 16 ' + b + ' 4 ' + b + ' ' + (drop + 9) + '"/><circle cx="' + a + '" cy="-34" r="3.500"/>'; }).join('');
+        strings.innerHTML = prices.map((v, i) => { const a = f1(at(v, W)), b = f1(pos[i]); return '<path d="M' + a + ' -4V2C' + a + ' 22 ' + b + ' 10 ' + b + ' ' + (drop + 9) + '"/><circle cx="' + a + '" cy="-4.500" r="3.500"/>'; }).join('');
       }
     };
     let last = 0;

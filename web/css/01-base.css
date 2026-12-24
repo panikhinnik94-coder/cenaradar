@@ -10,7 +10,7 @@
   --down:#07703A; --down-soft:#DCF0E3; --up:#B9261A; --up-soft:#FBE4E1; --warn:#7D4E00; --warn-soft:#FBEDCB;
   --button:#16181D; --button-ink:#FFFFFF; --button-over:#363B45; --focus:#1A66FF;
   --foot:#16181D; --foot-ink:#E4E7EC; --foot-2:#A7AEBA;
-  --c1:#257DE0; --c2:#F47230; --c3:#00B894; --c4:#6A4CE2; --c5:#EE7FAC; --c6:#008A17; --mute:#A3ABB7;
+  --c1:#257DE0; --c2:#F47230; --c3:#00B894; --c4:#6A4CE2; --c5:#EE7FAC; --c6:#008A17; --c7:#B0157F; --mute:#A3ABB7;
   --text:"Fira Sans","Segoe UI",Roboto,Arial,sans-serif; --big:"Fira Tag","Arial Narrow","Roboto Condensed",Arial,sans-serif;
   --r:3px; --gap:24px;
   color-scheme:light;
@@ -21,7 +21,7 @@
   --down:#5CCB8B; --down-soft:#12301F; --up:#FF9A8E; --up-soft:#3D1B17; --warn:#F1C15F; --warn-soft:#352709;
   --button:#ECEEF2; --button-ink:#16181D; --button-over:#FFFFFF; --focus:#7FA8FF;
   --foot:#0A0B0E; --foot-ink:#D7DBE2; --foot-2:#969EAB;
-  --c1:#338CED; --c2:#E76624; --c3:#00A888; --c4:#9887EF; --c5:#E24D8B; --c6:#0AAC23; --mute:#5F6775;
+  --c1:#338CED; --c2:#E76624; --c3:#00A888; --c4:#9887EF; --c5:#E24D8B; --c6:#0AAC23; --c7:#C23A97; --mute:#5F6775;
   color-scheme:dark;
 }
 
@@ -119,3 +119,6 @@ kbd{font:400 .8125rem/1 var(--text);border:1px solid var(--edge);border-radius:v
 .block{padding-top:52px}
 .block-head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:20px}
 .more{font-weight:600}
+@media (max-width:1079px){.top-tools>a[data-nav="watch"]{display:none}}
+@media (max-width:480px){.top-in{gap:0}.logo{font-size:1.5rem;gap:8px;margin-right:0}.logo img{width:30px;height:30px}.tool,.find{min-width:42px;padding:0}.find{justify-content:center}}
+@media (max-width:350px){#theme{display:none}}

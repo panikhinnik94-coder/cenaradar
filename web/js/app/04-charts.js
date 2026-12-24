@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const CR = window.CR, html = CR.html;
-  CR.seriesColor = (i) => 'var(--c' + (i % 6 + 1) + ')';
+  CR.seriesColor = (i) => 'var(--c' + (i % 7 + 1) + ')';
   const NS = 'http://www.w3.org/2000/svg';
   const f1 = (v) => Math.round(v * 10) / 10;
 

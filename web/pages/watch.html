@@ -1,0 +1,21 @@
+<!--{"title":"w.title","desc":"w.desc","script":"watch","nav":"watch","history":true}-->
+<div class="wrap">
+<div class="head"><h1>{{t w.h1}}</h1><p>{{t w.lead}}</p></div>
+<div class="side-by">
+<div>
+<form class="sheet add-watch" id="add" novalidate>
+<label class="field"><span>{{t w.add.model}}</span><input id="add-model" list="models" autocomplete="off" placeholder="{{t w.add.choose}}"></label><datalist id="models"></datalist>
+<label class="field"><span>{{t w.target}}</span><input id="add-price" inputmode="numeric" autocomplete="off"></label>
+<button class="btn">{{icon plus}}{{t do.add}}</button>
+<p class="wrong" id="add-wrong" role="alert"></p>
+</form>
+<div id="list" class="watch-list"></div>
+<section class="block" id="favorites"><h2 class="block-title">{{t w.fav.h}}</h2><div id="fav-list"></div></section>
+</div>
+<aside>
+<section class="sheet" id="inbox"></section>
+<section class="sheet" id="notify"></section>
+<section class="sheet" id="install"></section>
+</aside>
+</div>
+</div>

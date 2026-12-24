@@ -1,0 +1,42 @@
+<!--{"title":"home.title","desc":"home.desc","script":"home","nav":"home","history":true}-->
+<div class="wrap">
+<section class="hero">
+<h1>{{t home.h1}}</h1>
+<p class="hero-lead" id="lead"></p>
+<form class="hero-find" role="search" action="{{root}}catalog.html">
+<label class="sr" for="q">{{t home.find}}</label>
+<input id="q" name="q" type="search" autocomplete="off" placeholder="{{t find.placeholder}}">
+<button class="btn">{{t home.find.btn}}</button>
+</form>
+</section>
+<section class="hero-rail" aria-labelledby="rail-title">
+<div class="hero-rail-head"><h2 id="rail-title"></h2><p id="rail-note"></p></div>
+<div id="rail"></div>
+<div class="chips" id="rail-pick" role="group" aria-label="{{t home.rail.pick}}"></div>
+</section>
+<section class="block" id="fell">
+<div class="block-head"><h2>{{t home.fell.h}}</h2><a class="more" href="{{root}}changes.html">{{t home.fell.more}}</a></div>
+<div id="fell-list"></div>
+</section>
+<section class="block">
+<div class="block-head"><h2>{{t home.spread.h}}</h2><a class="more" href="{{root}}catalog.html">{{t home.spread.more}}</a></div>
+<div id="spread"></div>
+</section>
+<section class="block">
+<h2 class="block-title">{{t home.cats.h}}</h2>
+<div id="cats"></div>
+</section>
+<section class="block">
+<h2 class="block-title">{{t home.start.h}}</h2>
+<ul class="tasks">
+<li><a href="{{root}}watch.html"><b>{{t home.start.watch}}</b><span>{{t home.start.watch.text}}</span></a></li>
+<li><a href="{{root}}basket.html"><b>{{t home.start.basket}}</b><span>{{t home.start.basket.text}}</span></a></li>
+<li><a href="{{root}}pick.html"><b>{{t home.start.pick}}</b><span>{{t home.start.pick.text}}</span></a></li>
+<li><a href="{{root}}analytics.html#discounts"><b>{{t home.start.sale}}</b><span>{{t home.start.sale.text}}</span></a></li>
+</ul>
+</section>
+<section class="block" id="recent" hidden>
+<h2 class="block-title">{{t home.recent.h}}</h2>
+<div id="recent-list"></div>
+</section>
+</div>

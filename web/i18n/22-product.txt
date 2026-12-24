@@ -1,0 +1,86 @@
+# Карточка товара
+product.desc = {title}: сравнение цен в магазинах Казахстана, история цены и проверка скидки. | {title}: Қазақстан дүкендеріндегі баға салыстыруы, баға тарихы және жеңілдікті тексеру. | {title}: prices across shops in Kazakhstan, price history and a discount check.
+product.desc.price = {title}: лучшая цена {price}. Сравнение магазинов Казахстана, история цены и проверка скидки. | {title}: ең төмен баға {price}. Қазақстан дүкендерін салыстыру, баға тарихы және жеңілдікті тексеру. | {title}: best price {price}. Shops in Kazakhstan compared, price history and a discount check.
+product.unknown = Товар не найден | Тауар табылмады | Product not found
+product.unknown.text = Такого товара в каталоге нет. Возможно, его убрали или ссылка записана с ошибкой. | Каталогта мұндай тауар жоқ. Ол алынып тасталған немесе сілтеме қате жазылған болуы мүмкін. | There is no such product in the catalogue. It may have been removed or the link has a mistake.
+product.unknown.open = Открыть каталог | Каталогты ашу | Open catalogue
+product.best = Лучшая цена сейчас | Қазіргі ең төмен баға | Best price now
+product.none = Сейчас нигде нет в наличии. Последняя известная цена: | Қазір еш жерде жоқ. Соңғы белгілі баға: | Out of stock everywhere. Last known price:
+product.saving = Самый дорогой магазин просит на {v} больше. | Ең қымбат дүкен {v} артық сұрайды. | The most expensive shop asks {v} more.
+product.saving.none = Во всех магазинах, где есть товар, цена одинаковая. | Тауар бар барлық дүкенде баға бірдей. | Every shop that has it asks the same price.
+product.saving.one = Сейчас товар есть только в одном магазине. | Қазір тауар тек бір дүкенде бар. | Only one shop has it right now.
+product.goto = Открыть в {shop} | {shop} дүкенінде ашу | Open at {shop}
+product.rail.h = Цены на рейке | Сөредегі бағалар | Prices on the rail
+product.offers.h = Предложения магазинов | Дүкендердің ұсыныстары | Shop offers
+product.offers.return = Возврат {n:day} | Қайтару {n:day} | Returns within {n:day}
+product.offers.failed = Последняя проверка: {v} | Соңғы тексеру: {v} | Last check: {v}
+product.name = Название на сайте магазина | Дүкен сайтындағы атауы | Name on the shop's site
+
+verdict.h = Хорошая ли это цена | Бұл жақсы баға ма | Is this a good price
+verdict.lowest = Ниже цены не было за все время наблюдений ({n:day}). | Бүкіл бақылау кезінде ({n:day}) бұдан төмен баға болған жоқ. | It has not been lower in all the time we have watched ({n:day}).
+verdict.good = Хорошая: дешевле было только {v} времени наблюдений. | Жақсы: бақылау уақытының {v} ғана арзан болған. | Good: it was cheaper only {v} of the time.
+verdict.usual = Обычная: примерно {v} времени товар стоил дешевле. | Әдеттегі: уақыттың шамамен {v} тауар арзанырақ болған. | Usual: it was cheaper about {v} of the time.
+verdict.high = Высокая: {v} времени наблюдений товар стоил дешевле. | Жоғары: бақылау уақытының {v} тауар арзанырақ болған. | High: it was cheaper {v} of the time.
+verdict.flat = За время наблюдений цена не менялась. | Бақылау кезінде баға өзгерген жоқ. | The price has not changed while we have watched it.
+verdict.few = Пока рано судить: наблюдаем {n:day}, дней с проверками {m}. Для оценки нужны хотя бы две недели и три дня с проверками. | Әзірге баға беруге ерте: {n:day} бақылап келеміз, тексеру болған күн саны {m}. Баға беру үшін кемінде екі апта және тексеруі бар үш күн керек. | Too early to tell: {n:day} of watching with checks on {m} of them. A verdict needs at least two weeks and three days with checks.
+verdict.range = За это время лучшая цена была от {a} до {b}. | Осы уақытта ең төмен баға {a} бен {b} аралығында болды. | Over that time the best price was between {a} and {b}.
+
+product.history.h = Как менялась цена | Баға қалай өзгерді | How the price changed
+product.history.none = История появится после первой проверки цены. | Тарих бағаның алғашқы тексеруінен кейін пайда болады. | The history appears after the first price check.
+period.30 = 30 дней | 30 күн | 30 days
+period.90 = 90 дней | 90 күн | 90 days
+period.180 = Полгода | Жарты жыл | Half a year
+period.0 = Все время | Барлық уақыт | All time
+period.label = Период | Кезең | Period
+
+discount.h = Проверка скидок | Жеңілдіктерді тексеру | Discount check
+discount.none = Сейчас ни один магазин не показывает зачеркнутую цену. | Қазір бірде-бір дүкен сызылған бағаны көрсетпейді. | No shop shows a crossed-out price right now.
+discount.claim = {shop} обещает скидку {pct}: {price} вместо {old}. | {shop} {pct} жеңілдік уәде етеді: {old} орнына {price}. | {shop} promises {pct} off: {price} instead of {old}.
+discount.seen = Подтверждается: {d} товар действительно стоил {v}. | Расталады: {d} тауар шынымен {v} тұрған. | Confirmed: on {d} it really cost {v}.
+discount.partly = По зачеркнутой цене товар при нас не продавался. Самая высокая цена, которую мы видели в этом магазине: {v}, настоящая скидка {pct}. | Біз бақылағанда тауар сызылған бағамен сатылмаған. Бұл дүкенде көрген ең жоғары баға: {v}, нақты жеңілдік {pct}. | We never saw it sold at the crossed-out price. The highest price we saw at this shop was {v}, so the real discount is {pct}.
+discount.unseen = По зачеркнутой цене товар при нас не продавался (наблюдаем с {d}). | Біз бақылағанда тауар сызылған бағамен сатылмаған ({d} бастап бақылаймыз). | We never saw it sold at the crossed-out price (watching since {d}).
+discount.market = В других магазинах обычно просят {v}, это на {pct} дороже. | Басқа дүкендерде әдетте {v} сұрайды, бұл {pct} қымбат. | Other shops usually ask {v}, which is {pct} more.
+discount.market.less = В других магазинах обычно просят {v}, это не дороже. | Басқа дүкендерде әдетте {v} сұрайды, бұл қымбат емес. | Other shops usually ask {v}, which is no more.
+
+watch.h = Следить за ценой | Бағаны бақылау | Watch the price
+watch.target = Сообщить, когда цена опустится до | Баға мынаған дейін түскенде хабарлау | Tell me when the price drops to
+watch.any = И о каждом снижении тоже | Әр төмендеу туралы да | And about every reduction too
+watch.save = Следить | Бақылау | Watch
+watch.update = Сохранить | Сақтау | Save
+watch.stop = Не следить | Бақыламау | Stop watching
+watch.saved = Готово. Сообщим, когда цена будет не выше {v} | Дайын. Баға {v} аспағанда хабарлаймыз | Done. We will tell you when the price is {v} or less
+watch.removed = Больше не следим за этой моделью | Бұл модельді енді бақыламаймыз | No longer watching this model
+watch.hit = Цена уже не выше вашей. | Баға сіз көрсеткеннен жоғары емес. | The price is already at or below yours.
+watch.left = До вашей цены осталось {v} ({pct}). | Сіздің бағаңызға дейін {v} қалды ({pct}). | {v} to go until your price ({pct}).
+watch.wrong = Введите цену больше нуля, например {v} | Нөлден үлкен баға енгізіңіз, мысалы {v} | Enter a price above zero, for example {v}
+
+inst.h = Рассрочка | Бөліп төлеу | Instalments
+inst.months = Срок | Мерзімі | Term
+inst.over = Переплата, % | Артық төлем, % | Extra cost, %
+inst.monthly = В месяц | Айына | Per month
+inst.total = Всего | Барлығы | Total
+inst.note = Это расчет, а не предложение банка. Условия уточняйте в магазине. | Бұл банк ұсынысы емес, есептеу ғана. Шарттарын дүкеннен нақтылаңыз. | This is a calculation, not a bank offer. Check the terms with the shop.
+
+specs.h = Характеристики | Сипаттамалар | Specs
+specs.none = Характеристик на карточках магазинов пока не нашлось. | Дүкен карточкаларынан сипаттамалар әзірге табылмады. | No specs were found on the shops' pages yet.
+specs.note = Собраны с карточек магазинов. Перед покупкой сверьте важные для вас. | Дүкен карточкаларынан жиналған. Сатып алмас бұрын өзіңізге маңыздыларын тексеріңіз. | Collected from the shops' pages. Check the ones that matter to you before buying.
+
+notes.h = Заметка | Жазба | Note
+notes.label = Видите только вы | Тек сіз көресіз | Only you can see it
+notes.placeholder = Например: спросить про гарантию | Мысалы: кепілдік туралы сұрау | For example: ask about the warranty
+notes.saved = Заметка сохранена | Жазба сақталды | Note saved
+
+similar.h = Похожие модели | Ұқсас модельдер | Similar models
+product.log.h = Что происходило | Не болды | What happened
+product.feed = Лента RSS этого товара | Осы тауардың RSS таспасы | RSS feed for this product
+product.report = Сообщить об ошибке | Қате туралы хабарлау | Report a mistake
+product.report.title = Ошибка в карточке: {title} | Карточкадағы қате: {title} | Mistake on the page: {title}
+product.added = В каталоге с {d} | Каталогта {d} бастап | In the catalogue since {d}
+product.bought = Я купил этот товар | Мен бұл тауарды сатып алдым | I bought this
+buy.title = Записать покупку | Сатып алуды жазу | Record a purchase
+buy.price = За сколько купили, ₸ | Қанша тұрды, ₸ | What you paid, ₸
+buy.date = Когда | Қашан | When
+buy.shop = Где | Қайдан | Where
+buy.other = Другой магазин | Басқа дүкен | Another shop
+buy.saved = Покупка записана в личный кабинет | Сатып алу жеке кабинетке жазылды | Purchase saved to your account
+period.months = {n:month} | {n:month} | {n:month}

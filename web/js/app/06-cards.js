@@ -5,8 +5,10 @@
 
   /** Желтым ценником отмечаем заметную разницу: от 10 % между магазинами. */
   CR.isDeal = (s) => !!s.best && !s.soldOut && !s.outdated && s.pct >= 10;
+  /** Название магазина для оборота «в ...»: «в Белом Ветре». */
+  CR.inShop = (D, id) => (CR.lang === 'ru' && D.shop[id].name_in) || D.shop[id].name;
   CR.shopNames = (D, ids) => ids.map((id) => D.shop[id].name).join(', ');
-  CR.whereBest = (D, s) => (!s.best ? '' : s.tied.length > 2 ? CR.t('label.tied', { n: s.tied.length }) : CR.t('label.at', { shop: CR.shopNames(D, s.tied) }));
+  CR.whereBest = (D, s) => (!s.best ? '' : s.tied.length > 2 ? CR.t('label.tied', { n: s.tied.length }) : CR.t('label.at', { shop: s.tied.map((id) => CR.inShop(D, id)).join(', ') }));
 
   const toggle = (kind, on, id, name) => {
     const key = kind === 'fav' ? (on ? 'fav.remove' : 'fav.add') : (on ? 'cmp.remove' : 'cmp.add');
@@ -58,8 +60,13 @@
     return html`<span class="num ${d < 0 ? 'down' : 'up'}">${CR.money(d, { plus: true })}</span> <span class="num soft">(${CR.pct(was ? CR.round(d / was * 100, 1) : 0, { plus: true })})</span>`;
   };
   const EVENT_ICON = { price_down: 'fall', price_up: 'rise', in_stock: 'check', gone: 'close', new: 'plus' };
-  /** Строка ленты изменений. opt.time: clock или date. */
+  const eventText = (D, e, opt) => {
+    const what = CR.t('event.' + e.kind, { shop: CR.inShop(D, e.shop) }), when = opt.time ? CR.date(e.at, opt.time === 'date' ? 'day' : 'clock') : '';
+    if (opt.self) return html`<span>${what}</span><p class="small soft">${when}</p>`;
+    return html`<a href="${CR.productUrl(e.product)}">${CR.title(D.product[e.product])}</a><p class="small soft">${what}${when ? ', ' + when : ''}</p>`;
+  };
+  /** Строка ленты изменений. opt.time: clock или date; opt.self: лента одного товара, название не нужно. */
   CR.eventRow = (D, e, opt) => html`<li class="event ${e.kind}"><span class="event-icon">${CR.icon(EVENT_ICON[e.kind])}</span>
-      <div><a href="${CR.productUrl(e.product)}">${CR.title(D.product[e.product])}</a><p class="small soft">${CR.t('event.' + e.kind, { shop: D.shop[e.shop].name })}${opt && opt.time ? ', ' + CR.date(e.at, opt.time === 'date' ? 'day' : 'clock') : ''}</p></div>
+      <div>${eventText(D, e, opt || {})}</div>
       <p class="event-price"><b class="num">${CR.money(e.now)}</b>${/^price_/.test(e.kind) ? html`<span class="small">${CR.delta(e.was, e.now)}</span>` : ''}</p></li>`;
 })();

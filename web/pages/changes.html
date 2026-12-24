@@ -1,0 +1,13 @@
+<!--{"title":"changes.title","desc":"changes.desc","script":"changes","nav":"changes"}-->
+<div class="wrap">
+<div class="head row spread"><h1>{{t changes.h1}}</h1><a class="btn line small" href="{{base}}feed.xml">{{icon feed}}{{t changes.rss}}</a></div>
+<form class="filters" id="filters">
+<div class="seg" role="group" aria-label="{{t changes.kind}}" id="kind"></div>
+<label><span class="sr">{{t period.label}}</span><select id="period"></select></label>
+<label><span class="sr">{{t f.shop}}</span><select id="shop"></select></label>
+<label><span class="sr">{{t f.category}}</span><select id="category"></select></label>
+<label class="check" title="{{t changes.mine.hint}}"><input type="checkbox" id="mine">{{t changes.mine}}</label>
+</form>
+<section class="sheet" id="chart-box" aria-label="{{t changes.chart}}"><h2>{{t changes.chart}}</h2><div id="chart"></div></section>
+<div id="feed"></div>
+</div>

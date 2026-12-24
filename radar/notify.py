@@ -27,7 +27,7 @@ def pending(con, rules, now=None):
     since = (dt.datetime.fromisoformat(now) - dt.timedelta(hours=FRESH_HOURS)).isoformat(timespec='seconds')
     result = []
     for r in con.execute(
-            'SELECT e.*, o.product_id, o.url, p.title, s.name AS shop, b.best_price '
+            'SELECT e.*, o.product_id, o.url, p.title, coalesce(s.name_in, s.name) AS shop, b.best_price '
             'FROM events e JOIN offers o ON o.id = e.offer_id JOIN products p ON p.id = o.product_id '
             'JOIN shops s ON s.id = o.shop_id LEFT JOIN v_best_prices b ON b.product_id = o.product_id '
             'WHERE e.notified = 0 AND e.at >= ? AND o.active = 1 ORDER BY e.at, e.id', (since,)):

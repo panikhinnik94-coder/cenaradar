@@ -35,3 +35,7 @@ store.fail = Не удалось сохранить изменения в бра
 share.title = Поделиться страницей | Бетпен бөлісу | Share this page
 share.qr = QR-код со ссылкой на страницу | Бет сілтемесі бар QR-код | QR code with a link to this page
 share.link = Ссылка | Сілтеме | Link
+period.7 = Неделя | Апта | Week
+count.price = {n:price} | {n:price} | {n:price}
+count.minute = {n:minuteof} | {n:minuteof} | {n:minuteof}
+unit.minuteof = минута;минуты;минут | минут | minute;minutes

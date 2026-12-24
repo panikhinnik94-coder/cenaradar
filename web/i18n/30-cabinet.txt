@@ -1,0 +1,79 @@
+# Личный кабинет
+cabinet.title = Личный кабинет | Жеке кабинет | My account
+cabinet.desc = Профиль, покупки, сохраненные поиски, настройки и перенос данных на другое устройство. | Профиль, сатып алулар, сақталған іздеулер, баптаулар және деректерді басқа құрылғыға көшіру. | Profile, purchases, saved searches, settings and moving data to another device.
+cabinet.h1 = Личный кабинет | Жеке кабинет | My account
+cabinet.lead = Все данные лежат в этом браузере. На сервер ничего не отправляется, поэтому регистрация не нужна. | Барлық дерек осы браузерде сақталады. Серверге ештеңе жіберілмейді, сондықтан тіркелу қажет емес. | Everything is stored in this browser. Nothing is sent to a server, so there is no sign-up.
+cabinet.noname = Без имени | Атаусыз | Unnamed
+
+me.h = Профиль | Профиль | Profile
+me.name = Имя | Аты | Name
+me.name.hint = Видно в шапке сайта | Сайт тақырыбында көрінеді | Shown at the top of the site
+me.saved = Имя сохранено | Аты сақталды | Name saved
+me.lock.h = Пароль | Құпиясөз | Password
+me.lock.off = Профиль открыт для всех, кто пользуется этим браузером. | Профиль осы браузерді қолданатындардың бәріне ашық. | Anyone using this browser can open the profile.
+me.lock.on = Профиль зашифрован паролем. Без него данные не прочитать, и восстановить пароль нельзя. | Профиль құпиясөзбен шифрланған. Онсыз деректерді оқу мүмкін емес, құпиясөзді қалпына келтіру де мүмкін емес. | The profile is encrypted with a password. Without it the data cannot be read, and the password cannot be recovered.
+me.lock.set = Поставить пароль | Құпиясөз қою | Set a password
+me.lock.change = Сменить пароль | Құпиясөзді ауыстыру | Change the password
+me.lock.remove = Снять пароль | Құпиясөзді алып тастау | Remove the password
+me.lock.now = Закрыть сейчас | Қазір жабу | Lock now
+me.lock.new = Новый пароль | Жаңа құпиясөз | New password
+me.lock.repeat = Еще раз | Тағы бір рет | Once more
+me.lock.short = Нужно хотя бы 6 знаков | Кемінде 6 таңба керек | At least 6 characters
+me.lock.differ = Пароли не совпали | Құпиясөздер сәйкес келмеді | The passwords do not match
+me.lock.done = Пароль поставлен, данные зашифрованы | Құпиясөз қойылды, деректер шифрланды | Password set, data encrypted
+me.lock.removed = Пароль снят | Құпиясөз алынды | Password removed
+me.lock.background = Пока профиль закрыт паролем, цены в фоне не проверяются. | Профиль құпиясөзбен жабық тұрғанда баға фонда тексерілмейді. | While the profile has a password, prices are not checked in the background.
+me.all.h = Профили в этом браузере | Осы браузердегі профильдер | Profiles in this browser
+me.all.text = У каждого профиля свои избранное, корзина и покупки. | Әр профильдің өз таңдаулылары, себеті және сатып алулары бар. | Each profile has its own favourites, basket and purchases.
+me.current = открыт сейчас | қазір ашық | open now
+me.locked = под паролем | құпиясөзбен | password
+me.switch = Перейти | Ауысу | Switch
+me.new = Новый профиль | Жаңа профиль | New profile
+me.new.name = Как назвать | Қалай атаймыз | What to call it
+me.delete.title = Удалить профиль «{name}»? | «{name}» профилін жою керек пе? | Delete the profile “{name}”?
+me.delete.text = Избранное, корзина, отслеживание и покупки этого профиля исчезнут без возможности восстановления. | Осы профильдің таңдаулылары, себеті, бақылауы және сатып алулары қайтарылмайтындай жойылады. | Its favourites, basket, watched products and purchases are deleted for good.
+
+buy.h = Покупки | Сатып алулар | Purchases
+buy.none = Когда купите товар, нажмите на его странице «Я купил этот товар». Сайт запомнит цену и покажет, сколько вы сэкономили. | Тауар сатып алғанда оның бетіндегі «Мен бұл тауарды сатып алдым» түймесін басыңыз. Сайт бағаны есте сақтап, қанша үнемдегеніңізді көрсетеді. | When you buy something, press “I bought this” on its page. The site remembers the price and shows how much you saved.
+buy.sum = Потрачено {a} на {n:purchasein}. Сэкономлено {b} по сравнению с самыми дорогими предложениями в те дни. | {n:purchase} үшін {a} жұмсалды. Сол күндердегі ең қымбат ұсыныстармен салыстырғанда {b} үнемделді. | You spent {a} on {n:purchase} and saved {b} against the dearest offers on those days.
+unit.purchasein = покупку;покупки;покупок | сатып алу | purchase;purchases
+buy.paid = Заплатили | Төлендi | Paid
+buy.saved.col = Сэкономили | Үнемделді | Saved
+buy.now = Цена сейчас | Қазіргі баға | Price now
+buy.fell = подешевел на {v} | {v} арзандады | {v} cheaper now
+buy.deleted = Покупка удалена | Сатып алу жойылды | Purchase deleted
+
+find.saved.h = Сохраненные поиски | Сақталған іздеулер | Saved searches
+find.saved.none = Настройте фильтры в каталоге и нажмите «Сохранить поиск». | Каталогта сүзгілерді баптап, «Іздеуді сақтау» түймесін басыңыз. | Set filters in the catalogue and press “Save this search”.
+
+set.h = Настройки | Баптаулар | Settings
+set.currency = Показывать цены в | Бағаны көрсету валютасы | Show prices in
+set.currency.hint = По курсу Национального банка на {d}. Магазины продают в тенге. | {d} күнгі Ұлттық банк бағамы бойынша. Дүкендер теңгемен сатады. | At the National Bank rate for {d}. Shops sell in tenge.
+set.theme = Тема | Тақырып | Theme
+set.theme.auto = Как в системе | Жүйедегідей | Same as system
+set.theme.light = Светлая | Ашық | Light
+set.theme.dark = Темная | Қараңғы | Dark
+set.saved = Настройка сохранена | Баптау сақталды | Setting saved
+cur.KZT = Тенге | Теңге | Tenge
+cur.USD = Доллары США | АҚШ доллары | US dollars
+cur.EUR = Евро | Еуро | Euros
+cur.RUB = Российские рубли | Ресей рублі | Russian roubles
+cur.CNY = Китайские юани | Қытай юані | Chinese yuan
+
+move.h = Перенести на другое устройство | Басқа құрылғыға көшіру | Move to another device
+move.text = Откройте код камерой телефона или перейдите по ссылке. Данные зашиты в саму ссылку, поэтому не публикуйте ее. | Кодты телефон камерасымен ашыңыз немесе сілтемеге өтіңіз. Деректер сілтеменің өзінде, сондықтан оны жарияламаңыз. | Open the code with your phone camera or follow the link. The data is inside the link itself, so do not publish it.
+move.make = Показать код и ссылку | Код пен сілтемені көрсету | Show the code and link
+move.big = Данных слишком много для QR-кода. Перенесите их ссылкой или файлом. | QR-код үшін дерек тым көп. Оларды сілтемемен немесе файлмен көшіріңіз. | There is too much data for a QR code. Use the link or a file.
+move.take.title = Данные с другого устройства | Басқа құрылғыдан келген деректер | Data from another device
+move.take.text = В ссылке профиль «{name}»: {a}. Что с ним сделать? | Сілтемеде «{name}» профилі бар: {a}. Онымен не істейміз? | The link holds the profile “{name}”: {a}. What should happen to it?
+move.take.merge = Объединить с моим | Менікімен біріктіру | Merge with mine
+move.take.new = Добавить отдельным профилем | Бөлек профиль ретінде қосу | Add as a separate profile
+move.done = Данные перенесены | Деректер көшірілді | Data moved
+move.broken = В ссылке нет данных или она скопирована не целиком. | Сілтемеде дерек жоқ немесе ол толық көшірілмеген. | The link holds no data or was not copied in full.
+move.sum = отслеживаемых {a}, избранных {b}, в корзине {c}, покупок {d} | бақылауда {a}, таңдаулы {b}, себетте {c}, сатып алу {d} | {a} watched, {b} favourites, {c} in basket, {d} purchases
+
+copy.h = Резервная копия | Сақтық көшірме | Backup
+copy.text = Файл со всеми данными профиля. Пригодится, если браузер очистит память. | Профильдің барлық дерегі бар файл. Браузер жадын тазартса керек болады. | A file with all profile data. Handy if the browser clears its storage.
+copy.save = Скачать копию | Көшірмені жүктеу | Download a copy
+copy.load = Загрузить из файла | Файлдан жүктеу | Load from a file
+copy.broken = Это не похоже на копию ЦенаРадара. Выберите файл, который скачали здесь. | Бұл ЦенаРадар көшірмесіне ұқсамайды. Осы жерден жүктелген файлды таңдаңыз. | This does not look like a CenaRadar copy. Choose a file downloaded here.

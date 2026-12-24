@@ -74,11 +74,11 @@ def sync(con, catalog, at):
                     (s['id'], s['ru'], s['kk'], s['en'], s['unit'], s['kind'], s['better'], i))
     for i, s in enumerate(catalog['shops']):
         note = s.get('note', {})
-        con.execute('INSERT INTO shops VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT (id) DO UPDATE SET '
-                    'name=excluded.name, site=excluded.site, status=excluded.status, '
+        con.execute('INSERT INTO shops VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT (id) DO UPDATE SET '
+                    'name=excluded.name, name_in=excluded.name_in, site=excluded.site, status=excluded.status, '
                     'method=excluded.method, note_ru=excluded.note_ru, note_kk=excluded.note_kk, '
                     'note_en=excluded.note_en, position=excluded.position',
-                    (s['id'], s['name'], s['site'], s['status'], s.get('method'),
+                    (s['id'], s['name'], s.get('name_in'), s['site'], s['status'], s.get('method'),
                      note.get('ru'), note.get('kk'), note.get('en'), i))
     con.execute('UPDATE products SET active = 0')
     con.execute('UPDATE offers SET active = 0')

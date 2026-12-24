@@ -8,12 +8,16 @@
     smartphone: { battery: { battery: 1 }, camera: { camera: 0.7, front: 0.3 }, screen: { screen: 0.6, refresh: 0.4 },
       memory: { storage: 0.6, ram: 0.4 }, light: { weight: 0.6, thickness: 0.4 } },
     tablet: { screen: { screen: 0.7, refresh: 0.3 }, battery: { battery: 1 }, memory: { storage: 0.6, ram: 0.4 }, light: { weight: 0.7, thickness: 0.3 } },
-    laptop: { memory: { ram: 0.5, storage: 0.5 }, screen: { screen: 0.6, refresh: 0.4 }, light: { weight: 1 }, battery: { battery: 1 } },
-    other: { battery: { battery: 1 }, screen: { screen: 0.7, refresh: 0.3 }, memory: { storage: 0.6, ram: 0.4 }, light: { weight: 1 } }
+    laptop: { memory: { ram: 0.5, storage: 0.5 }, screen: { screen: 1 }, smooth: { refresh: 1 }, light: { weight: 1 }, battery: { hours: 0.6, battery: 0.4 } },
+    headphones: { quiet: { noise: 1 }, battery: { hours: 0.6, hours_case: 0.4 }, light: { weight: 1 } },
+    speaker: { loud: { power: 1 }, battery: { hours: 0.7, battery: 0.3 }, light: { weight: 1 } },
+    watch: { battery: { hours: 0.6, battery: 0.4 }, screen: { screen: 0.6, case_size: 0.4 }, light: { weight: 0.7, thickness: 0.3 } },
+    console: { memory: { storage: 1 }, light: { weight: 1 } },
+    tv: { screen: { screen: 1 }, smooth: { refresh: 1 }, loud: { power: 1 }, ports: { hdmi: 1 } }
   };
-  const PREFER = { screen: 'high', battery: 'high' };
+  const PREFER = { screen: 'high', case_size: 'high', battery: 'high' };
 
-  CR.criteria = (category) => CR.CRITERIA[category] || CR.CRITERIA.other;
+  CR.criteria = (category) => CR.CRITERIA[category] || CR.CRITERIA.smartphone;
 
   /** Положение значения между худшим и лучшим в категории: от 0 до 1. */
   const scale = (D, category) => {

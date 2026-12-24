@@ -18,7 +18,7 @@
   /** Рейтинг магазинов: доля лучших цен и средняя переплата относительно лучшей цены. */
   CR.shopBoard = (D, category) => {
     const items = pickProducts(D, category);
-    return D.shops.filter((s) => s.status === 'active').map((s) => {
+    return D.shops.filter((s) => s.status !== 'unsupported').map((s) => {
       const own = items.map((p) => ({ p, s: D.sum[p.id], o: D.offers[p.id].find((o) => o.shop === s.id && o.price > 0) })).filter((x) => x.o);
       const live = own.filter((x) => x.o.fresh && x.o.av === 'in_stock');
       const over = live.map((x) => CR.diff(x.o.price, x.s.best.price).pct);
@@ -34,7 +34,7 @@
 
   /** На сколько процентов цена каждого магазина выше лучшей: для тепловой карты. */
   CR.heat = (D, category) => {
-    const shops = D.shops.filter((s) => s.status === 'active');
+    const shops = D.shops.filter((s) => s.status !== 'unsupported');
     return { shops, rows: pickProducts(D, category).map((p) => ({ p, best: D.sum[p.id].best, cells: shops.map((s) => {
       const o = D.offers[p.id].find((x) => x.shop === s.id && x.price > 0);
       return o ? { offer: o, live: !!o.fresh && o.av === 'in_stock', pct: D.sum[p.id].best ? CR.diff(o.price, D.sum[p.id].best.price).pct : 0 } : null;

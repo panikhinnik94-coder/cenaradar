@@ -45,7 +45,7 @@ def site_data(con, site):
         'repo': site['repo'],
         'updated': con.execute('SELECT max(ok_at) FROM offers').fetchone()[0],
         'since': con.execute('SELECT min(seen_from) FROM price_points').fetchone()[0],
-        'shops': [{'id': r['id'], 'name': r['name'], 'site': r['site'], 'status': r['status'],
+        'shops': [{'id': r['id'], 'name': r['name'], 'name_in': r['name_in'], 'site': r['site'], 'status': r['status'],
                    'method': r['method'],
                    'note': {'ru': r['note_ru'], 'kk': r['note_kk'], 'en': r['note_en']}}
                   for r in con.execute('SELECT * FROM shops ORDER BY position')],
@@ -200,7 +200,7 @@ def money(value):
 def feed_files(con, site):
     """Общая лента изменений и отдельная лента каждого товара."""
     data = site_data(con, site)
-    shops = {s['id']: s['name'] for s in data['shops']}
+    shops = {s['id']: s['name_in'] or s['name'] for s in data['shops']}
     titles = {p['id']: p['title'] for p in data['products']}
 
     def entry(ev):

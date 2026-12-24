@@ -16,6 +16,7 @@ CREATE TABLE brands (
 CREATE TABLE shops (
   id       TEXT PRIMARY KEY,
   name     TEXT NOT NULL,
+  name_in  TEXT,                -- для оборота «в ...»: «в Белом Ветре»
   site     TEXT NOT NULL,
   status   TEXT NOT NULL CHECK (status IN ('active', 'home', 'unsupported')),
   method   TEXT,
