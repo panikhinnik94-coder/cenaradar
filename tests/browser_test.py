@@ -156,8 +156,9 @@ class Browser(unittest.TestCase):
     def test_saved_search(self):
         self.go('catalog.html?b=Samsung')
         self.page.click('#save')
-        self.page.click('dialog .btn')
-        self.go('cabinet.html')
+        self.page.evaluate("document.querySelector('dialog .btn').click(); location.href = 'cabinet.html'")
+        self.page.wait_for_url('**/cabinet.html')
+        self.wait('!!(window.CR && CR.D)')
         self.page.click('#searches a')
         self.page.wait_for_url('**/catalog.html?b=Samsung')
 

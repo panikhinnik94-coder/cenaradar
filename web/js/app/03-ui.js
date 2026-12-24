@@ -60,8 +60,9 @@
     d.setAttribute('aria-labelledby', id);
     d.innerHTML = esc(html`<div class="dlg-head"><h2 id="${id}">${title}</h2><button type="button" class="iconbtn" data-close aria-label="${CR.t('do.close')}">${CR.icon('close')}</button></div><div class="dlg-body">${body}</div>`);
     document.body.append(d);
-    const close = (value) => { result = value; d.close(); };
-    d.addEventListener('close', () => { d.remove(); resolve(result); });
+    const done = () => { d.remove(); resolve(result); };
+    const close = (value) => { result = value; d.close(); done(); };       // ответ сразу: событие close приходит позже
+    d.addEventListener('close', done);
     d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) close(); });
     if (setup) setup(d, close);
     d.showModal();
