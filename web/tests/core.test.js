@@ -196,6 +196,7 @@ test('проверка каталога в панели', () => {
 test('подсказки для новой модели', () => {
   eq(CR.guessMatch('Apple iPhone 17, 256 ГБ', 'Apple'), ['iphone', '17', '256']);
   eq(CR.guessMatch('Samsung Galaxy A57, 8/256 ГБ', 'Samsung'), ['galaxy', 'a57', '256']);
+  eq(CR.guessMatch('Honor 700, 8/256 ГБ', 'Honor'), ['honor', '700', '256']);
   assert.equal(CR.guessId('Apple iPhone 17, 256 ГБ', ['apple-iphone-17-256']), 'apple-iphone-17-256-2');
 });
 test('разбор заявки посетителя', () => {

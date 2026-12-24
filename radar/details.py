@@ -87,11 +87,11 @@ def _text(text):
 
 def _resolution(text):
     m = re.search(r'(\d{3,4})\s*[xх×*]\s*(\d{3,4})', text)
-    return '%s×%s' % m.groups() if m else None
+    return '%s×%s' % tuple(sorted(m.groups(), key=int, reverse=True)) if m else None
 
 
 def _cpu(text):
-    text = text.replace('N-series ', '')
+    text = re.sub(r'\s*(for Galaxy|\(SM\d+\))|^Qualcomm (?=Snapdragon)|N-series ', '', text).replace('MTK ', 'Dimensity ')
     if re.fullmatch(r'\d{4}', text):                     # «1610» без названия серии - это Exynos
         return 'Exynos ' + text
     return 'Apple ' + text if re.match(r'[AM]\d+\b', text) else text
@@ -129,11 +129,17 @@ def _protection(text):
     return m and m.group(1) + ' ATM'
 
 
-SYSTEMS = {'ios': 'iOS', 'ipad ос': 'iPadOS', 'ipados': 'iPadOS', 'watchos': 'watchOS', 'webos': 'webOS', 'без ос': 'DOS'}
+SYSTEMS = {'ios': 'iOS', 'ipad ос': 'iPadOS', 'ipados': 'iPadOS', 'watchos': 'watchOS', 'watch os': 'watchOS', 'webos': 'webOS',
+           'harmony os': 'HarmonyOS', 'без ос': 'DOS'}
 
 
 def _system(text):
-    return SYSTEMS.get(text.lower(), text)
+    return SYSTEMS.get(text.lower(), re.sub(r'^Win\b', 'Windows', text))
+
+
+def _video(text):
+    m = re.search(r'([248])\s*[KК]\b', text, re.I)
+    return m.group(1) + 'K' if m else 'Full HD' if re.search(r'full', text, re.I) else text
 
 
 def _matrix(text):
@@ -160,7 +166,7 @@ RULES = [
     ('camera', r'основная камера|разрешение основной', r'апертур|видео', _number),
     ('camera_all', r'основная камера', r'апертур|видео', _text),
     ('front', r'фронтальн', r'апертур|видео', _number),
-    ('video', r'запись видео|видеосъемк', None, _text),
+    ('video', r'запись видео|видеосъемк', None, _video),
     ('battery', r'(емкость|ёмкость) (аккумулятора|батареи)', r'кейс|футляр|вт|а/ч', _capacity),
     ('hours', r'время (автономной )?работы|время прослушивания', r'кейс|футляр', _hours),
     ('hours_case', r'время.*(кейс|футляр)', None, _hours),
@@ -229,4 +235,6 @@ def read_specs(found_pairs, wanted, category=None):
     for spec, v in extra.items():
         if v and spec in wanted:
             found.setdefault(spec, v)
+    if category in ('smartphone', 'tablet') and found.get('height', 0) < found.get('width', 0):
+        found['height'], found['width'] = found['width'], found['height']
     return found

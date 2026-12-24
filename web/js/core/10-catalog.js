@@ -52,10 +52,11 @@
       changed: [...b.keys()].filter((id) => a.has(id) && dump(a.get(id)) !== dump(b.get(id))) };
   };
 
-  /** Слова для проверки модели из названия: «Apple iPhone 17, 256 ГБ» -> iphone, 17, 256. */
+  /** Слова для проверки модели из названия: «Apple iPhone 17, 256 ГБ» -> iphone, 17, 256. Бренд остается, если без него одни числа. */
   CR.guessMatch = (title, brand) => {
-    const skip = new Set((String(brand || '') + ' смартфон планшет ноутбук наушники часы телевизор консоль колонка гб тб gb tb мм mm дюйм wi fi').toLowerCase().split(/\s+/));
-    return CR.uniq(String(title).toLowerCase().replace(/(\d+)\s*\/\s*(\d+)\s*(гб|gb)/g, '$2').replace(/(\d+)\s*(гб|gb)/g, '$1').replace(/[^a-zа-я0-9]+/g, ' ').trim().split(' ').filter((w) => w && !skip.has(w)));
+    const own = String(brand || '').toLowerCase().split(/\s+/).filter(Boolean), skip = new Set('смартфон планшет ноутбук наушники часы телевизор консоль колонка гб тб gb tb мм mm дюйм wi fi'.split(' '));
+    const words = CR.uniq(String(title).toLowerCase().replace(/(\d+)\s*\/\s*(\d+)\s*(гб|gb)/g, '$2').replace(/(\d+)\s*(гб|gb)/g, '$1').replace(/[^a-zа-я0-9]+/g, ' ').trim().split(' ').filter((w) => w && !skip.has(w))), short = words.filter((w) => !own.includes(w));
+    return short.some((w) => /[a-zа-я]/.test(w)) ? short : words;
   };
   CR.guessId = (title, taken) => {
     const base = String(title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'model';
