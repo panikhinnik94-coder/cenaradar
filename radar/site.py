@@ -14,6 +14,7 @@ import json
 import os
 import re
 import shutil
+import urllib.parse
 
 from . import db, export
 
@@ -182,6 +183,13 @@ def noscript_table(offers, shops, money, t, lang):
                                     html.escape(t('table.stock', lang)), body)
 
 
+def crumbs(product, category, lang, tpl):
+    query = 'c=' + category['id']
+    items = [('', tpl.text('nav.catalog', lang)), ('?' + query, category[lang]),
+             ('?%s&b=%s' % (query, urllib.parse.quote(product['brand'])), product['brand'])]
+    return ''.join('<li><a href="../catalog.html%s">%s</a></li>' % (html.escape(q), html.escape(text)) for q, text in items)
+
+
 def product_extra(site, product, offers, shops, best, lang, tpl):
     """Разметка schema.org: сам сайт публикует цены в том же виде, в каком их читает сборщик."""
     data = {'@context': 'https://schema.org', '@type': 'Product', 'name': product['title'],
@@ -207,6 +215,7 @@ def build(con, out, site, log=print):
     icons = load_icons()
     shops = {s['id']: s['name'] for s in data['shops']}
     best = {r['product_id']: r for r in con.execute('SELECT * FROM v_best_prices')}
+    categories = {c['id']: c for c in data['categories']}
     made = []
 
     def render(name, path, lang, title, desc, extra=None):
@@ -241,9 +250,10 @@ def build(con, out, site, log=print):
                    '%s | %s' % (title, tpl.text('brand.name', lang)), desc,
                    {'extra_head': product_extra(site, product, offers, shops, b, lang, tpl), 'og_type': 'product',
                     'body_attrs': ' data-product="%s"' % product['id'], 'product_title': html.escape(title),
+                    'crumbs': crumbs(product, categories[product['category']], lang, tpl),
                     'noscript': noscript_table(offers, shops, export.money, tpl.text, lang)})
         render('product.html', 'product.html', lang, tpl.text('product.unknown', lang), tpl.text('product.unknown.text', lang),
-               {'robots': 'noindex', 'product_title': '', 'noscript': ''})
+               {'robots': 'noindex', 'product_title': '', 'noscript': '', 'crumbs': ''})
 
     build_data(con, out, site, data)
     build_service_files(out, site, assets, data, made, stamp, tpl)

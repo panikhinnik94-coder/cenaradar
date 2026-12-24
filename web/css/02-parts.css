@@ -31,7 +31,7 @@ input[type=range]{width:100%;height:28px;accent-color:var(--ink)}
 .seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden;max-width:100%}
 .seg button,.seg label{min-height:40px;padding:0 14px;border:0;background:var(--paper);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .seg>*+*{border-left:1px solid var(--rule)}
-.seg [aria-pressed="true"],.seg label:has(input:checked){background:var(--ink);color:var(--paper)}
+.seg [aria-pressed="true"],.seg [aria-selected="true"],.seg label:has(input:checked){background:var(--ink);color:var(--paper)}
 .seg input{position:absolute;opacity:0}
 .seg button:focus-visible,.seg label:has(:focus-visible){outline:3px solid var(--focus);outline-offset:-3px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -57,6 +57,7 @@ input[type=range]{width:100%;height:28px;accent-color:var(--ink)}
 .empty{padding:36px 24px;text-align:center;background:var(--paper);border:1px dashed var(--edge);border-radius:var(--r)}
 .empty p{max-width:52ch;margin:0 auto 16px}
 .grid2{display:grid;gap:var(--gap)}
+.grid2>*{min-width:0}
 @media (min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 20px}
 .kv dt{color:var(--ink-2)}
@@ -127,10 +128,11 @@ a.tagcard:hover span{text-decoration:underline}
 .rail.tall .tagcard em{margin-top:2px}
 
 /* Таблицы */
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .table{width:100%;border-collapse:collapse;font-size:.9375rem}
 .table th,.table td{padding:11px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
 .table thead th{border-bottom:2px solid var(--ink);vertical-align:bottom;font-size:.875rem;color:var(--ink-2)}
+.table td:first-child:not(:last-child){min-width:140px}
 .table .r{text-align:right}
 .table tr:last-child>*{border-bottom:0}
 .table .best{background:var(--tag);color:var(--tag-ink)}

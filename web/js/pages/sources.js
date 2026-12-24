@@ -3,7 +3,7 @@ CR.page((D) => {
   'use strict';
   const html = CR.html, names = { active: ['ok', 'src.shops.on'], home: ['warn', 'src.shops.home'], unsupported: ['bad', 'src.shops.off'] };
   const last = (id) => D.raw.offers.filter((o) => o.shop === id && o.ok).map((o) => CR.ms(o.ok)).sort((a, b) => b - a)[0];
-  CR.put('#shops', html`<div class="sheet flush"><div class="scroll"><table class="table"><thead><tr><th>${CR.t('table.shop')}</th><th>${CR.t('cat.state')}</th><th>${CR.t('src.method')}</th><th>${CR.t('s.checked')}</th><th></th></tr></thead><tbody>${D.shops.map((s) => html`<tr><td><b>${s.name}</b></td><td><span class="state ${names[s.status][0]}">${CR.t(names[s.status][1])}</span></td><td>${s.method || ''}</td><td class="small">${last(s.id) ? CR.date(last(s.id), 'time') : ''}</td><td class="small soft">${CR.name(s.note)}</td></tr>`)}</tbody></table></div></div>`);
+  CR.put('#shops', html`<div class="sheet flush"><div class="scroll"><table class="table"><thead><tr><th>${CR.t('table.shop')}</th><th>${CR.t('cat.state')}</th><th>${CR.t('src.method')}</th><th>${CR.t('s.checked')}</th><th>${CR.t('src.note')}</th></tr></thead><tbody>${D.shops.map((s) => html`<tr><td><b>${s.name}</b></td><td><span class="state ${names[s.status][0]}">${CR.t(names[s.status][1])}</span></td><td>${s.method || ''}</td><td class="small">${last(s.id) ? CR.date(last(s.id), 'time') : ''}</td><td class="small soft">${CR.name(s.note)}</td></tr>`)}</tbody></table></div></div>`);
   const kind = (s) => (/^actions/.test(s) ? 'actions' : /browser|page/i.test(s) ? 'browser' : /copy|archive|stored/i.test(s) ? 'archive' : 'manual');
   const took = (r) => { const m = (CR.ms(r.finished) - CR.ms(r.started)) / 60000; return m >= 1 ? CR.t('count.minute', { n: Math.round(m) }) : ''; };
   let n = 15;

@@ -20,14 +20,14 @@
 </div>
 </nav>
 <div class="top-tools">
-<button type="button" class="find" data-open="search" aria-keyshortcuts="Control+K">{{icon search}}<span>{{t find.button}}</span><kbd>Ctrl K</kbd></button>
+<button type="button" class="find" data-open="search" aria-label="{{t find.button}}" aria-keyshortcuts="Control+K">{{icon search}}<span>{{t find.button}}</span><kbd aria-hidden="true" data-text="Ctrl K"></kbd></button>
 <div class="menu" data-menu>
-<button type="button" class="tool" aria-expanded="false" aria-controls="menu-lang" aria-label="{{t lang.label}}">{{icon globe}}<span class="tool-text">{{lang_short}}</span></button>
+<button type="button" class="tool" aria-expanded="false" aria-controls="menu-lang">{{icon globe}}<span class="sr">{{t lang.label}}</span><span class="tool-text">{{lang_short}}</span></button>
 <ul id="menu-lang" class="menu-right" hidden>{{switch}}</ul>
 </div>
 <button type="button" class="tool" id="theme" aria-label="{{t theme.label}}">{{icon moon}}</button>
-<a class="tool" href="{{root}}watch.html" data-nav="watch" aria-label="{{t nav.watch}}">{{icon bell}}<span class="count" data-count="watch" hidden></span></a>
-<a class="tool" href="{{root}}cabinet.html" data-nav="cabinet" aria-label="{{t nav.cabinet}}">{{icon user}}<span class="tool-text" data-user></span></a>
+<a class="tool" href="{{root}}watch.html" data-nav="watch">{{icon bell}}<span class="sr">{{t nav.watch}}</span><span class="count" data-count="watch" hidden></span></a>
+<a class="tool" href="{{root}}cabinet.html" data-nav="cabinet">{{icon user}}<span class="sr">{{t nav.cabinet}}</span><span class="tool-text" data-user></span></a>
 </div>
 </div>
 </header>

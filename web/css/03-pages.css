@@ -15,6 +15,7 @@
 .event-icon{padding-top:2px;color:var(--ink-2)}
 .event.price_down .event-icon{color:var(--down)}
 .event.price_up .event-icon{color:var(--up)}
+.event a{display:inline-block;padding:2px 0}
 .event-price{text-align:right}
 .event-price .small{display:block}
 @media (min-width:900px){.events.two{display:grid;grid-template-columns:1fr 1fr}.events.two .event{border-top:0}.events.two .event:nth-child(n+3){border-top:1px solid var(--rule)}.events.two .event:nth-child(even){border-left:1px solid var(--rule)}}
@@ -184,7 +185,7 @@ dialog.palette{margin-top:9vh;width:min(640px,100% - 24px)}
 .compare{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r)}
 .compare table{min-width:560px;table-layout:fixed}
 .compare thead td,.compare tbody th{width:190px}
-@media (max-width:640px){.compare thead td,.compare tbody th{width:112px}.compare .table th,.compare .table td{padding:9px 8px}}
+@media (max-width:640px){.compare thead td,.compare tbody th{width:116px}.compare .table th,.compare .table td{padding:9px 8px}.compare .table tbody th,.compare .table tfoot th{font-size:.8125rem;hyphens:auto}.compare .price{font-size:1.625rem}}
 .compare thead th{min-width:170px;font-size:1rem;color:var(--ink);vertical-align:top}
 .compare tbody th,.compare tfoot th{font-weight:400;color:var(--ink-2)}
 .compare-name{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}

@@ -34,7 +34,7 @@
     });
     document.addEventListener('click', (e) => { if (!e.target.closest('[data-menu]')) closeMenus(); });
     const nav = doc.dataset.nav;
-    CR.$$('[data-nav="' + nav + '"]').forEach((a) => a.setAttribute('aria-current', 'page'));
+    CR.$$('a[data-nav="' + nav + '"]').forEach((a) => a.setAttribute('aria-current', 'page'));
     if (CR.$('#menu-more [aria-current="page"]')) CR.$('.nav-more').classList.add('on');
     // при смене языка остаются выбранные фильтры
     CR.$$('#menu-lang a').forEach((a) => { a.addEventListener('click', () => { a.href = a.getAttribute('href').split('?')[0] + location.search + location.hash; try { localStorage.setItem('cr:lang', a.hreflang); } catch (e) { /* не запомним, и ладно */ } }); });
@@ -145,6 +145,12 @@
   /** Фоновая проверка живет отдельно от страниц, поэтому тексты и язык записываются в общую базу. */
   const forWorker = () => S.setMeta('worker', { lang: CR.lang, name: CR.t('brand.name'), hit: CR.t('alert.hit'), price_down: CR.t('alert.price_down'), in_stock: CR.t('alert.in_stock'), many: CR.t('alert.many.short') }).catch(() => {});
 
+  /** Таблицы шире экрана можно прокручивать с клавиатуры. */
+  const scrollable = CR.debounce(() => CR.$$('.scroll,.codebox').forEach((el) => {
+    const wide = el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
+    if (wide && !el.querySelector('a,button,input,select,[tabindex]')) el.tabIndex = 0; else if (el.getAttribute('tabindex') === '0') el.removeAttribute('tabindex');
+  }), 200);
+
   // ---- Приложение ----
   const pwa = () => {
     if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
@@ -152,11 +158,12 @@
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); CR.installPrompt = e; document.dispatchEvent(new Event('cr:install')); });
   };
 
+  const reveal = () => doc.classList.remove('wait');
   const start = async () => {
     menus(); themeIcon();
     CR.$('#theme').onclick = () => CR.setTheme(doc.dataset.theme === 'dark' ? 'light' : 'dark');
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (CR.themeChoice() === 'auto') CR.setTheme('auto'); });
-    if (!window.CR_DATA) { CR.put('#banner', html`<div class="note warn" role="alert">${CR.icon('warn')}<div>${CR.t('error.data')}</div></div>`); return; }
+    if (!window.CR_DATA) { CR.put('#banner', html`<div class="note warn" role="alert">${CR.icon('warn')}<div>${CR.t('error.data')}</div></div>`); reveal(); return; }
     let data = window.CR_DATA, history = window.CR_HISTORY || null;
     try { if (sessionStorage.getItem('cr:demo')) { const d = CR.demo(data); data = d.data; history = d.history; } } catch (e) { /* обычный режим */ }
     try { await S.ready; } catch (e) { console.error(e); S.mode = 'memory'; }
@@ -174,7 +181,8 @@
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
       if (((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'k' || e.key.toLowerCase() === 'л')) || (e.key === '/' && !typing)) { e.preventDefault(); CR.openSearch(); }
     });
-    pages.forEach(run);
+    pages.forEach(run); reveal();
+    new MutationObserver(scrollable).observe(CR.$('main'), { childList: true, subtree: true }); window.addEventListener('resize', scrollable); scrollable();
     alerts().catch((e) => console.warn(e)); forWorker(); pwa();
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
   };

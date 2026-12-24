@@ -7,7 +7,7 @@ cabinet.noname = Без имени | Атаусыз | Unnamed
 
 me.h = Профиль | Профиль | Profile
 me.name = Имя | Аты | Name
-me.name.hint = Видно в шапке сайта | Сайт тақырыбында көрінеді | Shown at the top of the site
+me.name.hint = Видно в шапке сайта | Сайттың жоғарғы жағында көрінеді | Shown at the top of the site
 me.saved = Имя сохранено | Аты сақталды | Name saved
 me.lock.h = Пароль | Құпиясөз | Password
 me.lock.off = Профиль открыт для всех, кто пользуется этим браузером. | Профиль осы браузерді қолданатындардың бәріне ашық. | Anyone using this browser can open the profile.

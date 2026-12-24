@@ -69,7 +69,7 @@ CR.page((D) => {
   };
   const state = () => {
     const shops = D.shops.filter((s) => s.status === 'active'), act = (id, title, text, extra) => html`<li><div><h3>${title}</h3><p class="small soft">${text}</p>${extra || ''}</div><button type="button" class="btn line small" id="${id}">${CR.icon('play')}${CR.t('adm.do.h')}</button></li>`;
-    CR.put('#panel', html`<ul class="rows sheet acts">${act('do-collect', CR.t('adm.do.collect'), CR.t('adm.do.collect.text'), html`<label class="field small-field"><span class="sr">${CR.t('f.shop')}</span><select id="which">${CR.options([['', CR.t('adm.do.all')]].concat(shops.map((s) => [s.id, s.name])), '')}</select></label>`)}${act('do-build', CR.t('adm.do.build'), CR.t('adm.do.build.text'))}${act('do-find', CR.t('adm.do.find'), CR.t('adm.do.find.text'))}${act('do-probe', CR.t('adm.do.probe'), CR.t('adm.do.probe.text'), html`<label class="field small-field"><span class="sr">${CR.t('adm.do.probe.url')}</span><input id="probe-url" type="url" placeholder="https://"></label>`)}</ul>
+    CR.put('#panel', html`<h2 class="sr">${CR.t('adm.do.h')}</h2><ul class="rows sheet acts">${act('do-collect', CR.t('adm.do.collect'), CR.t('adm.do.collect.text'), html`<label class="field small-field"><span class="sr">${CR.t('f.shop')}</span><select id="which">${CR.options([['', CR.t('adm.do.all')]].concat(shops.map((s) => [s.id, s.name])), '')}</select></label>`)}${act('do-build', CR.t('adm.do.build'), CR.t('adm.do.build.text'))}${act('do-find', CR.t('adm.do.find'), CR.t('adm.do.find.text'))}${act('do-probe', CR.t('adm.do.probe'), CR.t('adm.do.probe.text'), html`<label class="field small-field"><span class="sr">${CR.t('adm.do.probe.url')}</span><input id="probe-url" type="url" placeholder="https://"></label>`)}</ul>
       <h2 class="panel-title">${CR.t('adm.runs.h')}</h2><div id="runs"><p class="soft">...</p></div>`);
     CR.$('#do-collect').onclick = (e) => start('collect.yml', { shop: CR.$('#which').value }, e.currentTarget);
     CR.$('#do-build').onclick = (e) => start('site.yml', undefined, e.currentTarget);
@@ -178,7 +178,7 @@ CR.page((D) => {
   };
 
   const show = () => {
-    CR.put('#tabs', TABS.map((t) => html`<button type="button" role="tab" id="tab-${t}" data-tab="${t}" aria-selected="${t === tab ? 'true' : 'false'}" aria-pressed="${t === tab ? 'true' : 'false'}" aria-controls="panel" tabindex="${t === tab ? 0 : -1}">${CR.t('adm.tab.' + t)}</button>`));
+    CR.put('#tabs', TABS.map((t) => html`<button type="button" role="tab" id="tab-${t}" data-tab="${t}" aria-selected="${t === tab ? 'true' : 'false'}" aria-controls="panel" tabindex="${t === tab ? 0 : -1}">${CR.t('adm.tab.' + t)}</button>`));
     CR.$('#panel').setAttribute('aria-labelledby', 'tab-' + tab);
     ({ state, catalog, requests, alerts })[tab]();
   };

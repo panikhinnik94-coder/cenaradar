@@ -12,7 +12,7 @@ CR.page((D) => {
     if (pts.length < 3) { now.textContent = ''; CR.put(box, html`<p class="soft">${CR.t('a.index.few')}</p>`); return; }
     const a = pts[0], b = pts[pts.length - 1], p = CR.round((b.value - a.value) / a.value * 100, 1);
     now.textContent = p ? CR.t('a.index.now', { v: CR.num(b.value, 1), d: CR.date(a.t, 'day'), dir: CR.t(p < 0 ? 'a.index.down' : 'a.index.up'), p: CR.pct(Math.abs(p)) }) : CR.t('a.index.flat');
-    CR.lineChart(box, { label: CR.t('a.index.h'), smooth: true, from: a.t, to: b.t, value: (v) => CR.num(v, 1), tick: (v) => CR.num(v, v % 1 ? 1 : 0), series: [{ id: 'index', name: CR.t('a.index.h'), color: 'var(--c1)', points: pts.map((x) => ({ t: x.t, y: x.value })) }], refs: [{ y: 100, label: '100' }] });
+    CR.lineChart(box, { label: CR.t('a.index.h'), smooth: true, from: a.t, to: b.t, value: (v) => CR.num(v, 1), tick: (v) => CR.num(v, v % 1 ? 2 : 0), series: [{ id: 'index', name: CR.t('a.index.h'), color: 'var(--c1)', points: pts.map((x) => ({ t: x.t, y: x.value })) }], refs: [{ y: 100, label: '100' }] });
   };
   const boards = () => {
     const rows = CR.shopBoard(D, f.category).filter((b) => b.inStock > 0);

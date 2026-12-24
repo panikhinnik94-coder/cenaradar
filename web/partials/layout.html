@@ -23,7 +23,7 @@
 <link rel="preload" href="{{base}}assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{base}}assets/fonts/fira-x800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{css}}">
-<script>(function(d){try{var t=localStorage.getItem('cr:theme')}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})(document.documentElement)</script>
+<script>(function(d){try{var t=localStorage.getItem('cr:theme')}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.classList.add('wait');setTimeout(function(){d.classList.remove('wait')},4000)})(document.documentElement)</script>
 {{extra_head}}
 {{scripts}}
 </head>

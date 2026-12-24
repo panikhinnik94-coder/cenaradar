@@ -70,6 +70,7 @@ src.shops.h = Состояние магазинов | Дүкендердің к�
 src.shops.on = Проверяется автоматически | Автоматты түрде тексеріледі | Checked automatically
 src.shops.home = Проверяется вручную | Қолмен тексеріледі | Checked manually
 src.shops.off = Не подключен | Қосылмаған | Not connected
+src.note = Примечание | Ескерту | Note
 src.method = Откуда цена | Баға көзі | Price source
 src.runs.h = Журнал проверок | Тексеру журналы | Check log
 src.runs.text = Каждая строка: один обход магазинов. | Әр жол: дүкендерді бір аралау. | Each row is one round of the shops.

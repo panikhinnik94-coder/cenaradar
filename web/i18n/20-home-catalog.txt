@@ -30,6 +30,7 @@ home.start.sale.text = Посмотрите, продавалась ли тех�
 cat.title = Каталог техники и цен | Техника және баға каталогы | Catalogue of electronics and prices
 cat.desc = Смартфоны, планшеты, ноутбуки, наушники, часы, консоли и телевизоры с лучшими ценами в магазинах Казахстана. | Қазақстан дүкендеріндегі ең төмен бағалы смартфон, планшет, ноутбук, құлаққап, сағат, консоль және теледидарлар. | Phones, tablets, laptops, headphones, watches, consoles and TVs with the best prices in shops across Kazakhstan.
 cat.h1 = Каталог | Каталог | Catalogue
+cat.results = Модели и цены | Модельдер мен бағалар | Models and prices
 cat.found = Найдено: {n:model} | Табылды: {n:model} | Found: {n:model}
 cat.none = С такими условиями ничего не нашлось. Уберите часть фильтров или измените запрос. | Мұндай шарттармен ештеңе табылмады. Сүзгілердің бір бөлігін алып тастаңыз немесе сұрауды өзгертіңіз. | Nothing matches. Remove some filters or change the search.
 cat.search = Поиск по названию | Атауы бойынша іздеу | Search by name

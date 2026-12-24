@@ -29,6 +29,9 @@
 [hidden]{display:none!important}
 html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--plane);color:var(--ink);font:400 1rem/1.5 var(--text);min-height:100vh;display:flex;flex-direction:column;overflow-wrap:break-word}
+/* Пока сценарии не готовы, пустые места не видны: так страница не дергается при загрузке */
+.wait main>*,.wait .foot{visibility:hidden}
+.wait main .head,.wait main .hero h1,.wait main .crumbs,.wait main .product-title{visibility:visible}
 main{flex:1;outline:0;padding-bottom:72px}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset,table{margin:0;padding:0;border:0}
 ul,ol{list-style:none}
@@ -63,6 +66,7 @@ button{cursor:pointer}
 .top{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink)}
 .top-in{display:flex;align-items:center;gap:8px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;font:800 1.75rem/1 var(--big);text-decoration:none;margin-right:12px;white-space:nowrap}
+[data-theme="dark"] .logo img{border-radius:50%;box-shadow:0 0 0 1.5px var(--edge)}
 .nav{display:none;align-items:center;gap:2px}
 .nav>a,.nav-more{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 11px;border:0;background:none;text-decoration:none;border-radius:var(--r);white-space:nowrap}
 .nav>a:hover,.nav-more:hover,.tool:hover{background:var(--sunk)}
@@ -73,6 +77,7 @@ button{cursor:pointer}
 .find:hover{background:var(--sunk)}
 .find span,.find kbd{display:none}
 kbd{font:400 .8125rem/1 var(--text);border:1px solid var(--edge);border-radius:var(--r);padding:3px 6px;color:var(--ink-2)}
+kbd[data-text]::before{content:attr(data-text)}
 .tool{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;border-radius:var(--r);text-decoration:none}
 .tool-text{display:none;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .count{display:inline-block;min-width:20px;padding:0 5px;border-radius:10px;background:var(--ink);color:var(--paper);font:600 .8125rem/20px var(--text);text-align:center}

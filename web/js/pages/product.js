@@ -10,7 +10,7 @@ CR.page((D) => {
   const s = D.sum[id], cat = D.raw.categories.find((c) => c.id === p.category), title = CR.title(p);
   if (!document.documentElement.dataset.product) document.title = title + ' | ' + CR.t('brand.name');
   CR.$('#title').textContent = title;
-  CR.put('#crumbs', html`<li><a href="${CR.link('catalog.html')}">${CR.t('nav.catalog')}</a></li><li><a href="${CR.link('catalog.html', { c: cat.id })}">${CR.name(cat)}</a></li><li><a href="${CR.link('catalog.html', { c: cat.id, b: p.brand })}">${p.brand}</a></li>`);
+  if (!CR.$('#crumbs').children.length) CR.put('#crumbs', html`<li><a href="${CR.link('catalog.html')}">${CR.t('nav.catalog')}</a></li><li><a href="${CR.link('catalog.html', { c: cat.id })}">${CR.name(cat)}</a></li><li><a href="${CR.link('catalog.html', { c: cat.id, b: p.brand })}">${p.brand}</a></li>`);
   S.ready.then(() => { if (!S.locked && S.data.recent[0] !== id) S.update((d) => { d.recent = CR.uniq([id].concat(d.recent)).slice(0, 12); }, 'recent'); });
 
   const offers = D.offers[id].slice().sort((a, b) => (s.pool.includes(b) - s.pool.includes(a)) || (a.price || 1e12) - (b.price || 1e12));
@@ -55,8 +55,8 @@ CR.page((D) => {
   CR.put('#body', html`
     <div class="product-top">
       <div class="product-main"><div id="rail"></div>${verdict()}</div>
-      <aside class="product-side">${summary()}
-        <div class="actions"><button type="button" class="btn line" data-fav="${id}" aria-pressed="false">${CR.icon('heart')}<span data-text></span></button><button type="button" class="btn line" data-cmp="${id}" aria-pressed="false">${CR.icon('scales')}<span data-text></span></button><button type="button" class="btn line" data-basket="${id}">${CR.icon('basket')}${CR.t('basket.add')}</button><button type="button" class="btn line" id="share">${CR.icon('share')}${CR.t('do.share')}</button></div></aside>
+      <div class="product-side">${summary()}
+        <div class="actions"><button type="button" class="btn line" data-fav="${id}" aria-pressed="false">${CR.icon('heart')}<span data-text></span></button><button type="button" class="btn line" data-cmp="${id}" aria-pressed="false">${CR.icon('scales')}<span data-text></span></button><button type="button" class="btn line" data-basket="${id}">${CR.icon('basket')}${CR.t('basket.add')}</button><button type="button" class="btn line" id="share">${CR.icon('share')}${CR.t('do.share')}</button></div></div>
     </div>
     <div class="product-grid">
       <div class="product-main">
