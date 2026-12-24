@@ -26,13 +26,21 @@ jobs:
       - name: Логика сайта
         run: node --test web/tests/*.test.js
   browser:
-    name: Сценарии в браузере
+    name: Сценарии в ${{ matrix.engine }}
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chrome, firefox, webkit]        # webkit - движок Safari
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
       - run: pip install playwright==1.63.0
+      - if: matrix.engine != 'chrome'            # Chrome на серверах GitHub уже есть
+        run: python -m playwright install --with-deps ${{ matrix.engine }}
       - run: python -W ignore tests/browser_test.py -v
+        env:
+          ENGINE: ${{ matrix.engine }}

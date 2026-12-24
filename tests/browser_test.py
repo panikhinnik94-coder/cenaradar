@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """Сквозная проверка сайта в настоящем браузере: python tests/browser_test.py
 
-Нужны пакет playwright и Chrome. Вместо GitHub для админ-панели отвечает заглушка,
+Нужны пакет playwright и Chrome. Другой браузер: ENGINE=firefox или ENGINE=webkit (движок Safari).
+Вместо GitHub для админ-панели отвечает заглушка,
 поэтому тест ничего не меняет в репозитории.
 """
 import base64
@@ -22,6 +23,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 from radar import cli  # noqa: E402
 
+ENGINE = os.environ.get('ENGINE', 'chrome')
 CHROME = os.environ.get('CHROME') or next((p for p in ('/usr/bin/google-chrome', '/usr/bin/chromium') if os.path.exists(p)), None)
 FLAGS = ['--no-sandbox', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--no-first-run']
 
@@ -45,12 +47,16 @@ class Browser(unittest.TestCase):
         cls.base = 'http://127.0.0.1:%d/' % server.server_port
         play = sync_playwright().start()
         cls.addClassCleanup(play.stop)
-        cls.chrome = play.chromium.launch(executable_path=CHROME, args=FLAGS)
-        cls.addClassCleanup(cls.chrome.close)
+        cls.browser = play.chromium.launch(executable_path=CHROME, args=FLAGS) if ENGINE == 'chrome' else getattr(play, ENGINE).launch()
+        cls.addClassCleanup(cls.browser.close)
 
     def setUp(self):
         self.errors = []
-        self.context = self.chrome.new_context(viewport={'width': 1280, 'height': 900}, locale='ru-RU', permissions=['clipboard-read', 'clipboard-write'])
+        self.new_window()
+
+    def new_window(self, **more):
+        extra = {'permissions': ['clipboard-read', 'clipboard-write']} if ENGINE == 'chrome' else {}
+        self.context = self.browser.new_context(viewport={'width': 1280, 'height': 900}, locale='ru-RU', **extra, **more)
         self.addCleanup(self.context.close)
         self.page = self.open_page()
 
@@ -61,7 +67,8 @@ class Browser(unittest.TestCase):
         return page
 
     def tearDown(self):
-        self.assertEqual(self.errors, [])
+        # Firefox пишет так о запросах, которые прервал уход со страницы
+        self.assertEqual([e for e in self.errors if 'ServiceWorker intercepted the request' not in e], [])
 
     def wait(self, condition, page=None, seconds=8):
         """Ждет, пока выражение станет истинным. Встроенное ожидание Playwright запрещено политикой страницы."""
@@ -279,7 +286,7 @@ class Browser(unittest.TestCase):
         self.page.click('[data-move]')
         self.page.wait_for_selector('dialog svg.qr')
         link = self.page.input_value('dialog input')
-        phone = self.chrome.new_context()
+        phone = self.browser.new_context()
         self.addCleanup(phone.close)
         page = phone.new_page()
         page.goto(link)
@@ -359,6 +366,7 @@ class Browser(unittest.TestCase):
         self.page.click('[data-demo-off]')
         self.wait('window.CR && CR.D && !CR.D.raw.demo')
 
+    @unittest.skipUnless(ENGINE == 'chrome', 'в этом движке Playwright не отключает сеть у фонового обработчика')
     def test_works_offline(self):
         self.go('index.html')
         self.page.evaluate('navigator.serviceWorker.ready')
@@ -402,6 +410,7 @@ class Browser(unittest.TestCase):
                 route.fulfill(status=204, body='')
             else:
                 route.fulfill(status=200, content_type='application/json', headers={'access-control-allow-origin': '*'}, body=json.dumps(answer))
+        self.new_window(service_workers='block')                          # иначе WebKit не дает подменить ответы GitHub
         self.context.route('https://api.github.com/**', github)
         self.go('admin.html')
         self.page.click('#do-build')

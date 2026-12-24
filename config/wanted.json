@@ -1,6 +1,5 @@
 [
   {"id": "iph17-512", "title": "Apple iPhone 17, 512 ГБ", "brand": "Apple", "category": "smartphone", "match": ["iphone", "17", "512"], "exclude": ["pro", "max", "air", "17e"], "specs": {"storage": 512}},
-  {"id": "tabs12ultra", "title": "Samsung Galaxy Tab S12 Ultra, 256 ГБ", "brand": "Samsung", "category": "tablet", "match": ["tab", "s12", "ultra", "256"], "exclude": [], "specs": {"storage": 256}},
   {"id": "airpods4anc", "title": "Apple AirPods 4 с шумоподавлением", "brand": "Apple", "category": "headphones", "match": ["airpods", "4", "noise"], "exclude": ["pro", "max"], "specs": {"noise": 1}},
   {"id": "buds4", "title": "Samsung Galaxy Buds4", "brand": "Samsung", "category": "headphones", "match": ["galaxy", "buds_4"], "exclude": ["pro"], "specs": {}},
   {"id": "ps5slim", "title": "Sony PlayStation 5 Slim", "brand": "Sony", "category": "console", "match": ["playstation", "5", "slim"], "exclude": ["pro", "digital", "геймпад", "игра", "подставка"], "specs": {}},

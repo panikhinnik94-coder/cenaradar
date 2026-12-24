@@ -187,6 +187,7 @@ def normalize(text):
     t = re.sub(r'(\d+)\s*(gb|гб)\b', r'\1gb', t)
     t = re.sub(r'(\d+)\s*(tb|тб)\b', r'\1tb', t)
     t = re.sub(r'(\d+)\s*(mm|мм)\b', r'\1mm', t)
+    t = re.sub(r'\b(\d+)(st|nd|rd|th)\b', r'\1', t)                  # AirPods Pro 3rd Generation
     return re.sub(r'[^a-zа-я0-9]+', ' ', t).strip()
 
 
