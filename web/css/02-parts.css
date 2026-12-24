@@ -114,13 +114,13 @@ a.tagcard:hover span{text-decoration:underline}
   @keyframes swing{0%{transform:rotate(5deg)}35%{transform:rotate(-3deg)}65%{transform:rotate(1.4deg)}100%{transform:none}}
 }
 /* На узком экране рейка вертикальная */
-.rail.tall{display:grid;grid-template-columns:56px 9px 1fr}
+.rail.tall{display:grid;grid-template-columns:62px 9px 1fr}
 .rail.tall .rail-line{width:9px;height:100%;grid-column:2;grid-row:1}
 .rail.tall .rail-ticks{height:100%;grid-column:1;grid-row:1}
 .rail.tall .rail-ticks span{left:0;right:10px;bottom:auto;transform:translateY(-50%);text-align:right;line-height:1.1}
 .rail.tall .rail-ticks span::after{left:auto;right:-10px;bottom:auto;top:50%;width:6px;height:1px}
 .rail.tall .rail-tags{grid-column:3;grid-row:1;height:var(--h)}
-.rail.tall svg{left:65px;top:0;width:44px;height:100%}
+.rail.tall svg{left:71px;top:0;width:44px;height:100%}
 .rail.tall .tagcard{left:40px;width:auto;right:0;padding:9px 12px 9px 30px;transform-origin:-26px 50%}
 .rail.tall .tagcard::before{left:10px;top:50%;margin:-4px 0 0}
 .rail.tall .tagcard b{font-size:1.75rem}

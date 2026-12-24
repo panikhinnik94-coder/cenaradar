@@ -13,6 +13,7 @@ rail.best = дешевле всех | ең арзаны | the lowest price
 rail.more = дороже на {v} | {v} қымбат | {v} more
 rail.label = Цены в магазинах: {title} | Дүкендердегі баға: {title} | Prices in shops: {title}
 rail.thousand = {v} тыс. | {v} мың | {v}k
+rail.million = {v} млн | {v} млн | {v}m
 
 event.price_down = Подешевел в {shop} | {shop} дүкенінде арзандады | Reduced at {shop}
 event.price_up = Подорожал в {shop} | {shop} дүкенінде қымбаттады | Increased at {shop}

@@ -34,26 +34,31 @@
     };
   };
 
+  /** Оценка модели по каждому качеству и среднее по категории; качества, по которым нет данных, пропускаются. */
+  const rate = (D, category) => {
+    const crit = CR.criteria(category), norm = scale(D, category), items = D.products.filter((p) => p.category === category), usual = {};
+    const part = (c, p) => {
+      const vals = Object.entries(crit[c]).map(([id, k]) => [norm(id, p.specs[id]), k, id]).filter((x) => x[0] !== null);
+      return vals.length ? { score: CR.sum(vals.map((x) => x[0] * x[1])) / CR.sum(vals.map((x) => x[1])), specs: vals.map((x) => x[2]) } : null;
+    };
+    Object.keys(crit).forEach((c) => { const all = items.map((p) => part(c, p)).filter(Boolean); if (all.length) usual[c] = CR.sum(all.map((x) => x.score)) / all.length; });
+    return { part, usual };
+  };
+  /** Качества, по которым модели категории можно сравнить. */
+  CR.qualities = (D, category) => Object.keys(rate(D, category).usual);
+
   /**
-   * weights: {battery: 0..3, camera: 0..3, ...}. Если характеристики нет на карточке,
-   * она не дает ни плюса, ни минуса, а товар помечается как оцененный частично.
+   * weights: {battery: 0..3, camera: 0..3, ...}. Если характеристики нет на карточке, вместо нее
+   * берется среднее по категории: пробел в описании не делает модель ни лучше, ни хуже.
    */
   CR.pick = (D, opt) => {
-    const crit = CR.criteria(opt.category), norm = scale(D, opt.category);
-    const names = Object.keys(crit).filter((c) => (opt.weights || {})[c] > 0);
+    const { part, usual } = rate(D, opt.category), names = Object.keys(usual).filter((c) => (opt.weights || {})[c] > 0);
     const rows = CR.catalog(D, { category: opt.category, min: opt.min, max: opt.max, stock: true, brands: opt.brands, sort: 'cheap' });
     const total = CR.sum(names.map((c) => opt.weights[c]));
     const out = rows.map(({ p, s }) => {
-      let got = 0, known = 0;
-      const parts = names.map((c) => {
-        const vals = Object.entries(crit[c]).map(([id, k]) => [norm(id, p.specs[id]), k, id]).filter((x) => x[0] !== null);
-        const w = opt.weights[c];
-        if (!vals.length) return { id: c, score: null, weight: w };
-        const score = CR.sum(vals.map((x) => x[0] * x[1])) / CR.sum(vals.map((x) => x[1]));
-        got += score * w; known += w;
-        return { id: c, score, weight: w, specs: vals.map((x) => x[2]) };
-      });
-      return { p, s, parts, quality: known ? got / known : 0, full: known === total };
+      const parts = names.map((c) => Object.assign({ id: c, score: null, weight: opt.weights[c] }, part(c, p)));
+      const got = CR.sum(parts.map((x) => (x.score === null ? usual[x.id] : x.score) * x.weight));
+      return { p, s, parts, quality: total ? got / total : 0, full: parts.every((x) => x.score !== null) };
     });
     const prices = out.map((r) => r.s.best.price), lo = Math.min(...prices), hi = Math.max(...prices);
     const thrift = CR.clamp(opt.thrift === undefined ? 0.3 : opt.thrift, 0, 1);      // насколько важна низкая цена

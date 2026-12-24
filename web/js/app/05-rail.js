@@ -57,7 +57,7 @@
         box.style.setProperty('--h', H + 'px');
         const pos = CR.spread(prices.map((v) => at(v, H)), size, 10, 0, H);
         cards.forEach((c, i) => { c.style.top = f1(pos[i] - c.offsetHeight / 2) + 'px'; });
-        ticks.innerHTML = CR.ticks(lo, hi, 5).list.map((v) => { const y = at(v, H); return y < 10 || y > H - 10 ? '' : '<span style="top:' + f1(y) + 'px">' + (CR.currency === 'KZT' ? CR.t('rail.thousand', { v: CR.num(v / 1000) }) : CR.num(CR.inCurrency(v))) + '</span>'; }).join('');
+        ticks.innerHTML = CR.ticks(lo, hi, 5).list.map((v) => { const y = at(v, H); return y < 10 || y > H - 10 ? '' : '<span style="top:' + f1(y) + 'px">' + (CR.currency !== 'KZT' ? CR.num(CR.inCurrency(v)) : v >= 1e6 ? CR.t('rail.million', { v: CR.num(v / 1e6, 2) }) : CR.t('rail.thousand', { v: CR.num(v / 1000) })) + '</span>'; }).join('');
         strings.setAttribute('viewBox', '0 0 44 ' + H);
         strings.innerHTML = prices.map((v, i) => { const a = f1(at(v, H)), b = f1(pos[i]); return '<path d="M0 ' + a + 'C22 ' + a + ' 18 ' + b + ' 50 ' + b + '"/><circle cx="0" cy="' + a + '" r="3.500"/>'; }).join('');
       } else {

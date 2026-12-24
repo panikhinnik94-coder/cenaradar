@@ -8,7 +8,7 @@ CR.page((D) => {
     const step = prices[prices.length - 1] > 200000 ? 10000 : 5000;
     return { lo: Math.floor(prices[0] / step) * step, hi: Math.ceil(prices[prices.length - 1] / step) * step, step, min: prices[0], mid: prices[Math.floor(prices.length / 2)] };
   };
-  const weightsFor = () => { const names = Object.keys(CR.criteria(f.category)); f.weights = Object.fromEntries(names.map((c, i) => [c, q['w.' + c] !== undefined && f.category === (q.c || f.category) ? CR.clamp(+q['w.' + c] || 0, 0, 3) : i < 2 ? 2 : 1])); };
+  const weightsFor = () => { const names = CR.qualities(D, f.category); f.weights = Object.fromEntries(names.map((c, i) => [c, q['w.' + c] !== undefined && f.category === (q.c || f.category) ? CR.clamp(+q['w.' + c] || 0, 0, 3) : i < 2 ? 2 : 1])); };
   weightsFor();
 
   const form = () => {

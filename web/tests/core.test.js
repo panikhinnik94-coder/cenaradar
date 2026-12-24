@@ -99,6 +99,8 @@ test('подбор: важность качеств меняет порядок'
   assert.equal(first({}, 1), 'z');
   const z = CR.pick(D, { category: 'smartphone', weights: { camera: 2, battery: 1 } }).find((r) => r.p.id === 'z');
   eq([z.full, z.parts.find((p) => p.id === 'camera').score], [false, null]);
+  assert.ok(z.quality > 0 && z.quality < 1);                         // вместо пробела среднее, а не ноль и не максимум
+  eq(CR.qualities(D, 'tv'), []);
 });
 
 test('рейтинг магазинов и карта цен', () => {
