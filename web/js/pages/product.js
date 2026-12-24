@@ -24,7 +24,7 @@ CR.page((D) => {
   const verdict = () => {
     const v = CR.verdict(D, id, 180);
     if (v.level === 'none') return '';
-    return html`<section class="sheet verdict-box"><h2>${CR.t('verdict.h')}</h2><p class="verdict ${v.level}">${CR.t('verdict.' + (v.level === 'few' && v.days < 1 ? 'today' : v.level), { v: share(v.cheaperShare || 0), n: v.days, m: v.checks })}</p>${v.max > v.min ? html`<p class="soft small">${CR.t('verdict.range', { a: CR.money(v.min), b: CR.money(v.max) })}</p>` : ''}<div class="seen"><label for="seen-price">${CR.t('seen.label')}</label><input id="seen-price" inputmode="numeric" autocomplete="off" placeholder="${CR.num(Math.round(s.best.price * 1.03 / 1000) * 1000)}"><output for="seen-price" id="seen-answer"></output></div></section>`;
+    return html`<section class="sheet verdict-box"><h2>${CR.t('verdict.h')}</h2><p class="verdict ${v.level}">${CR.t('verdict.' + (v.level === 'few' && v.days < 1 ? 'today' : v.level), { v: share(v.cheaperShare || 0), n: v.days, m: v.checks })}</p>${v.max > v.min && v.days ? html`<p class="soft small">${CR.t('verdict.range', { a: CR.money(v.min), b: CR.money(v.max) })}</p>` : ''}<div class="seen"><label for="seen-price">${CR.t('seen.label')}</label><input id="seen-price" inputmode="numeric" autocomplete="off" placeholder="${CR.num(Math.round(s.best.price * 1.03 / 1000) * 1000)}"><output for="seen-price" id="seen-answer"></output></div></section>`;
   };
   const offerRow = (o) => {
     const best = s.pool.includes(o) && o.price === s.min, failed = o.status !== 'ok' && o.status !== 'new';
@@ -98,7 +98,7 @@ CR.page((D) => {
   let period = 0;
   const chart = () => {
     CR.$$('#period button').forEach((b) => { b.setAttribute('aria-pressed', +b.dataset.days === period); b.disabled = +b.dataset.days > 0 && span < +b.dataset.days / 3; });
-    if (!firsts.length) { CR.put('#chart', html`<p class="soft">${CR.t('product.history.none')}</p>`); return; }
+    if (span < 0.5) { CR.put('#chart', html`<p class="soft">${CR.t(firsts.length ? 'product.history.today' : 'product.history.none')}</p>`); return; }
     CR.historyChart(CR.$('#chart'), D, id, period, S.data.watch[id] && S.data.watch[id].target);
   };
   CR.on('#period', 'click', 'button', (b) => { period = +b.dataset.days; chart(); });

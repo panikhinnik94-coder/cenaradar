@@ -206,7 +206,7 @@ def matches(name, keywords, exclude=()):
         k = normalize(k)
         if ' ' in k:
             return ' %s ' % k in text or k.replace(' ', '') in tokens
-        return any(t == k or (t.startswith(k) and t[len(k):] in ('gb', 'tb'))
+        return any(t == k or (t.startswith(k) and t[len(k):] in ('gb', 'tb', 'g'))
                    for t in tokens)
 
     extra = [k for k in NOT_GOODS if k not in keywords]

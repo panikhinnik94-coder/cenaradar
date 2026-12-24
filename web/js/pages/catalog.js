@@ -12,7 +12,11 @@ CR.page((D) => {
   const select = (extra) => CR.filtered(D, Object.assign({}, f, extra), S.data.favorites);
   const count = (extra) => select(extra).length;
 
-  const cats = () => CR.put('#cats', html`${[{ id: '' }].concat(D.raw.categories).map((c) => html`<a class="chip" href="${CR.link('catalog.html', { c: c.id })}" data-cat="${c.id}" data-key="cat-${c.id}" aria-current="${f.category === c.id ? 'true' : 'false'}">${c.id ? CR.name(c) : CR.t('cat.all')} <span class="soft">${D.products.filter((p) => !c.id || p.category === c.id).length}</span></a>`)}`);
+  const cats = () => {
+    CR.put('#cats', html`${[{ id: '' }].concat(D.raw.categories).map((c) => html`<a class="chip" href="${CR.link('catalog.html', { c: c.id })}" data-cat="${c.id}" data-key="cat-${c.id}" aria-current="${f.category === c.id ? 'true' : 'false'}">${c.id ? CR.name(c) : CR.t('cat.all')} <span class="soft">${D.products.filter((p) => !c.id || p.category === c.id).length}</span></a>`)}`);
+    const box = CR.$('#cats'), now = CR.$('[aria-current=true]', box);          // на телефоне лента категорий прокручивается
+    if (now) box.scrollLeft = now.offsetLeft - box.offsetLeft - 16;
+  };
 
   const check = (group, value, text, on, n) => html`<label class="check"><input type="checkbox" name="${group}" value="${value}" data-key="${group}-${value}"${on ? CR.raw(' checked') : ''}>${text}<span class="soft num">${n}</span></label>`;
   const specGroups = () => {

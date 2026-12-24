@@ -42,6 +42,16 @@
 .cat-sort{flex:0 1 270px}
 .cat-state{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;min-height:58px;padding:10px 0}
 .cat-state .chip{min-height:32px}
+@media (max-width:640px){
+  #cats{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 4px;scrollbar-width:none}
+  #cats .chip{flex:none;white-space:nowrap}
+  .cat-bar{display:grid;grid-template-columns:1fr auto;gap:8px}
+  .cat-search,.cat-sort{grid-column:1/-1;width:100%}
+  .cat-sort{order:3}
+  .cat-sort select{width:100%}
+  #open-filters{justify-content:center}
+}
+@media (max-width:640px){.cat-state .push{gap:4px 6px;margin-left:-6px}.cat-state .push .btn{padding:0 6px}}
 #found{font-weight:600}
 #filters fieldset{padding:16px 0;border-bottom:1px solid var(--rule)}
 #filters fieldset:first-child{padding-top:0}

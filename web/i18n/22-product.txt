@@ -33,6 +33,7 @@ seen.lowest = За время наблюдений так дешево това�
 
 product.history.h = Как менялась цена | Баға қалай өзгерді | How the price changed
 product.history.none = История появится после первой проверки цены. | Тарих бағаның алғашқы тексеруінен кейін пайда болады. | The history appears after the first price check.
+product.history.today = За этой моделью следим с сегодняшнего дня. График появится после следующих проверок. | Бұл модельді бүгіннен бақылап отырмыз. График келесі тексерулерден кейін шығады. | We started watching this model today. The chart will appear after the next checks.
 period.30 = 30 дней | 30 күн | 30 days
 period.90 = 90 дней | 90 күн | 90 days
 period.180 = Полгода | Жарты жыл | Half a year

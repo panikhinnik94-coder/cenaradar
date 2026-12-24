@@ -101,6 +101,10 @@ def _gpu(text):
     return None if re.match(r'[AM]\d+\b', text) else text   # у Apple вместо видеокарты пишут процессор
 
 
+def _cameras(text):
+    return re.sub(r'\s*\+\s*', ' + ', text)
+
+
 def _hours(text):
     v = _number(text)
     return v * 24 if v and re.search(r'дн|сут|day', text, re.I) else v
@@ -164,7 +168,7 @@ RULES = [
     ('gpu', r'дискретной видеокарты', r'объем|тип|памят', _gpu),
     ('gpu', r'встроенная видеокарта|^видеокарта|графический процессор', r'объем|тип|памят', _gpu),
     ('camera', r'основная камера|разрешение основной', r'апертур|видео', _number),
-    ('camera_all', r'основная камера', r'апертур|видео', _text),
+    ('camera_all', r'основная камера', r'апертур|видео', _cameras),
     ('front', r'фронтальн', r'апертур|видео', _number),
     ('video', r'запись видео|видеосъемк', None, _video),
     ('battery', r'(емкость|ёмкость) (аккумулятора|батареи)', r'кейс|футляр|вт|а/ч', _capacity),

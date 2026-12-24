@@ -82,6 +82,7 @@ class Matching(unittest.TestCase):
         self.assertFalse(parse.matches('RHINOSHIELD Защитный чехол для AirPods 4', ['airpods', '4']))
         self.assertFalse(parse.matches('Колонка портативная JBL GO 4, Red (SN:TL1591-LO0151396)', ['jbl', 'go', '4']))
         self.assertTrue(parse.matches('Чехол для AirPods 4', ['чехол', 'airpods', '4']))
+        self.assertTrue(parse.matches('Смартфон Huawei Nova 15 Max, 8/256G, Blush Gold', ['nova', '15', 'max', '256']))
         self.assertTrue(parse.matches('Наушники Apple AirPods Pro 3rd Generation (MFHP4ZE/A)', ['airpods', 'pro', '3']))
 
     def test_neighbour_models(self):
