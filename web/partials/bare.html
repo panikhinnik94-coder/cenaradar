@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" data-base="{{base}}" data-root="{{root}}" data-page="{{page}}" data-nav="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{{csp}}">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<meta name="robots" content="noindex">
+<base target="_blank">
+<link rel="icon" href="{{base}}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{css}}">
+<script>document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'</script>
+{{scripts}}
+</head>
+<body class="bare">
+<svg xmlns="http://www.w3.org/2000/svg" hidden>{{icons}}</svg>
+<main id="main">
+{{content}}
+</main>
+</body>
+</html>

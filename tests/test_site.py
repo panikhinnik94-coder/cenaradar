@@ -13,7 +13,7 @@ from radar import site
 from tests.helpers import SITE
 from tests.test_services import filled
 
-VOID = {'meta', 'link', 'img', 'input', 'br', 'hr', 'use', 'path', 'circle', 'ellipse'}
+VOID = {'base', 'meta', 'link', 'img', 'input', 'br', 'hr', 'use', 'path', 'circle', 'ellipse'}
 
 
 class Page(html.parser.HTMLParser):

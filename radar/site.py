@@ -224,7 +224,7 @@ def build(con, out, site, log=print):
         ctx.update(title=html.escape(title), desc=html.escape(desc, quote=True), icons=icons)
         ctx.update(extra or {})
         ctx['content'] = tpl.render(source, lang, ctx)
-        write(out, lang_prefix(lang) + path, tpl.render(tpl.partials['layout'], lang, ctx))
+        write(out, lang_prefix(lang) + path, tpl.render(tpl.partials[meta.get('layout', 'layout')], lang, ctx))
         if 'noindex' not in ctx['robots']:
             made.append((lang, path))
 

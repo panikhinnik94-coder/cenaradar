@@ -61,6 +61,8 @@ test('поиск понимает русские названия, опечат�
   eq(ids('galxy a37'), ['z']);
   eq(ids('a5'), ['y']);
   eq(ids('пылесос'), []);
+  const named = make([offer('x', 'a', 1, { name: 'Смартфон Apple iPhone 17 256GB Black (MG6J4HX/A)' })]);
+  eq(CR.search(named, 'mg6j4hx').map((x) => x.p.id), ['x']);
   assert.equal(ids('смартфон').length, 3);
 });
 test('фильтры каталога', () => {

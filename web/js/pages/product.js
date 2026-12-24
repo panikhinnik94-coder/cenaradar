@@ -70,7 +70,7 @@ CR.page((D) => {
         <section class="sheet" id="inst"></section>
         <section class="sheet"><h2>${CR.t('specs.h')}</h2>${specs()}</section>
         <section class="sheet" id="notes"></section>
-        <ul class="links"><li><button type="button" class="btn bare small" id="bought">${CR.icon('check')}${CR.t('product.bought')}</button></li><li><a class="btn bare small" href="${CR.base}feeds/${id}.xml">${CR.icon('feed')}${CR.t('product.feed')}</a></li><li><a class="btn bare small" href="${report}" target="_blank" rel="noopener">${CR.icon('warn')}${CR.t('product.report')}</a></li></ul>
+        <ul class="links"><li><button type="button" class="btn bare small" id="bought">${CR.icon('check')}${CR.t('product.bought')}</button></li><li><button type="button" class="btn bare small" id="embed">${CR.icon('code')}${CR.t('widget.h')}</button></li><li><a class="btn bare small" href="${CR.base}feeds/${id}.xml">${CR.icon('feed')}${CR.t('product.feed')}</a></li><li><a class="btn bare small" href="${report}" target="_blank" rel="noopener">${CR.icon('warn')}${CR.t('product.report')}</a></li></ul>
         <p class="hint">${CR.t('product.added', { d: CR.date(p.added, 'full') })}</p>
       </aside>
     </div>
@@ -78,6 +78,11 @@ CR.page((D) => {
 
   CR.rail(CR.$('#rail'), D, id, { swing: true, offers: '#offers' });
   CR.$('#share').onclick = () => CR.share(title, CR.absolute(CR.productUrl(id)));
+
+  CR.$('#embed').onclick = () => {
+    const src = CR.absolute(CR.link('widget.html', { id })), code = '<iframe src="' + src + '" width="320" height="190" style="border:0" loading="lazy" title="' + title.replace(/"/g, '&quot;') + '"></iframe>';
+    CR.dialog(CR.t('widget.h'), html`<p>${CR.t('widget.text')}</p><iframe class="widget-view" src="${src}" width="320" height="190" title="${title}"></iframe><label class="field"><span>${CR.t('widget.code')}</span><textarea class="code" rows="4" readonly>${code}</textarea></label><div class="dlg-foot"><button type="button" class="btn" data-copy>${CR.icon('copy')}${CR.t('do.copy')}</button></div>`, (d) => { CR.$('[data-copy]', d).onclick = () => CR.copy(code); });
+  };
 
   // ---- График ----
   const h = D.history[id] || {}, firsts = Object.values(h).map((l) => l[0].from), span = firsts.length ? (D.now - Math.min(...firsts)) / CR.DAY : 0;

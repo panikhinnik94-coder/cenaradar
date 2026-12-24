@@ -3,3 +3,7 @@
 404.catalog = Открыть каталог | Каталогты ашу | Open catalogue
 offline.title = Нет подключения | Байланыс жоқ | You are offline
 offline.text = Эту страницу вы еще не открывали, поэтому без интернета ее не показать. Отслеживание, корзина и каталог работают и без сети. | Бұл бетті әлі ашпағансыз, сондықтан интернетсіз көрсету мүмкін емес. Бақылау, себет және каталог желісіз де жұмыс істейді. | You have not opened this page before, so it cannot be shown without internet. Watched products, the basket and the catalogue still work offline.
+noscript = Сайту нужен JavaScript, а в вашем браузере он выключен. Текущие цены можно скачать таблицей: | Сайтқа JavaScript керек, ал сіздің браузеріңізде ол өшірулі. Қазіргі бағаларды кестемен жүктеуге болады: | This site needs JavaScript, which is turned off in your browser. You can download current prices as a table:
+widget.h = Виджет для своего сайта | Өз сайтыңызға виджет | Widget for your site
+widget.text = Показывает лучшую цену модели и обновляется сам. Вставьте код в нужное место страницы. | Модельдің ең төмен бағасын көрсетеді және өзі жаңарады. Кодты беттің қажетті жеріне қойыңыз. | Shows the best price of the model and updates itself. Paste the code where you need it.
+widget.code = Код | Коды | Code

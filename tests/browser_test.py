@@ -109,6 +109,13 @@ class Browser(unittest.TestCase):
         self.go('product.html?id=nothing')
         self.assertIn('Такого товара в каталоге нет', self.text('#body'))
 
+    def test_widget(self):
+        self.go('p/iph17.html')
+        self.page.click('#embed')
+        self.assertIn('<iframe', self.page.input_value('dialog textarea'))
+        self.go('widget.html?id=iph17')
+        self.assertIn('iPhone 17', self.text('.widget'))
+
     # ---- Поиск и каталог -------------------------------------------------------
 
     def test_search_palette(self):

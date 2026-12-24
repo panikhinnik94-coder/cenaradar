@@ -57,7 +57,9 @@
     if (!words.length) return D.products.map((p) => ({ p, score: 0 }));
     const out = [];
     D.products.forEach((p) => {
-      const tokens = CR.normalize(p.title + ' ' + p.brand + ' ' + p.id).split(' ');
+      // артикулы вроде MG6J4HX берем из названий на сайтах магазинов
+      const codes = CR.normalize((D.offers[p.id] || []).map((o) => o.name || '').join(' ')).split(' ').filter((t) => t.length >= 6 && /[a-z]/.test(t) && /\d/.test(t));
+      const tokens = CR.normalize(p.title + ' ' + p.brand + ' ' + p.id).split(' ').concat(codes);
       let score = 0;
       const ok = words.every((w) => {
         const variants = [w, WORDS[w], CR.swapLayout(w)].filter(Boolean);

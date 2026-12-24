@@ -161,7 +161,7 @@
   const reveal = () => doc.classList.remove('wait');
   const start = async () => {
     menus(); themeIcon();
-    CR.$('#theme').onclick = () => CR.setTheme(doc.dataset.theme === 'dark' ? 'light' : 'dark');
+    if (CR.$('#theme')) CR.$('#theme').onclick = () => CR.setTheme(doc.dataset.theme === 'dark' ? 'light' : 'dark');
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (CR.themeChoice() === 'auto') CR.setTheme('auto'); });
     if (!window.CR_DATA) { CR.put('#banner', html`<div class="note warn" role="alert">${CR.icon('warn')}<div>${CR.t('error.data')}</div></div>`); reveal(); return; }
     let data = window.CR_DATA, history = window.CR_HISTORY || null;
@@ -183,7 +183,7 @@
     });
     pages.forEach(run); reveal();
     new MutationObserver(scrollable).observe(CR.$('main'), { childList: true, subtree: true }); window.addEventListener('resize', scrollable); scrollable();
-    alerts().catch((e) => console.warn(e)); forWorker(); pwa();
+    if (doc.dataset.page !== 'widget') { alerts().catch((e) => console.warn(e)); forWorker(); pwa(); }
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

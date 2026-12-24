@@ -81,6 +81,7 @@
 .offer-name{display:block;font-weight:400;max-width:34ch}
 .own{display:block}
 .offers td{vertical-align:middle}
+.offers .btn{white-space:nowrap}
 @media (max-width:720px){
   .offers thead{display:none}
   .offers tbody,.offers tr,.offers td{display:block}
@@ -350,3 +351,13 @@ label.btn:focus-within{outline:3px solid var(--focus);outline-offset:2px}
 dialog.wide{width:min(760px,100% - 24px)}
 details>summary{cursor:pointer}
 @media (max-width:560px){.acts li{flex-direction:column}.line-field{grid-template-columns:1fr;gap:4px}}
+
+/* Виджет */
+.bare{background:transparent;min-height:0;display:block}
+.bare main{padding:0}
+.widget{display:block;margin:1px;padding:12px 16px;border:1px solid var(--rule);border-top:7px solid var(--ink);border-radius:var(--r);background:var(--paper);color:var(--ink);text-decoration:none}
+.widget.deal{background:var(--tag);color:var(--tag-ink);border-color:var(--ink) #E3BF00 #E3BF00}
+.widget>span{display:block}
+.widget .price{font-size:2.25rem;margin-top:4px}
+.widget .ruler{margin:8px 0 4px}
+.widget-view{display:block;border:0;max-width:100%}
