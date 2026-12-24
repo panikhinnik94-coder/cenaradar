@@ -3,12 +3,13 @@
 import gzip
 import json
 import os
+import re
 import tempfile
 import unittest
 import urllib.parse
 import xml.etree.ElementTree as ET
 
-from radar import catalog, collect, discover, export, notify, rates
+from radar import catalog, collect, details, discover, export, notify, parse, rates, request
 from tests.helpers import SITE, fixture, make_db, offer_id, small_catalog, web_server
 
 RULES = {'kinds': ['price_down', 'in_stock'], 'min_drop': 3000, 'min_drop_pct': 1, 'products': []}
@@ -65,6 +66,58 @@ class Rates(unittest.TestCase):
             rates.update(con, base)
         self.assertEqual([tuple(r) for r in con.execute('SELECT * FROM rates ORDER BY currency')],
                          [('2026-12-24', 'RUB', 6.12), ('2026-12-24', 'USD', 512.34)])
+
+
+class Details(unittest.TestCase):
+    """Технические данные карточки: так их публикуют Technodom (JSON страницы) и ITMag (список dl)."""
+    NEXT = ('<script type="application/ld+json">{"@type":"Product","name":"Galaxy Z Fold8 256GB","offers":{"price":949990}}</script>'
+            '<script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"initialState":{"productInfoStore":{"productInfo":'
+            '{"price":949990,"oldPrice":%s,"attributes":[{"title":"Экран","items":[{"title":"Диагональ дисплея, дюйм","value":"7.6"},'
+            '{"title":"Частота обновления экрана","value":"120 Гц"}]},{"title":"Память","items":[{"title":"Оперативная память","value":"12 GB"},'
+            '{"title":"Встроенная память","value":"1 TB"},{"title":"Вес, кг","value":"0.215"}]}]}}}}}}</script>')
+    LIST = ('<dl><dt>Модель процессора :</dt><dd>A18</dd><dt>Емкость аккумулятора, мА*ч</dt><dd>3477</dd><dt>Беспроводная зарядка</dt><dd>есть</dd>'
+            '<dt>Разрешение</dt><dd>2556x1179</dd><dt>Фронтальная камера, МПикс</dt><dd>12</dd><dt>Основная камера, МПикс</dt><dd>48 + 12</dd></dl>')
+    ALL = {'screen', 'refresh', 'ram', 'storage', 'weight', 'cpu', 'battery', 'wireless_charge', 'resolution', 'front', 'camera', 'camera_all'}
+
+    def test_old_price_of_technodom(self):
+        self.assertEqual(parse.extract(self.NEXT % 1029890, 'technodom')['old_price'], 1029890)
+        self.assertIsNone(parse.extract(self.NEXT % 949990, 'technodom')['old_price'])
+        self.assertNotIn('old_price', parse.extract((self.NEXT % 1029890).replace('"price":949990,"old', '"price":900000,"old'), 'technodom'))
+
+    def test_specs(self):
+        self.assertEqual(details.read_specs(details.pairs(self.NEXT % 1), self.ALL),
+                         {'screen': 7.6, 'refresh': 120, 'ram': 12, 'storage': 1000, 'weight': 215})
+        self.assertEqual(details.read_specs(details.pairs(self.LIST), self.ALL),
+                         {'cpu': 'A18', 'battery': 3477, 'wireless_charge': 1, 'resolution': '2556×1179', 'front': 12, 'camera': 48, 'camera_all': '48 + 12'})
+
+
+class Requests(unittest.TestCase):
+    SHOPS = small_catalog()['shops']
+
+    class Fake:
+        def __init__(self, pages):
+            self.pages, self.seen = pages, []
+
+        def fetch(self, url):
+            self.seen.append(url)
+            return self.pages.get(url, (404, None))
+
+    def test_links_only_to_known_shops(self):
+        text = 'https://shop-a.kz/p/1 и https://evil.example/p/2 (https://www.shop-b.kz/p/3) http://shop-a.kz/4 https://shop-a.kz/p/1'
+        self.assertEqual([(s['id'], u) for s, u in request.links(text, self.SHOPS)],
+                         [('a', 'https://shop-a.kz/p/1'), ('b', 'https://www.shop-b.kz/p/3')])
+
+    def test_answer(self):
+        page = '<script type="application/ld+json">{"@type":"Product","name":"Honor | 600 @user [x](y)","offers":{"price":199990,"availability":"InStock"}}</script>'
+        fake = self.Fake({'https://shop-a.kz/p/1': (200, page), 'https://shop-b.kz/p/2': (200, page)})
+        text = request.answer('https://shop-a.kz/p/1\nhttps://shop-b.kz/p/2\nhttps://shop-c.kz/p/3', self.SHOPS, lambda: fake)
+        self.assertIn('| Магазин А | Honor 600 user x (y) | 199\u00a0990\u00a0₸, в наличии |', re.sub(' +', ' ', text))
+        self.assertIn('| Без цен | магазин не подключен |', text)
+        self.assertIn('модель можно добавить', text)
+        self.assertEqual(len(fake.seen), 2)
+
+    def test_no_links(self):
+        self.assertIn('нет ссылок на магазины', request.answer('просто текст', self.SHOPS, lambda: self.Fake({})))
 
 
 class Discover(unittest.TestCase):

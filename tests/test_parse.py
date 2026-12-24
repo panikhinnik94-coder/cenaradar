@@ -70,6 +70,12 @@ class Matching(unittest.TestCase):
         self.assertTrue(parse.matches('Смартфон Apple iPhone 17 8/256GB/6.3/48 Black', *self.IPHONE))
         self.assertTrue(parse.matches('Смартфон Samsung Galaxy A57, 8 GB, 256 GB, Gray', ['galaxy', 'a57', '256']))
 
+    def test_word_written_together_or_apart(self):
+        for name in ('Samsung Galaxy Z Fold8 12/256GB', 'Samsung Galaxy Z Fold 8, 256 ГБ'):
+            self.assertTrue(parse.matches(name, ['galaxy', 'fold_8', '256']), name)
+        self.assertFalse(parse.matches('Samsung Galaxy Z Fold7 256GB 8', ['galaxy', 'fold_8', '256']))
+        self.assertTrue(parse.matches('Apple Watch Series 12, 46 мм', ['watch', '12', '46mm']))
+
     def test_neighbour_models(self):
         for name in ('Смартфон Apple iPhone 17e 8/256GB', 'Смартфон Apple iPhone 17 Pro 12/256GB',
                      'Смартфон Apple iPhone 17 8/512GB', 'Чехол для Apple iPhone 16 256GB'):

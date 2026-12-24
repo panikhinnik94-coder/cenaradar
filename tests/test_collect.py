@@ -82,6 +82,29 @@ class FullCycle(unittest.TestCase):
         self.assertEqual([s[1] for s in seen], ['/robots.txt'])
 
 
+class Plan(unittest.TestCase):
+    def test_home_shops_wait_for_a_direct_request(self):
+        data = small_catalog()
+        data['shops'][1]['status'] = 'home'
+        con = make_db(self, data)
+        self.assertEqual(list(collect.plan(con)), ['a'])
+        self.assertEqual(list(collect.plan(con, home=True)), ['b'])
+        self.assertEqual(list(collect.plan(con, only=['b'])), ['b'])
+        self.assertEqual(list(collect.plan(con, only=['c'])), [])
+
+    def test_only_new_links(self):
+        con = make_db(self)
+        run = collect.start_run(con, 'test', day(1))
+        collect.record(con, offer_id(con, 'a'), run, day(1), {'name': 'Galaxy A57', 'price': 1000})
+        self.assertEqual(list(collect.plan(con, new=True)), ['b'])
+
+    def test_empty_round_leaves_no_trace(self):
+        con = make_db(self)
+        con.execute('UPDATE offers SET checked_at = ?', (day(1),))
+        totals = collect.collect(con, new=True, log=lambda *a: None)
+        self.assertEqual((totals['checked'], con.execute('SELECT count(*) FROM runs').fetchone()[0]), (0, 0))
+
+
 class Records(unittest.TestCase):
     def setUp(self):
         self.con = make_db(self)

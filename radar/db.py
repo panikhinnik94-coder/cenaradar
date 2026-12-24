@@ -23,6 +23,18 @@ def connect(path):
     return con
 
 
+def copy(path):
+    """Копия базы в памяти: сборка сайта не должна менять рабочий файл."""
+    con = sqlite3.connect(':memory:')
+    source = sqlite3.connect(path)
+    source.backup(con)
+    source.close()
+    con.row_factory = sqlite3.Row
+    con.execute('PRAGMA foreign_keys = ON')
+    migrate(con)
+    return con
+
+
 def migrate(con):
     """Применяет недостающие файлы из папки migrations. Уже примененные пропускаются."""
     con.execute('CREATE TABLE IF NOT EXISTS schema_migrations ('

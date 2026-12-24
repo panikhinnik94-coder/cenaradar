@@ -119,7 +119,12 @@ def cmd_notify(args):
 
 
 def cmd_build(args):
-    site.build(open_db(args), args.out, settings())
+    if not os.path.exists(args.db):
+        open_db(args).close()
+    con = db.copy(args.db)
+    catalog.sync(con, load_catalog(), db.now())
+    site.build(con, args.out, settings())
+    con.close()
     return 0
 
 

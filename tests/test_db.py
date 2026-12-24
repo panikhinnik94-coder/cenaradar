@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """База данных: миграции, ограничения, представления."""
+import os
 import sqlite3
+import tempfile
 import unittest
 
 from radar import catalog, collect, db
@@ -23,6 +25,23 @@ class Schema(unittest.TestCase):
                     "VALUES (1, '2026-12-02', '2026-12-01', 10, 'in_stock')"):
             with self.assertRaises(sqlite3.IntegrityError, msg=sql):
                 con.execute(sql)
+
+
+class Copy(unittest.TestCase):
+    def test_building_the_site_does_not_touch_the_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, 'radar.db')
+            con = db.connect(path)
+            catalog.sync(con, small_catalog(), '2026-12-01')
+            con.close()
+            with open(path, 'rb') as f:
+                before = f.read()
+            con = db.copy(path)
+            con.execute('DELETE FROM offers')
+            con.commit()
+            con.close()
+            with open(path, 'rb') as f:
+                self.assertEqual(f.read(), before)
 
 
 class Views(unittest.TestCase):

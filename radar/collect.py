@@ -113,6 +113,9 @@ def save_failure(con, run_id, offer_id, at, status, detail):
 def collect(con, only=None, source='manual', make_fetcher=Fetcher, clock=db.now, log=print, home=False, new=False):
     """Полный обход. Возвращает итоги запуска."""
     tasks = plan(con, only, home, new)
+    if not tasks:                                  # пустой обход в журнал не пишем
+        log('проверять нечего')
+        return {'run_id': None, 'checked': 0, 'ok': 0, 'changed': 0, 'failed': 0}
     run_id = start_run(con, source, clock())
     con.commit()
     results = queue.Queue()
