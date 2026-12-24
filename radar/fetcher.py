@@ -22,6 +22,7 @@ class Fetcher:
         self.timeout = timeout
         self.sleep, self.clock = sleep, clock
         self._robots = {}
+        self._refused = {}     # почему не удалось прочитать robots.txt
         self._last = {}
 
     def _get(self, url):
@@ -41,20 +42,34 @@ class Fetcher:
             charset = r.headers.get_content_charset() or 'utf-8'
             return r.status, body.decode(charset, errors='replace')
 
-    def robots(self, url):
-        """Разобранный robots.txt сайта (с кэшем). Нет файла - разрешено все."""
+    @staticmethod
+    def _base(url):
         parts = urllib.parse.urlsplit(url)
-        base = parts.scheme + '://' + parts.netloc
+        return parts.scheme + '://' + parts.netloc
+
+    def robots(self, url):
+        """Разобранный robots.txt сайта (с кэшем). Нет файла - разрешено все, не отдали - нельзя ничего."""
+        base = self._base(url)
         if base not in self._robots:
-            rp = urllib.robotparser.RobotFileParser()
-            try:
-                status, text = self._get(base + '/robots.txt')
-                rp.parse(text.splitlines() if status == 200 else [])
-            except urllib.error.HTTPError as e:
-                deny = ['User-agent: *', 'Disallow: /']
-                rp.parse([] if e.code in (404, 410) else deny)
-            except Exception:   # нет связи - ничего не трогаем
-                rp.parse(['User-agent: *', 'Disallow: /'])
+            rp, rules = urllib.robotparser.RobotFileParser(), ['User-agent: *', 'Disallow: /']
+            for attempt in range(2):
+                try:
+                    status, text = self._get(base + '/robots.txt')
+                    rules = text.splitlines() if status == 200 else []
+                    self._refused.pop(base, None)
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code in (404, 410):
+                        rules = []
+                        break
+                    self._refused[base] = e.code
+                    if e.code < 500:        # сайт отказал: второй раз не просим
+                        break
+                except Exception as e:      # обрыв или таймаут: пробуем еще раз
+                    self._refused[base] = 'error: ' + type(e).__name__
+                if not attempt:
+                    self.sleep(self.min_delay)
+            rp.parse(rules)
             self._robots[base] = rp
         return self._robots[base]
 
@@ -69,7 +84,7 @@ class Fetcher:
     def fetch(self, url, retries=1):
         """(status, html). Соблюдает robots.txt и паузу; при 5xx/таймауте - повтор."""
         if not self.allowed(url):
-            return 'robots', None
+            return self._refused.get(self._base(url), 'robots'), None
         host = urllib.parse.urlsplit(url).netloc
         wait = self.delay_for(url) - (self.clock() - self._last.get(host, -1e9))
         if wait > 0:

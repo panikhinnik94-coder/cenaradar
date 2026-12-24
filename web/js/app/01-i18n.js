@@ -81,9 +81,12 @@
     if (spec.kind === 'text') return CR.lang === 'en' ? String(v).replace(/ГБ/g, 'GB') : String(v);
     if (spec.id === 'year') return String(v);
     if (spec.id === 'storage' && v >= 1000) return CR.num(v / 1000, 1) + SP + (CR.lang === 'en' ? 'TB' : 'ТБ');
+    if (spec.unit === 'g' && v >= 1000) return CR.t('unit.kg', { v: CR.num(v / 1000, 2) }).replace(/ /g, SP);
     const text = CR.num(v, v % 1 ? 2 : 0);
     return spec.unit ? CR.t('unit.' + spec.unit, { v: text }).replace(/ /g, SP) : text;
   };
+  /** Название с маленькой буквы для середины фразы; HDMI и SIM не трогаем. */
+  CR.lower = (s) => (/^\p{Lu}(\p{Ll}|$)/u.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
   CR.status = (s) => {
     if (/^http /.test(s)) return CR.t('status.http', { v: s.slice(5) });
     return CR.t('status.' + (s === 'no price' ? 'noprice' : ['ok', 'mismatch', 'robots', 'suspect', 'new'].includes(s) ? s : 'error'));

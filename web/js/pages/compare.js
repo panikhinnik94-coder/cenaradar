@@ -46,10 +46,10 @@ CR.page((D) => {
     const sums = items.map((p) => D.sum[p.id]), prices = sums.map((s) => (s.best && !s.soldOut ? s.best.price : null));
     const rows = [line(CR.t('c.price'), sums.map((s, i) => (s.best ? html`<b class="price">${CR.price(s.best.price)}</b><span class="small own">${prices[i] ? CR.whereBest(D, s) : CR.t('label.out')}</span>` : CR.t('label.none'))), winners(prices, 'low')),
       line(CR.t('c.shops'), sums.map((s) => CR.t('label.in', { n: s.inStock })), [])];
-    rows[0].best.forEach((i) => wins[i].push(CR.t('c.price').toLowerCase()));
+    rows[0].best.forEach((i) => wins[i].push(CR.lower(CR.t('c.price'))));
     D.raw.specs.filter((s) => items.some((p) => p.specs[s.id] !== undefined)).forEach((s) => {
       const best = winners(items.map((p) => p.specs[s.id]), s.better), name = CR.name(s);
-      best.forEach((i) => wins[i].push(name.toLowerCase()));
+      best.forEach((i) => wins[i].push(CR.lower(name)));
       rows.push(line(name, items.map((p) => { const v = CR.specValue(s, p.specs[s.id]); return v === null ? CR.raw('<span class="soft">?</span>') : v; }), best));
     });
     const visible = rows.filter((r) => !onlyDiff || !r.same);

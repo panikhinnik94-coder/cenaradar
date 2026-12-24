@@ -79,6 +79,15 @@ class FullCycle(unittest.TestCase):
             con = self.open(base, ['a57'])
             totals, _ = self.run_once(con, day(2))
         self.assertEqual(totals['ok'], 0)
+        self.assertEqual([s[1] for s in seen], ['/robots.txt', '/robots.txt'])   # сервер был перегружен: одна повторная попытка
+        self.assertEqual({r[0] for r in con.execute('SELECT status FROM offers')}, {'http 503'})
+
+    def test_refused_robots_is_not_asked_twice(self):
+        def refuse(method, path, body):
+            return 403, 'нельзя'
+        with web_server(refuse) as (base, seen):
+            fetcher = Fetcher('TestBot/1.0', 0.0, sleep=lambda s: None)
+            self.assertEqual([fetcher.fetch(base + '/p/1'), fetcher.fetch(base + '/p/2')], [(403, None), (403, None)])
         self.assertEqual([s[1] for s in seen], ['/robots.txt'])
 
 
