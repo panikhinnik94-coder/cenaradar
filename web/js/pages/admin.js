@@ -62,7 +62,7 @@ CR.page((D) => {
     const box = CR.$('#runs');
     if (!box) return;
     try {
-      const list = (await repo('/actions/runs?per_page=12')).workflow_runs;
+      const list = (await repo('/actions/runs?branch=main&per_page=12')).workflow_runs;
       CR.put(box, list.length ? html`<ul class="rows sheet">${list.map((r) => { const st = r.status === 'completed' ? r.conclusion : r.status === 'in_progress' ? 'in_progress' : 'queued', min = Math.max(1, Math.round((Date.parse(r.updated_at) - Date.parse(r.run_started_at)) / 60000)); return html`<li><div><a href="${r.html_url}" target="_blank" rel="noopener">${r.name}</a><span class="small soft own">${CR.ago(Date.parse(r.run_started_at))}${CR.has('adm.run.' + r.event) ? ', ' + CR.t('adm.run.' + r.event) : ''}${r.status === 'completed' ? ', ' + CR.t('adm.run.took', { v: min }) : ''}</span></div><span class="state ${st === 'success' ? 'ok' : st === 'failure' ? 'bad' : 'warn'}">${CR.has('adm.run.' + st) ? CR.t('adm.run.' + st) : st}</span></li>`; })}</ul>` : CR.empty(CR.t('adm.runs.none')));
       if (list.some((r) => r.status !== 'completed') && user) setTimeout(() => { if (CR.$('#runs') === box) runs(); }, 20000);
     } catch (e) { CR.put(box, html`<p class="note warn">${CR.icon('warn')}<span>${explain(e)}</span></p>`); }
