@@ -42,6 +42,7 @@ a.hist.text = Лучшие цены, тысяч тенге. | Ең төмен б
 a.disc.h = Скидки под лупой | Жеңілдіктерге мұқият қарау | Discounts under a magnifier
 a.disc.text = Магазины показывают зачеркнутую цену у {n:offer}. По ней товар действительно продавался при нас в {m}. | Дүкендер {n:offer} бойынша сызылған баға көрсетеді. Біз бақылағанда тауар ол бағамен {m} жағдайда шынымен сатылған. | Shops show a crossed-out price on {n:offer}. While we watched, {m} of them really sold at that price.
 a.disc.text0 = Магазины показывают зачеркнутую цену у {n:offer}. Пока мы наблюдаем, ни по одной из этих цен товар не продавался. | Дүкендер {n:offer} бойынша сызылған баға көрсетеді. Біз бақылағалы тауар бұл бағалардың ешқайсысымен сатылған жоқ. | Shops show a crossed-out price on {n:offer}. While we have watched, none of them was sold at that price.
+a.disc.early = Большую часть этих моделей мы отслеживаем меньше месяца, поэтому делать выводы рано. | Бұл модельдердің көбін бір айға жетпейтін уақыт бақылап отырмыз, сондықтан қорытынды жасауға ерте. | Most of these models have been watched for less than a month, so it is too early to judge.
 a.disc.none = Сейчас магазины не показывают зачеркнутых цен. | Қазір дүкендер сызылған бағаны көрсетпейді. | No shop shows crossed-out prices right now.
 a.disc.all = Показать все {n:offer} | Барлық {n:offer} көрсету | Show all {n:offer}
 a.disc.claim = Обещают | Уәде | Promised
