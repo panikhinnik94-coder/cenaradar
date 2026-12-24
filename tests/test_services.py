@@ -88,7 +88,7 @@ class Details(unittest.TestCase):
         self.assertEqual(details.read_specs(details.pairs(self.NEXT % 1), self.ALL),
                          {'screen': 7.6, 'refresh': 120, 'ram': 12, 'storage': 1000, 'weight': 215})
         self.assertEqual(details.read_specs(details.pairs(self.LIST), self.ALL),
-                         {'cpu': 'A18', 'battery': 3477, 'wireless_charge': 1, 'resolution': '2556×1179', 'front': 12, 'camera': 48, 'camera_all': '48 + 12'})
+                         {'cpu': 'Apple A18', 'battery': 3477, 'wireless_charge': 1, 'resolution': '2556×1179', 'front': 12, 'camera': 48, 'camera_all': '48 + 12'})
 
 
 class Requests(unittest.TestCase):

@@ -30,7 +30,7 @@ CR.page((D) => {
       if (!d.rows.length) { CR.put('#duel-result', CR.empty(CR.t('duel.none'))); return; }
       const gap = Math.abs(d.sumA - d.sumB), winner = d.sumA < d.sumB ? f.a : f.b, part = (n, id, cls) => (n ? html`<span class="${cls}" style="flex-grow:${n}">${id ? D.shop[id].name : CR.t('duel.same')} <b>${n}</b></span>` : '');
       CR.put('#duel-result', html`<p>${CR.t('duel.sum', { n: d.rows.length })} ${gap ? CR.t('duel.total', { shop: CR.inShop(D, winner), v: CR.money(gap), p: CR.pct(CR.round(gap / Math.max(d.sumA, d.sumB) * 100, 1)) }) : CR.t('duel.equal')}</p>
-        <div class="duel-bar">${part(d.a, f.a, 'first')}${part(d.same, '', 'same')}${part(d.b, f.b, 'second')}</div>
+        <div class="duel-bar">${part(d.a, f.a, 'first' + (d.a > d.b ? ' win' : ''))}${part(d.same, '', 'same')}${part(d.b, f.b, 'second' + (d.b > d.a ? ' win' : ''))}</div>
         <div class="sheet flush"><div class="scroll"><table class="table"><thead><tr><th>${CR.t('table.product')}</th><th class="r">${a.name}</th><th class="r">${b.name}</th><th class="r">${CR.t('table.spread')}</th></tr></thead><tbody>${shown.map((r) => html`<tr><td><a href="${CR.productUrl(r.p.id)}">${CR.title(r.p)}</a></td><td class="r num${r.diff > 0 ? ' best' : ''}">${CR.money(r.a.price)}</td><td class="r num${r.diff < 0 ? ' best' : ''}">${CR.money(r.b.price)}</td><td class="r num">${r.diff ? CR.money(Math.abs(r.diff)) : CR.t('label.same')}</td></tr>`)}</tbody></table></div></div>
         ${shown.length < d.rows.length ? html`<p class="center"><button type="button" class="btn line" id="duel-all">${CR.t('a.heat.all', { n: d.rows.length })}</button></p>` : ''}`);
       const more = CR.$('#duel-all'); if (more) more.onclick = () => { all = true; duel(); };

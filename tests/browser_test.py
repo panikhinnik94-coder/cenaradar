@@ -106,7 +106,7 @@ class Browser(unittest.TestCase):
 
     def test_nothing_is_wider_than_the_phone(self):
         self.page.set_viewport_size({'width': 360, 'height': 740})
-        for name in ['index', 'catalog', 'p/iph17', 'compare', 'basket', 'pick', 'analytics', 'shops', 'watch', 'cabinet', 'changes', 'sources', 'database', 'api', 'admin']:
+        for name in ['index', 'catalog', 'p/iph17', 'compare', 'basket', 'pick', 'kit', 'analytics', 'shops', 'watch', 'cabinet', 'changes', 'sources', 'database', 'api', 'admin']:
             self.go(name + '.html' + ('?ids=iph17,s26u,a57' if name == 'compare' else ''))
             self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth'), 360, name)
 
@@ -159,8 +159,32 @@ class Browser(unittest.TestCase):
         self.page.evaluate("document.querySelector('dialog .btn').click(); location.href = 'cabinet.html'")
         self.page.wait_for_url('**/cabinet.html')
         self.wait('!!(window.CR && CR.D)')
+        self.assertTrue(self.page.is_checked('[data-tell]'))
+        self.assertIn('a57', self.data()['searches'][0]['known'])
         self.page.click('#searches a')
         self.page.wait_for_url('**/catalog.html?b=Samsung')
+
+    def test_kit_goes_to_the_basket(self):
+        self.go('kit.html?c=smartphone&max=300000')
+        self.assertGreater(self.page.locator('.kit').count(), 0)
+        self.page.locator('[data-take]').last.click()
+        self.assertEqual(sum(self.data()['basket'].values()), 1)
+        self.page.uncheck('input[name=category][value=smartphone]')
+        self.assertIn('Отметьте хотя бы одну', self.text('#result'))
+
+    def test_two_shops_and_a_price_from_elsewhere(self):
+        self.go('shops.html')
+        rows = self.page.locator('#duel-result tbody tr').count()
+        self.assertGreater(rows, 0)
+        first, second = self.page.input_value('[data-side=a]'), self.page.input_value('[data-side=b]')
+        self.page.select_option('[data-side=a]', second)                 # тот же магазин с другой стороны: меняем местами
+        self.assertEqual(self.page.input_value('[data-side=b]'), first)
+        self.assertEqual(self.page.locator('#duel-result tbody tr').count(), rows)
+        self.go('p/iph17.html')
+        self.page.fill('#seen-price', '900 000')
+        self.assertIn('Дороже лучшей цены', self.text('#seen-answer'))
+        self.page.fill('#seen-price', '300 000')
+        self.assertIn('Дешевле лучшей цены', self.text('#seen-answer'))
 
     # ---- Личные данные ---------------------------------------------------------
 

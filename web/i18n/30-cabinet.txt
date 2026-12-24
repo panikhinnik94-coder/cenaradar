@@ -35,7 +35,8 @@ me.delete.text = Избранное, корзина, отслеживание и
 
 buy.h = Покупки | Сатып алулар | Purchases
 buy.none = Когда купите товар, нажмите на его странице «Я купил этот товар». Сайт запомнит цену и покажет, сколько вы сэкономили. | Тауар сатып алғанда оның бетіндегі «Мен бұл тауарды сатып алдым» түймесін басыңыз. Сайт бағаны есте сақтап, қанша үнемдегеніңізді көрсетеді. | When you buy something, press “I bought this” on its page. The site remembers the price and shows how much you saved.
-buy.sum = Потрачено {a} на {n:purchasein}. Сэкономлено {b} по сравнению с самыми дорогими предложениями в те дни. | {n:purchase} үшін {a} жұмсалды. Сол күндердегі ең қымбат ұсыныстармен салыстырғанда {b} үнемделді. | You spent {a} on {n:purchase} and saved {b} against the dearest offers on those days.
+buy.sum = Потрачено {a} на {n:purchasein}. | {n:purchase} үшін {a} жұмсалды. | You spent {a} on {n:purchase}.
+buy.sum.saved = Это на {b} меньше, чем просили самые дорогие магазины в те дни. | Бұл сол күндердегі ең қымбат дүкендер сұраған бағадан {b} аз. | That is {b} less than the dearest shops asked on those days.
 unit.purchasein = покупку;покупки;покупок | сатып алу | purchase;purchases
 buy.paid = Заплатили | Төленді | Paid
 buy.saved.col = Сэкономили | Үнемделді | Saved

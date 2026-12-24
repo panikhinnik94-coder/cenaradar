@@ -16,7 +16,7 @@ import urllib.request
 from . import details, parse
 from .fetcher import Fetcher
 
-MAX_MAPS = 60
+MAX_MAPS = 600
 MAX_CANDIDATES = 5
 SLOW = 10          # если магазин просит паузу больше, проверяем меньше карточек
 
@@ -133,7 +133,7 @@ def run(catalog_path, catalog, wanted_path, make_fetcher, only_shops=None, only_
                     hit = found[p['id']]
                     p['urls'][shop_id] = hit['url']
                     raw.setdefault(p['id'], {})[shop_id] = hit
-                    for spec, value in details.read_specs(hit['pairs'], spec_ids).items():
+                    for spec, value in details.read_specs(hit['pairs'], spec_ids, p['category']).items():
                         p.setdefault('specs', {}).setdefault(spec, value)
     if dump:
         with open(dump, 'w', encoding='utf-8') as f:
