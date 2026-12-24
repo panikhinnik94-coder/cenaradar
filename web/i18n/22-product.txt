@@ -22,6 +22,7 @@ verdict.usual = Обычная: примерно {v} времени товар �
 verdict.high = Высокая: {v} времени наблюдений товар стоил дешевле. | Жоғары: бақылау уақытының {v} тауар арзанырақ болған. | High: it was cheaper {v} of the time.
 verdict.flat = За время наблюдений цена не менялась. | Бақылау кезінде баға өзгерген жоқ. | The price has not changed while we have watched it.
 verdict.few = Пока рано судить: наблюдаем {n:day}, дней с проверками {m}. Для оценки нужны хотя бы две недели и три дня с проверками. | Әзірге баға беруге ерте: {n:day} бақылап келеміз, тексеру болған күн саны {m}. Баға беру үшін кемінде екі апта және тексеруі бар үш күн керек. | Too early to tell: {n:day} of watching with checks on {m} of them. A verdict needs at least two weeks and three days with checks.
+verdict.today = Пока рано судить: следим за этой моделью с сегодняшнего дня. | Әзірге баға беруге ерте: бұл модельді бүгіннен бақылап отырмыз. | Too early to tell: we started watching this model today.
 verdict.range = За это время лучшая цена была от {a} до {b}. | Осы уақытта ең төмен баға {a} бен {b} аралығында болды. | Over that time the best price was between {a} and {b}.
 
 seen.label = Увидели цену в другом месте? | Басқа жерден баға көрдіңіз бе? | Seen a price elsewhere?

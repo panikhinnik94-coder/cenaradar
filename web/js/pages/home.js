@@ -9,7 +9,17 @@ CR.page((D) => {
   CR.$('#lead').textContent = CR.t('home.lead', { n: D.products.length, m: shops, a: recent.filter((e) => e.kind === 'price_down').length, b: recent.filter((e) => e.kind === 'price_up').length });
 
   // Для рейки интереснее всего модели, которые продают три магазина и больше
-  const rich = bySpread.filter((p) => D.sum[p.id].pool.length > 2), stars = (rich.length > 2 ? rich : bySpread).slice(0, 6);
+  // и чтобы одна и та же модель с разной памятью не повторялась
+  const variety = (list, perCategory, n) => {
+    const names = new Set(), count = {};
+    return list.filter((p) => {
+      const name = CR.splitTitle(p)[0], c = count[p.category] || 0;
+      if (names.has(name) || c >= perCategory) return false;
+      names.add(name); count[p.category] = c + 1;
+      return true;
+    }).slice(0, n);
+  };
+  const rich = bySpread.filter((p) => D.sum[p.id].pool.length > 2), stars = variety(rich.length > 2 ? rich : bySpread, 2, 6);
   const show = (id, swing) => {
     const p = D.product[id], s = D.sum[id];
     CR.put('#rail-title', html`<a href="${CR.productUrl(id)}">${CR.title(p)}</a>`);
@@ -25,7 +35,7 @@ CR.page((D) => {
 
   const fell = recent.filter((e) => e.kind === 'price_down').sort((a, b) => (b.was - b.now) / b.was - (a.was - a.now) / a.was).slice(0, 6);
   CR.put('#fell-list', fell.length ? html`<ul class="events two">${fell.map((e) => CR.eventRow(D, e, { time: 'date' }))}</ul>` : CR.empty(CR.t('home.fell.none')));
-  CR.put('#spread', CR.shelf(D, bySpread.slice(0, 8)));
+  CR.put('#spread', CR.shelf(D, variety(bySpread, 2, 8)));
 
   const cats = D.raw.categories.map((c) => {
     const items = D.products.filter((p) => p.category === c.id), prices = items.map((p) => D.sum[p.id].best).filter(Boolean).map((b) => b.price);

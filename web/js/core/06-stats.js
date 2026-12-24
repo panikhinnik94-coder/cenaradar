@@ -15,7 +15,8 @@
       saving: CR.sum(sums.map((s) => s.spread)) };
   };
 
-  /** Рейтинг магазинов: доля лучших цен и средняя переплата относительно лучшей цены. */
+  /** Рейтинг магазинов: доля лучших цен и средняя переплата. Магазины, где свежих цен меньше пяти, идут в конце. */
+  const ENOUGH = 5;
   CR.shopBoard = (D, category) => {
     const items = pickProducts(D, category);
     return D.shops.filter((s) => s.status !== 'unsupported').map((s) => {
@@ -29,7 +30,7 @@
         over: over.length ? CR.round(CR.sum(over) / over.length, 1) : null,
         changes: D.events.filter((e) => e.shop === s.id && /^price_/.test(e.kind) && items.some((p) => p.id === e.product)).length,
         errors: errors.length };
-    }).sort((a, b) => (b.inStock > 0) - (a.inStock > 0) || (a.over === null ? 1e9 : a.over) - (b.over === null ? 1e9 : b.over) || b.best - a.best);
+    }).sort((a, b) => (b.inStock >= ENOUGH) - (a.inStock >= ENOUGH) || (b.inStock > 0) - (a.inStock > 0) || (a.over === null ? 1e9 : a.over) - (b.over === null ? 1e9 : b.over) || b.best - a.best);
   };
 
   /** Два магазина лицом к лицу: модели, которые сейчас есть в обоих. */
@@ -51,29 +52,29 @@
   };
 
   /**
-   * Индекс цен: 100 в первый день наблюдений. Каждый следующий день умножаем на среднее
-   * изменение лучших цен тех товаров, которые отслеживались в оба соседних дня.
+   * Индекс цен: 100 в первый день наблюдений. Каждый следующий день умножаем на среднее изменение лучших цен.
+   * Лучшую цену берем по тем магазинам, где товар был в наличии в оба соседних дня: новый товар
+   * или новый магазин в каталоге индекс не двигает.
    */
   CR.priceIndex = (D, opt) => {
     opt = opt || {};
-    const items = pickProducts(D, opt.category), series = items.map((p) => (opt.shop
-      ? ((D.history[p.id] || {})[opt.shop] || []).map((h) => ({ t: h.from, price: h.price }))
-      : CR.bestSeries(D, p.id))).filter((s) => s.length);
-    if (!series.length) return [];
-    const at = (s, t) => { let v = null; for (const p of s) { if (p.t <= t) v = p.price; else break; } return v; };
-    const moments = CR.uniq([].concat(...series.map((s) => s.map((p) => CR.day(p.t))))).sort();
-    const out = [];
+    const items = pickProducts(D, opt.category).map((p) => Object.entries((D.history || {})[p.id] || {}).filter(([shop]) => !opt.shop || shop === opt.shop).map(([, points]) => points)).filter((x) => x.length);
+    if (!items.length) return [];
+    const days = CR.uniq([].concat(...items.map((shops) => [].concat(...shops.map((l) => l.map((p) => CR.day(p.from))))), CR.day(D.now))).sort();
+    const ratio = (shops, a, b) => {
+      const both = shops.map((l) => [CR.pointAt(l, a), CR.pointAt(l, b)]).filter((x) => x[0] && x[1] && x[0].av === 'in_stock' && x[1].av === 'in_stock');
+      return both.length ? Math.min(...both.map((x) => x[1].price)) / Math.min(...both.map((x) => x[0].price)) : null;
+    };
     let value = 100, prev = null;
-    moments.concat(CR.day(D.now)).filter((d, i, a) => a.indexOf(d) === i).forEach((day) => {
+    return days.map((day) => {
       const t = CR.ms(day + 'T23:59');
       if (prev !== null) {
-        const ratios = series.map((s) => [at(s, prev), at(s, t)]).filter((x) => x[0] && x[1]).map((x) => x[1] / x[0]);
-        if (ratios.length) value *= CR.sum(ratios) / ratios.length;
+        const all = items.map((shops) => ratio(shops, prev, t)).filter((r) => r !== null);
+        if (all.length) value *= CR.sum(all) / all.length;
       }
-      out.push({ t: CR.ms(day + 'T12:00'), value: CR.round(value, 2), items: series.filter((s) => at(s, t)).length });
       prev = t;
+      return { t: CR.ms(day + 'T12:00'), value: CR.round(value, 2), items: items.filter((shops) => shops.some((l) => CR.pointAt(l, t))).length };
     });
-    return out;
   };
 
   /** Сколько товаров подешевело и подорожало по дням. */

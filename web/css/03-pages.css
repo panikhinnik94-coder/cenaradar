@@ -20,6 +20,7 @@
 .event-price .small{display:block}
 @media (min-width:900px){.events.two{display:grid;grid-template-columns:1fr 1fr}.events.two .event{border-top:0}.events.two .event:nth-child(n+3){border-top:1px solid var(--rule)}.events.two .event:nth-child(even){border-left:1px solid var(--rule)}}
 @media (max-width:520px){.event{grid-template-columns:24px 1fr}.event-price{grid-column:2;text-align:left;display:flex;gap:4px 12px;flex-wrap:wrap}}
+#yellow{margin:-6px 0 16px}
 .cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 1px 1px 0}
 @media (min-width:860px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cats li{border:1px solid var(--rule);margin:0 -1px -1px 0}

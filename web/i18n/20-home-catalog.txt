@@ -50,6 +50,7 @@ cat.sort = Порядок | Реттеу | Order
 cat.view = Вид списка | Тізім көрінісі | List view
 cat.view.labels = Ценники | Баға белгілері | Price tags
 cat.view.table = Таблица | Кесте | Table
+cat.yellow = Желтым отмечены модели, у которых разница между магазинами больше {v}. | Дүкендер арасындағы айырма {v} асатын модельдер сарымен белгіленген. | Yellow marks models where shops differ by more than {v}.
 cat.save = Сохранить поиск | Іздеуді сақтау | Save this search
 cat.save.name = Название | Атауы | Name
 cat.save.text = Сохраненный поиск появится в личном кабинете вместе со всеми фильтрами. | Сақталған іздеу барлық сүзгілерімен жеке кабинетте пайда болады. | The saved search appears in your account with all its filters.

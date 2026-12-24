@@ -2,6 +2,7 @@
 (function (root) {
   'use strict';
   const CR = root.CR;
+  CR.DEAL = 20;                // желтый ценник: в другом магазине дороже хотя бы на столько процентов
   const AV = ['out_of_stock', 'in_stock', 'preorder', 'unknown'];
 
   /** Собирает удобные указатели по данным сборщика. */

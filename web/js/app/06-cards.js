@@ -4,7 +4,7 @@
   const CR = window.CR, html = CR.html, S = CR.store;
 
   /** Желтым ценником отмечаем заметную разницу: от 10 % между магазинами. */
-  CR.isDeal = (s) => !!s.best && !s.soldOut && !s.outdated && s.pct >= 10;
+  CR.isDeal = (s) => !!s.best && !s.soldOut && !s.outdated && s.pct >= CR.DEAL;
   /** Название магазина для оборота «в ...»: «в Белом Ветре». */
   CR.inShop = (D, id) => (CR.lang === 'ru' && D.shop[id].name_in) || D.shop[id].name;
   CR.shopNames = (D, ids) => ids.map((id) => D.shop[id].name).join(', ');

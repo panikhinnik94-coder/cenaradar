@@ -59,6 +59,8 @@ CR.page((D) => {
     const view = S.data.settings.view === 'table' ? 'table' : 'labels';
     CR.$$('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view));
     CR.$('#found').textContent = CR.t('cat.found', { n: rows.length });
+    CR.$('#yellow').hidden = view === 'table' || !rows.slice(0, limit).some((r) => CR.isDeal(r.s));
+    CR.$('#yellow').textContent = CR.t('cat.yellow', { v: CR.pct(CR.DEAL) });
     CR.put('#results', !rows.length ? CR.empty(CR.t('cat.none')) : html`${view === 'table' ? table() : CR.shelf(D, rows.slice(0, limit).map((r) => r.p))}${rows.length > limit ? html`<p class="center"><button type="button" class="btn line" id="more">${CR.t('do.more')}</button></p>` : ''}`);
     const more = CR.$('#more');
     if (more) more.onclick = () => { limit += 60; results(); };
