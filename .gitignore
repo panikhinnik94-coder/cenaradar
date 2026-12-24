@@ -1,0 +1,6 @@
+dist/
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+data/radar.db-journal

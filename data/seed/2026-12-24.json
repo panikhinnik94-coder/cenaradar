@@ -1,0 +1,14 @@
+{"about": "Проверка 10 карточек вручную 24.12.2026 по видимой цене на странице.",
+ "source": "page",
+ "points": [
+  {"product": "iph17", "shop": "technodom", "at": "2026-12-24T15:45:00+05:00", "name": "Смартфон Apple iPhone 17 8/256GB/6.3/48 Black", "price": 589990, "old_price": 633990, "availability": "in_stock"},
+  {"product": "iphair", "shop": "technodom", "at": "2026-12-24T15:45:00+05:00", "name": "Смартфон Apple iPhone Air 12/256GB/6.5/48 Space Black", "price": 599990, "old_price": 648990, "availability": "in_stock"},
+  {"product": "s26", "shop": "technodom", "at": "2026-12-24T15:45:00+05:00", "name": "Смартфон Samsung Galaxy S26 12/256GB/6.3/50 Черный (SM-S942BZKCSKZ)", "price": 499990, "old_price": 617890, "availability": "in_stock"},
+  {"product": "s26fe", "shop": "technodom", "at": "2026-12-24T15:45:00+05:00", "name": "Смартфон Samsung Galaxy S26 FE 8/256/6,7/50 Серый (SM-S741BZKCSKZ)", "price": 459990, "old_price": 489890, "availability": "in_stock"},
+  {"product": "a37", "shop": "technodom", "at": "2026-12-24T15:45:00+05:00", "name": "Смартфон Samsung Galaxy A37 8/256GB/6.7/50, Угольный (SM-A376EZAGSKZ)", "price": 229990, "old_price": 279890, "availability": "in_stock"},
+  {"product": "a18", "shop": "technodom", "at": "2026-12-24T15:45:00+05:00", "name": "Смартфон Samsung Galaxy A18 8/256/6,7/50 Black (SM-A185FZKNSKZ)", "price": 169990, "old_price": 179890, "availability": "in_stock"},
+  {"product": "a07s", "shop": "technodom", "at": "2026-12-24T15:45:00+05:00", "name": "Смартфон GSM Samsung Galaxy A07s 4/128/6,7/50 Black (SM-A077FZKGSKZ)", "price": 89990, "old_price": 99890, "availability": "in_stock"},
+  {"product": "a57", "shop": "sulpak", "at": "2026-12-24T15:45:00+05:00", "name": "Смартфон Samsung Galaxy A57 5G 8/256GB Gray", "price": 279890, "old_price": 339990, "availability": "in_stock"},
+  {"product": "iph17", "shop": "alser", "at": "2026-12-24T15:45:00+05:00", "name": "Смартфон Apple iPhone 17 8/256GB, Black (MG6J4HX/A)", "price": 589990, "availability": "in_stock", "return_days": 14},
+  {"product": "a57", "shop": "shopkz", "at": "2026-12-24T15:45:00+05:00", "name": "Смартфон Samsung Galaxy A57, 8 GB, 256 GB, Awesome Gray (SM-A576B)", "price": 259990, "availability": "in_stock"}
+]}

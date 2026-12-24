@@ -1,0 +1,6 @@
+{
+  "kinds": ["price_down", "in_stock"],
+  "min_drop": 3000,
+  "min_drop_pct": 1,
+  "products": []
+}
