@@ -17,7 +17,7 @@ CREATE TABLE shops (
   id       TEXT PRIMARY KEY,
   name     TEXT NOT NULL,
   site     TEXT NOT NULL,
-  status   TEXT NOT NULL CHECK (status IN ('active', 'paused', 'unsupported')),
+  status   TEXT NOT NULL CHECK (status IN ('active', 'home', 'unsupported')),
   method   TEXT,
   note_ru  TEXT,
   note_kk  TEXT,

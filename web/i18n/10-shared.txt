@@ -1,0 +1,37 @@
+# Общие для нескольких страниц: графики, рейка, лента, уведомления, профиль
+chart.off = нет в наличии | қоймада жоқ | out of stock
+chart.history = История цен: {title} | Баға тарихы: {title} | Price history: {title}
+chart.target = ваша цена | сіздің бағаңыз | your price
+chart.keys = Пунктир: товара не было в наличии. Точка: проверка, которая увидела новую цену. | Үзік сызық: тауар қоймада болмаған. Нүкте: жаңа баға байқалған тексеру. | Dotted line: out of stock. Dot: the check that saw a new price.
+chart.fell = подешевело | арзандады | reduced
+chart.rose = подорожало | қымбаттады | increased
+chart.range = {a} - {b} | {a} - {b} | {a} - {b}
+chart.models = Моделей | Модель саны | Models
+chart.count = {n:model} | {n:model} | {n:model}
+
+rail.best = дешевле всех | ең арзаны | the lowest price
+rail.more = дороже на {v} | {v} қымбат | {v} more
+rail.label = Цены в магазинах: {title} | Дүкендердегі баға: {title} | Prices in shops: {title}
+rail.thousand = {v} тыс. | {v} мың | {v}k
+
+event.price_down = Подешевел в {shop} | {shop} дүкенінде арзандады | Reduced at {shop}
+event.price_up = Подорожал в {shop} | {shop} дүкенінде қымбаттады | Increased at {shop}
+event.in_stock = Снова в наличии в {shop} | {shop} дүкенінде қайта пайда болды | Back in stock at {shop}
+event.gone = Закончился в {shop} | {shop} дүкенінде таусылды | Sold out at {shop}
+event.new = Появился в {shop} | {shop} дүкенінде пайда болды | First seen at {shop}
+
+alert.hit = {title}: цена опустилась до {price}, это не выше вашей | {title}: баға {price} дейін түсті, бұл сіздің бағаңыздан жоғары емес | {title}: the price is down to {price}, at or below yours
+alert.price_down = {title}: в {shop} теперь {price} вместо {was} | {title}: {shop} дүкенінде енді {was} орнына {price} | {title}: now {price} instead of {was} at {shop}
+alert.in_stock = {title}: снова в наличии в {shop} за {price} | {title}: {shop} дүкенінде қайта бар, бағасы {price} | {title}: back in stock at {shop} for {price}
+alert.many = По отслеживаемым товарам {n:alert} | Бақылаудағы тауарлар бойынша {n:alert} | {n:alert} about watched products
+alert.many.short = Есть новости по отслеживаемым товарам | Бақылаудағы тауарлар бойынша жаңалық бар | There is news about watched products
+
+lock.title = Профиль закрыт паролем | Профиль құпиясөзбен жабылған | The profile is locked
+lock.text = Введите пароль профиля «{name}», чтобы открыть избранное, корзину и отслеживание. | Таңдаулыларды, себетті және бақылауды ашу үшін «{name}» профилінің құпиясөзін енгізіңіз. | Enter the password of «{name}» to open favourites, the basket and watched products.
+lock.password = Пароль | Құпиясөз | Password
+lock.wrong = Пароль не подошел. Попробуйте еще раз. | Құпиясөз сәйкес келмеді. Қайталап көріңіз. | That password did not work. Try again.
+store.fail = Не удалось сохранить изменения в браузере | Өзгерістерді браузерде сақтау мүмкін болмады | The browser could not save the changes
+
+share.title = Поделиться страницей | Бетпен бөлісу | Share this page
+share.qr = QR-код со ссылкой на страницу | Бет сілтемесі бар QR-код | QR code with a link to this page
+share.link = Ссылка | Сілтеме | Link

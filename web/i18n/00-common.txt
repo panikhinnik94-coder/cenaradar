@@ -1,0 +1,179 @@
+# Строки интерфейса: ключ = русский | казахский | английский
+# {имя} заменяется значением, {n:единица} числом со словом в нужной форме.
+brand.name = ЦенаРадар | ЦенаРадар | CenaRadar
+skip = Перейти к содержанию | Мазмұнға өту | Skip to content
+
+nav.label = Основные разделы | Негізгі бөлімдер | Main sections
+nav.short = Быстрые разделы | Жылдам бөлімдер | Quick sections
+nav.home = Главная | Басты бет | Home
+nav.catalog = Каталог | Каталог | Catalogue
+nav.changes = Изменения цен | Баға өзгерістері | Price changes
+nav.pick = Подбор | Таңдау | Finder
+nav.basket = Корзина | Себет | Basket
+nav.analytics = Аналитика | Аналитика | Analytics
+nav.compare = Сравнение моделей | Модельдерді салыстыру | Compare models
+nav.shops = Магазины | Дүкендер | Shops
+nav.database = База данных | Дерекқор | Database
+nav.api = API и выгрузки | API және жүктеулер | API and downloads
+nav.sources = Откуда цены | Баға қайдан алынады | Where prices come from
+nav.admin = Управление | Басқару | Admin
+nav.watch = Отслеживаемые товары | Бақылаудағы тауарлар | Watched products
+nav.watch.short = Слежу | Бақылау | Watching
+nav.cabinet = Личный кабинет | Жеке кабинет | My account
+nav.more = Еще | Тағы | More
+
+lang.label = Язык сайта | Сайт тілі | Site language
+theme.label = Светлая или темная тема | Ашық немесе қараңғы тақырып | Light or dark theme
+
+foot.nav = Все разделы | Барлық бөлімдер | All sections
+foot.about = Сравнивает цены на одну и ту же модель в магазинах Казахстана, хранит историю и показывает, когда цена действительно снизилась. Мы не продаем товары и не получаем процент с покупок. | Бір модельдің Қазақстан дүкендеріндегі бағасын салыстырады, тарихын сақтайды және бағаның шынымен қашан төмендегенін көрсетеді. Біз тауар сатпаймыз және сатып алудан пайыз алмаймыз. | Compares prices for the same model in shops across Kazakhstan, keeps the history and shows when a price really dropped. We do not sell anything and earn nothing from purchases.
+foot.updated = Последняя проверка цен: | Бағалар соңғы тексерілген уақыт: | Prices last checked:
+foot.feed = Лента RSS | RSS таспасы | RSS feed
+foot.code = Исходный код | Бастапқы код | Source code
+feed.title = ЦенаРадар: изменения цен | ЦенаРадар: баға өзгерістері | CenaRadar: price changes
+
+find.button = Найти модель | Модель іздеу | Find a model
+find.title = Поиск | Іздеу | Search
+find.placeholder = Например, айфон 17 или galaxy a57 | Мысалы, iphone 17 немесе galaxy a57 | For example, iphone 17 or galaxy a57
+find.empty = Ничего не нашлось. Проверьте название или откройте каталог. | Ештеңе табылмады. Атауын тексеріңіз немесе каталогты ашыңыз. | Nothing found. Check the name or open the catalogue.
+find.recent = Вы недавно смотрели | Жақында қарағандарыңыз | Recently viewed
+find.sections = Разделы | Бөлімдер | Sections
+find.all = Показать все результаты в каталоге | Барлық нәтижені каталогтан көрсету | Show all results in the catalogue
+find.keys = Стрелки выбирают строку, Enter открывает, Esc закрывает | Бағыттауыш пернелер таңдайды, Enter ашады, Esc жабады | Arrow keys select, Enter opens, Esc closes
+
+# Единицы и формы слов
+unit.product = товар;товара;товаров | тауар | product;products
+unit.model = модель;модели;моделей | модель | model;models
+unit.offer = предложение;предложения;предложений | ұсыныс | offer;offers
+unit.shop = магазин;магазина;магазинов | дүкен | shop;shops
+unit.inshop = магазине;магазинах;магазинах | дүкенде | shop;shops
+unit.day = день;дня;дней | күн | day;days
+unit.month = месяц;месяца;месяцев | ай | month;months
+unit.hour = час;часа;часов | сағат | hour;hours
+unit.minute = минуту;минуты;минут | минут | minute;minutes
+unit.check = проверка;проверки;проверок | тексеру | check;checks
+unit.change = изменение;изменения;изменений | өзгеріс | change;changes
+unit.price = цена;цены;цен | баға | price;prices
+unit.row = строка;строки;строк | жол | row;rows
+unit.result = результат;результата;результатов | нәтиже | result;results
+unit.purchase = покупка;покупки;покупок | сатып алу | purchase;purchases
+unit.spec = характеристика;характеристики;характеристик | сипаттама | spec;specs
+unit.brand = бренд;бренда;брендов | бренд | brand;brands
+unit.run = запуск;запуска;запусков | іске қосу | run;runs
+unit.request = заявка;заявки;заявок | өтінім | request;requests
+unit.alert = уведомление;уведомления;уведомлений | хабарлама | alert;alerts
+unit.inch = {v}″ | {v}″ | {v}″
+unit.hz = {v} Гц | {v} Гц | {v} Hz
+unit.gb = {v} ГБ | {v} ГБ | {v} GB
+unit.mp = {v} Мп | {v} Мп | {v} MP
+unit.mah = {v} мА·ч | {v} мА·сағ | {v} mAh
+unit.mm = {v} мм | {v} мм | {v} mm
+unit.g = {v} г | {v} г | {v} g
+unit.kg = {v} кг | {v} кг | {v} kg
+unit.h = {v} ч | {v} сағ | {v} h
+unit.w = {v} Вт | {v} Вт | {v} W
+yes = есть | бар | yes
+no = нет | жоқ | no
+from = от {v} | {v} бастап | from {v}
+
+date.months = янв;фев;мар;апр;мая;июн;июл;авг;сен;окт;ноя;дек | қаң;ақп;нау;сәу;мам;мау;шіл;там;қыр;қаз;қар;жел | Jan;Feb;Mar;Apr;May;Jun;Jul;Aug;Sep;Oct;Nov;Dec
+date.long = января;февраля;марта;апреля;мая;июня;июля;августа;сентября;октября;ноября;декабря | қаңтар;ақпан;наурыз;сәуір;мамыр;маусым;шілде;тамыз;қыркүйек;қазан;қараша;желтоқсан | January;February;March;April;May;June;July;August;September;October;November;December
+date.at = {d}, {t} | {d}, {t} | {d}, {t}
+date.now = только что | жаңа ғана | just now
+date.minutes = {n:minute} назад | {n:minute} бұрын | {n:minute} ago
+date.hours = {n:hour} назад | {n:hour} бұрын | {n:hour} ago
+date.days = {n:day} назад | {n:day} бұрын | {n:day} ago
+date.today = Сегодня | Бүгін | Today
+date.yesterday = Вчера | Кеше | Yesterday
+
+# Состояния предложений
+av.in_stock = В наличии | Қоймада бар | In stock
+av.out_of_stock = Нет в наличии | Қоймада жоқ | Out of stock
+av.preorder = Под заказ | Тапсырыспен | On order
+av.unknown = Наличие не указано | Қолда бары көрсетілмеген | Availability not stated
+offer.stale = Не подтвердилась с {d} | {d} бастап расталмаған | Not confirmed since {d}
+offer.checked = Проверено {ago} | {ago} тексерілді | Checked {ago}
+offer.go = В магазин | Дүкенге өту | Open shop
+offer.old = раньше {v} | бұрын {v} | was {v}
+status.ok = Цена получена | Баға алынды | Price received
+status.mismatch = На странице другая модель | Бетте басқа модель | Different model on the page
+status.noprice = Цены на странице нет | Бетте баға жоқ | No price on the page
+status.robots = Магазин запретил автоматическую проверку | Дүкен автоматты тексеруге тыйым салған | The shop does not allow automatic checks
+status.suspect = Резкий скачок цены, ждем второй проверки | Баға күрт өзгерді, екінші тексеруді күтеміз | Sharp jump, waiting for a second check
+status.http = Страница не открылась (код {v}) | Бет ашылмады (код {v}) | The page did not open (code {v})
+status.error = Не удалось загрузить страницу | Бетті жүктеу мүмкін болмады | The page could not be loaded
+status.new = Еще не проверялось | Әлі тексерілмеген | Not checked yet
+
+table.product = Товар | Тауар | Product
+table.shop = Магазин | Дүкен | Shop
+table.price = Цена | Баға | Price
+table.stock = Наличие | Қолда бары | Availability
+table.date = Дата | Күні | Date
+table.time = Время | Уақыты | Time
+table.change = Изменение | Өзгеріс | Change
+table.was = Было | Бұрын | Was
+table.now = Стало | Қазір | Now
+table.checked = Проверено | Тексерілді | Checked
+table.best = Лучшая цена | Ең төмен баға | Best price
+table.spread = Разница | Айырма | Difference
+
+# Кнопки и сообщения
+do.close = Закрыть | Жабу | Close
+do.save = Сохранить | Сақтау | Save
+do.cancel = Отмена | Бас тарту | Cancel
+do.delete = Удалить | Жою | Delete
+do.undo = Вернуть | Қайтару | Undo
+do.add = Добавить | Қосу | Add
+do.open = Открыть | Ашу | Open
+do.copy = Скопировать | Көшіру | Copy
+do.copied = Скопировано | Көшірілді | Copied
+do.copyfail = Скопировать не получилось. Выделите текст и скопируйте вручную. | Көшіру мүмкін болмады. Мәтінді белгілеп, қолмен көшіріңіз. | Copying did not work. Select the text and copy it yourself.
+do.reset = Сбросить | Тазарту | Reset
+do.show = Показать | Көрсету | Show
+do.table = Показать таблицей | Кестемен көрсету | Show as a table
+do.chart = Показать графиком | Графикпен көрсету | Show as a chart
+do.download = Скачать | Жүктеп алу | Download
+do.print = Распечатать | Басып шығару | Print
+do.share = Поделиться | Бөлісу | Share
+do.more = Показать еще | Тағы көрсету | Show more
+do.retry = Повторить | Қайталау | Try again
+do.edit = Изменить | Өзгерту | Edit
+
+fav.add = В избранное | Таңдаулыға қосу | Add to favourites
+fav.remove = Убрать из избранного | Таңдаулыдан алып тастау | Remove from favourites
+fav.added = Добавлено в избранное | Таңдаулыға қосылды | Added to favourites
+fav.removed = Убрано из избранного | Таңдаулыдан алынды | Removed from favourites
+cmp.add = Сравнить | Салыстыру | Compare
+cmp.remove = Убрать из сравнения | Салыстырудан алып тастау | Remove from comparison
+cmp.added = Добавлено к сравнению | Салыстыруға қосылды | Added to comparison
+cmp.full = В сравнении уже четыре модели. Уберите одну, чтобы добавить эту. | Салыстыруда төрт модель бар. Мұны қосу үшін біреуін алып тастаңыз. | The comparison already has four models. Remove one to add this.
+cmp.open = Открыть сравнение | Салыстыруды ашу | Open comparison
+basket.add = В корзину | Себетке салу | Add to basket
+basket.added = Добавлено в корзину | Себетке салынды | Added to basket
+basket.open = Открыть корзину | Себетті ашу | Open basket
+
+banner.demo = Демонстрационный режим: история цен за полгода выдумана, чтобы показать графики целиком. Настоящие цены вернутся, когда вы его выключите. | Көрсету режимі: графиктерді толық көрсету үшін жарты жылдық баға тарихы ойдан шығарылған. Режимді өшірсеңіз, нақты бағалар қайтады. | Demo mode: half a year of price history is invented to show the charts in full. Turn it off to see real prices again.
+banner.demo.off = Выключить | Өшіру | Turn off
+banner.stale = Цены давно не обновлялись: последняя удачная проверка была {ago}. Перед покупкой сверьте цену на сайте магазина. | Бағалар көптен бері жаңартылмаған: соңғы сәтті тексеру {ago} болды. Сатып алмас бұрын бағаны дүкен сайтынан тексеріңіз. | Prices have not been updated for a while: the last successful check was {ago}. Check the price on the shop's site before buying.
+banner.offline = Нет подключения к интернету. Показаны цены, сохраненные {ago}. | Интернет байланысы жоқ. {ago} сақталған бағалар көрсетілген. | You are offline. Showing prices saved {ago}.
+banner.locked = Профиль «{name}» закрыт паролем. Избранное, корзина и отслеживание появятся, когда вы его откроете. | «{name}» профилі құпиясөзбен жабылған. Таңдаулылар, себет және бақылау профиль ашылғанда көрінеді. | The profile «{name}» is locked with a password. Favourites, basket and watched products appear once you unlock it.
+banner.unlock = Ввести пароль | Құпиясөзді енгізу | Enter password
+banner.memory = Браузер не разрешил хранить данные, поэтому избранное и корзина исчезнут, когда вы закроете вкладку. | Браузер деректерді сақтауға рұқсат бермеді, сондықтан қойындыны жапқанда таңдаулылар мен себет жоғалады. | The browser does not allow storing data, so favourites and the basket disappear when you close the tab.
+error.data = Не загрузились данные о ценах. Обновите страницу. | Баға деректері жүктелмеді. Бетті жаңартыңыз. | Price data did not load. Refresh the page.
+error.page = На странице произошла ошибка: {v} | Бетте қате шықты: {v} | Something went wrong on the page: {v}
+
+sort.save = Сначала с большой разницей цен | Алдымен баға айырмасы үлкен | Biggest price difference first
+sort.cheap = Сначала дешевле | Алдымен арзаны | Cheapest first
+sort.dear = Сначала дороже | Алдымен қымбаты | Most expensive first
+sort.drop = Сначала недавно подешевевшие | Алдымен жақында арзандағаны | Recently reduced first
+sort.new = Сначала новые в каталоге | Алдымен каталогтағы жаңалары | Newest in the catalogue first
+sort.name = По названию | Атауы бойынша | By name
+
+label.at = в {shop} | {shop} дүкенінде | at {shop}
+label.in = {n:shop} | {n:shop} | {n:shop}
+label.spread = разница {v} | айырма {v} | difference {v}
+label.same = цена везде одинаковая | баға барлық жерде бірдей | same price everywhere
+label.one = есть в одном магазине | бір дүкенде бар | sold in one shop
+label.out = нет в наличии | қоймада жоқ | out of stock
+label.none = Цены пока нет | Баға әзірге жоқ | No price yet
+label.tied = в {n:inshop} | {n:inshop} | at {n:inshop}

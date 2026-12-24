@@ -9,7 +9,7 @@ SELECT o.id AS offer_id, o.product_id, p.title AS product, b.name AS brand, p.ca
   JOIN products AS p ON p.id = o.product_id
   JOIN brands   AS b ON b.id = p.brand_id
   JOIN shops    AS s ON s.id = o.shop_id
- WHERE o.active = 1 AND p.active = 1 AND s.status = 'active' AND o.price IS NOT NULL;
+ WHERE o.active = 1 AND p.active = 1 AND s.status <> 'unsupported' AND o.price IS NOT NULL;
 
 -- Лучшая цена и разброс по каждому товару: только свежие предложения в наличии
 CREATE VIEW v_best_prices AS

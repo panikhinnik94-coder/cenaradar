@@ -1,0 +1,33 @@
+<header class="top">
+<div class="wrap top-in">
+<a class="logo" href="{{root}}index.html"><img src="{{base}}assets/img/favicon.svg" alt="" width="34" height="34"><span>{{t brand.name}}</span></a>
+<nav class="nav" aria-label="{{t nav.label}}">
+<a href="{{root}}catalog.html" data-nav="catalog">{{t nav.catalog}}</a>
+<a href="{{root}}changes.html" data-nav="changes">{{t nav.changes}}</a>
+<a href="{{root}}pick.html" data-nav="pick">{{t nav.pick}}</a>
+<a href="{{root}}basket.html" data-nav="basket">{{t nav.basket}}<span class="count" data-count="basket" hidden></span></a>
+<a href="{{root}}analytics.html" data-nav="analytics">{{t nav.analytics}}</a>
+<div class="menu" data-menu>
+<button type="button" class="nav-more" aria-expanded="false" aria-controls="menu-more">{{t nav.more}}{{icon down}}</button>
+<ul id="menu-more" hidden>
+<li><a href="{{root}}compare.html" data-nav="compare">{{icon scales}}{{t nav.compare}}<span class="count" data-count="compare" hidden></span></a></li>
+<li><a href="{{root}}shops.html" data-nav="shops">{{icon store}}{{t nav.shops}}</a></li>
+<li><a href="{{root}}database.html" data-nav="database">{{icon base}}{{t nav.database}}</a></li>
+<li><a href="{{root}}api.html" data-nav="api">{{icon code}}{{t nav.api}}</a></li>
+<li><a href="{{root}}sources.html" data-nav="sources">{{icon info}}{{t nav.sources}}</a></li>
+<li><a href="{{root}}admin.html" data-nav="admin">{{icon gear}}{{t nav.admin}}</a></li>
+</ul>
+</div>
+</nav>
+<div class="top-tools">
+<button type="button" class="find" data-open="search" aria-keyshortcuts="Control+K">{{icon search}}<span>{{t find.button}}</span><kbd>Ctrl K</kbd></button>
+<div class="menu" data-menu>
+<button type="button" class="tool" aria-expanded="false" aria-controls="menu-lang" aria-label="{{t lang.label}}">{{icon globe}}<span class="tool-text">{{lang_short}}</span></button>
+<ul id="menu-lang" class="menu-right" hidden>{{switch}}</ul>
+</div>
+<button type="button" class="tool" id="theme" aria-label="{{t theme.label}}">{{icon moon}}</button>
+<a class="tool" href="{{root}}watch.html" data-nav="watch" aria-label="{{t nav.watch}}">{{icon bell}}<span class="count" data-count="watch" hidden></span></a>
+<a class="tool" href="{{root}}cabinet.html" data-nav="cabinet" aria-label="{{t nav.cabinet}}">{{icon user}}<span class="tool-text" data-user></span></a>
+</div>
+</div>
+</header>

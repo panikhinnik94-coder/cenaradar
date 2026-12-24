@@ -1,0 +1,39 @@
+<footer class="foot">
+<div class="wrap foot-in">
+<div class="foot-about">
+<p class="foot-name">{{t brand.name}}</p>
+<p>{{t foot.about}}</p>
+<p>{{t foot.updated}} <span data-updated></span></p>
+</div>
+<nav aria-label="{{t foot.nav}}">
+<ul>
+<li><a href="{{root}}catalog.html">{{t nav.catalog}}</a></li>
+<li><a href="{{root}}changes.html">{{t nav.changes}}</a></li>
+<li><a href="{{root}}compare.html">{{t nav.compare}}</a></li>
+<li><a href="{{root}}pick.html">{{t nav.pick}}</a></li>
+<li><a href="{{root}}basket.html">{{t nav.basket}}</a></li>
+</ul>
+<ul>
+<li><a href="{{root}}analytics.html">{{t nav.analytics}}</a></li>
+<li><a href="{{root}}shops.html">{{t nav.shops}}</a></li>
+<li><a href="{{root}}database.html">{{t nav.database}}</a></li>
+<li><a href="{{root}}api.html">{{t nav.api}}</a></li>
+<li><a href="{{base}}feed.xml">{{t foot.feed}}</a></li>
+</ul>
+<ul>
+<li><a href="{{root}}watch.html">{{t nav.watch}}</a></li>
+<li><a href="{{root}}cabinet.html">{{t nav.cabinet}}</a></li>
+<li><a href="{{root}}sources.html">{{t nav.sources}}</a></li>
+<li><a href="{{root}}admin.html">{{t nav.admin}}</a></li>
+<li><a href="{{repo}}">{{t foot.code}}</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+<nav class="tabs" aria-label="{{t nav.short}}">
+<a href="{{root}}index.html" data-nav="home">{{icon home}}<span>{{t nav.home}}</span></a>
+<a href="{{root}}catalog.html" data-nav="catalog">{{icon labels}}<span>{{t nav.catalog}}</span></a>
+<a href="{{root}}watch.html" data-nav="watch">{{icon bell}}<span>{{t nav.watch.short}}</span><span class="count" data-count="watch" hidden></span></a>
+<a href="{{root}}basket.html" data-nav="basket">{{icon basket}}<span>{{t nav.basket}}</span><span class="count" data-count="basket" hidden></span></a>
+<button type="button" data-open="sections">{{icon menu}}<span>{{t nav.more}}</span></button>
+</nav>
