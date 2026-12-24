@@ -73,6 +73,13 @@ class Browser(unittest.TestCase):
             page.wait_for_timeout(50)
         self.fail('не дождались: ' + condition)
 
+    def until(self, happened, seconds=8):
+        for _ in range(seconds * 20):
+            if happened():
+                return
+            self.page.wait_for_timeout(50)
+        self.fail('не дождались события')
+
     def go(self, path, page=None):
         page = page or self.page
         page.goto(self.base + path)
@@ -173,6 +180,15 @@ class Browser(unittest.TestCase):
         self.assertEqual(self.data()['watch'], {})
         self.page.click('.toast button')
         self.assertIn('iph17', self.data()['watch'])
+
+    def test_leaving_the_page_at_once_loses_nothing(self):
+        self.go('index.html')
+        for path in ('p/iph17.html', 'p/a57.html', 'p/s26u.html'):
+            self.go(path)
+            self.page.evaluate("document.querySelector('.actions [data-fav]').click(); location.href = '../cabinet.html'")
+            self.page.wait_for_url('**/cabinet.html')
+            self.wait('!!(window.CR && CR.D)')
+        self.assertEqual(sorted(self.data()['favorites']), ['a57', 'iph17', 's26u'])
 
     def test_basket_and_link(self):
         self.go('p/iph17.html')
@@ -369,7 +385,7 @@ class Browser(unittest.TestCase):
         self.page.click('#login .btn')
         self.page.wait_for_selector('#logout')
         self.page.click('#do-build')
-        self.page.wait_for_selector('.toast')
+        self.until(lambda: [c for c in calls if c[0] == 'POST'])
         self.assertIn('/actions/workflows/site.yml/dispatches', [c for c in calls if c[0] == 'POST'][0][1])
         self.page.click('#tab-requests')
         self.page.click('[data-take]')

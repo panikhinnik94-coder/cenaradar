@@ -21,6 +21,7 @@
     const tx = db.transaction(store, mode), req = fn(tx.objectStore(store));
     tx.oncomplete = () => resolve(req && req.result);
     tx.onerror = tx.onabort = () => reject(tx.error);
+    if (mode === 'readwrite' && tx.commit) tx.commit();   // не ждем ответа: человек мог уже уйти со страницы
   });
   const local = {
     read: () => { try { return JSON.parse(localStorage.getItem('cr:store')) || { profiles: {}, meta: {} }; } catch (e) { return { profiles: {}, meta: {} }; } },
