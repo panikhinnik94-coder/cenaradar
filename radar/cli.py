@@ -6,6 +6,7 @@
   collect   обойти магазины и записать цены
   rates     загрузить официальные курсы валют
   discover  найти недостающие ссылки по картам сайтов магазинов
+  probe     проверить, можно ли подключить магазин или страницу товара (--url)
   notify    отправить снижения цен в Telegram-канал
   build     собрать сайт в папку dist
   serve     собрать сайт и открыть его на http://localhost:8000
@@ -19,7 +20,7 @@ import json
 import os
 import sys
 
-from . import __version__, catalog, collect, db, discover, notify, rates, site
+from . import __version__, catalog, collect, db, discover, notify, probe, rates, site
 from .fetcher import Fetcher
 
 ROOT = site.ROOT
@@ -92,6 +93,18 @@ def cmd_discover(args):
                         lambda: discover.MapFetcher(user_agent(), args.delay), args.shop, args.product)
 
 
+def cmd_probe(args):
+    import urllib.parse
+    good = 0
+    for url in args.url or []:
+        fetcher = discover.MapFetcher(user_agent(), args.delay)
+        if urllib.parse.urlsplit(url).path.strip('/'):
+            good += probe.card(fetcher, url) is not None
+        else:
+            good += probe.shop(fetcher, url) > 0
+    return 0 if good else 1
+
+
 def cmd_notify(args):
     with open(path('config', 'alerts.json'), encoding='utf-8') as f:
         notify.run(open_db(args), json.load(f), settings()['url'])
@@ -135,6 +148,7 @@ def main(argv=None):
     parser.add_argument('--db', default=path('data', 'radar.db'), help='файл базы данных')
     parser.add_argument('--shop', action='append', help='только этот магазин (можно указать несколько раз)')
     parser.add_argument('--product', action='append', help='только этот товар')
+    parser.add_argument('--url', action='append', help='адрес магазина или карточки для команды probe')
     parser.add_argument('--source', default='manual', help='откуда запущен сбор, попадает в журнал')
     parser.add_argument('--delay', type=float, default=3.0, help='пауза между запросами к одному сайту, с')
     parser.add_argument('--out', default=path('dist'), help='папка готового сайта')
