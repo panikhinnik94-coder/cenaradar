@@ -15,7 +15,7 @@ SUSPICIOUS_DROP = 0.45      # новая цена ниже 45 % прежней: 
 SUSPICIOUS_RISE = 2.2
 
 
-def plan(con, only=None, home=False):
+def plan(con, only=None, home=False, new=False):
     """Какие карточки проверять: {магазин: [предложение, ...]}.
 
     Некоторые магазины отвечают домашнему интернету, но не серверам GitHub. У них статус home,
@@ -27,7 +27,8 @@ def plan(con, only=None, home=False):
     for r in con.execute("SELECT o.id, o.product_id, o.shop_id, o.url FROM offers o "
                          "JOIN products p ON p.id = o.product_id JOIN shops s ON s.id = o.shop_id "
                          "WHERE o.active = 1 AND p.active = 1 AND (s.status = ? OR (? AND s.status <> 'unsupported')) "
-                         "ORDER BY o.shop_id, o.product_id", ('home' if home else 'active', bool(only))):
+                         'AND (NOT ? OR o.checked_at IS NULL) ORDER BY o.shop_id, o.product_id',
+                         ('home' if home else 'active', bool(only), new)):
         if only and r['shop_id'] not in only:
             continue
         w = words.get(r['product_id'], {'must': [], 'never': []})
@@ -109,9 +110,9 @@ def save_failure(con, run_id, offer_id, at, status, detail):
     con.execute('INSERT OR REPLACE INTO run_errors VALUES (?,?,?,?)', (run_id, offer_id, status, detail))
 
 
-def collect(con, only=None, source='manual', make_fetcher=Fetcher, clock=db.now, log=print, home=False):
+def collect(con, only=None, source='manual', make_fetcher=Fetcher, clock=db.now, log=print, home=False, new=False):
     """Полный обход. Возвращает итоги запуска."""
-    tasks = plan(con, only, home)
+    tasks = plan(con, only, home, new)
     run_id = start_run(con, source, clock())
     con.commit()
     results = queue.Queue()

@@ -94,7 +94,6 @@ av.unknown = Наличие не указано | Қолда бары көрсе
 offer.stale = Не подтвердилась с {d} | {d} бастап расталмаған | Not confirmed since {d}
 offer.checked = Проверено {ago} | {ago} тексерілді | Checked {ago}
 offer.go = В магазин | Дүкенге өту | Open shop
-offer.old = раньше {v} | бұрын {v} | was {v}
 status.ok = Цена получена | Баға алынды | Price received
 status.mismatch = На странице другая модель | Бетте басқа модель | Different model on the page
 status.noprice = Цены на странице нет | Бетте баға жоқ | No price on the page
@@ -110,11 +109,7 @@ table.price = Цена | Баға | Price
 table.stock = Наличие | Қолда бары | Availability
 table.date = Дата | Күні | Date
 table.time = Время | Уақыты | Time
-table.change = Изменение | Өзгеріс | Change
-table.was = Было | Бұрын | Was
-table.now = Стало | Қазір | Now
 table.checked = Проверено | Тексерілді | Checked
-table.best = Лучшая цена | Ең төмен баға | Best price
 table.spread = Разница | Айырма | Difference
 
 # Кнопки и сообщения
@@ -128,16 +123,11 @@ do.open = Открыть | Ашу | Open
 do.copy = Скопировать | Көшіру | Copy
 do.copied = Скопировано | Көшірілді | Copied
 do.copyfail = Скопировать не получилось. Выделите текст и скопируйте вручную. | Көшіру мүмкін болмады. Мәтінді белгілеп, қолмен көшіріңіз. | Copying did not work. Select the text and copy it yourself.
-do.reset = Сбросить | Тазарту | Reset
 do.show = Показать | Көрсету | Show
 do.table = Показать таблицей | Кестемен көрсету | Show as a table
 do.chart = Показать графиком | Графикпен көрсету | Show as a chart
-do.download = Скачать | Жүктеп алу | Download
-do.print = Распечатать | Басып шығару | Print
 do.share = Поделиться | Бөлісу | Share
 do.more = Показать еще | Тағы көрсету | Show more
-do.retry = Повторить | Қайталау | Try again
-do.edit = Изменить | Өзгерту | Edit
 
 fav.add = В избранное | Таңдаулыға қосу | Add to favourites
 fav.remove = Убрать из избранного | Таңдаулыдан алып тастау | Remove from favourites

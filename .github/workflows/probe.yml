@@ -1,0 +1,24 @@
+name: Проверка страницы
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Адрес магазина или карточки товара
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  probe:
+    name: Что видит сборщик
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      URL: ${{ inputs.url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: |
+          { echo '```'; python -m radar probe --url "$URL" || true; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"

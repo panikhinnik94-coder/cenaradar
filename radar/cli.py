@@ -7,6 +7,7 @@
   rates     загрузить официальные курсы валют
   discover  найти недостающие ссылки по картам сайтов магазинов
   probe     проверить, можно ли подключить магазин или страницу товара (--url)
+  request   проверить ссылки из заявки посетителя (текст в переменной BODY)
   notify    отправить снижения цен в Telegram-канал
   build     собрать сайт в папку dist
   serve     собрать сайт и открыть его на http://localhost:8000
@@ -20,7 +21,7 @@ import json
 import os
 import sys
 
-from . import __version__, catalog, collect, db, details, discover, notify, probe, rates, site
+from . import __version__, catalog, collect, db, details, discover, notify, probe, rates, request, site
 from .fetcher import Fetcher
 
 ROOT = site.ROOT
@@ -72,10 +73,10 @@ def cmd_check(args):
 
 def cmd_collect(args):
     con = open_db(args)
-    totals = collect.collect(con, args.shop, args.source, home=args.home,
+    totals = collect.collect(con, args.shop, args.source, home=args.home, new=args.new,
                              make_fetcher=lambda: Fetcher(user_agent(), args.delay))
     print('Проверено %(checked)d, получено цен %(ok)d, изменилось %(changed)d, без цены %(failed)d' % totals)
-    return 0 if totals['ok'] or not totals['checked'] else 1
+    return 0 if totals['ok'] or not totals['checked'] or args.new else 1
 
 
 def cmd_rates(args):
@@ -104,6 +105,11 @@ def cmd_probe(args):
         else:
             good += probe.shop(fetcher, url) > 0
     return 0 if good else 1
+
+
+def cmd_request(args):
+    print(request.answer(os.environ.get('BODY', ''), load_catalog()['shops'], lambda: Fetcher(user_agent(), args.delay)))
+    return 0
 
 
 def cmd_notify(args):
@@ -149,6 +155,7 @@ def main(argv=None):
     parser.add_argument('--db', default=path('data', 'radar.db'), help='файл базы данных')
     parser.add_argument('--shop', action='append', help='только этот магазин (можно указать несколько раз)')
     parser.add_argument('--home', action='store_true', help='обойти магазины, которые не отвечают серверам GitHub')
+    parser.add_argument('--new', action='store_true', help='только ссылки, которые еще ни разу не проверялись')
     parser.add_argument('--product', action='append', help='только этот товар')
     parser.add_argument('--dump', help='куда записать все, что нашла команда discover')
     parser.add_argument('--url', action='append', help='адрес магазина или карточки для команды probe')

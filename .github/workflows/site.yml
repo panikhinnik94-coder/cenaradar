@@ -1,0 +1,38 @@
+name: Сборка сайта
+on:
+  push:
+    branches: [main]
+    paths: ['radar/**', 'web/**', 'config/**', data/radar.db, .github/workflows/site.yml]
+  workflow_run:
+    workflows: [Сбор цен]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+  cancel-in-progress: true
+jobs:
+  build:
+    name: Собрать и опубликовать
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main                      # после сбора цен нужна уже обновленная база
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python -m radar build --out dist
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

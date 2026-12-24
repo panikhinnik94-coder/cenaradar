@@ -1,0 +1,51 @@
+name: Сбор цен
+on:
+  schedule:
+    - cron: '17 1,7,13,19 * * *'        # 6:17, 12:17, 18:17 и 0:17 по времени Казахстана
+  workflow_dispatch:
+    inputs:
+      shop:
+        description: Код магазина, если нужен только один (например, technodom)
+        type: string
+        default: ''
+  push:
+    branches: [main]
+    paths: [config/catalog.json, config/shops.json]
+permissions:
+  contents: write
+concurrency:
+  group: collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    name: Обход магазинов
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      SHOP: ${{ inputs.shop }}
+      EVENT: ${{ github.event_name }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Курсы валют
+        run: python -m radar rates
+      - name: Обойти магазины
+        run: |
+          # после правки каталога проверяем только новые ссылки
+          python -m radar collect --source "actions $EVENT" ${SHOP:+--shop "$SHOP"} $([ "$EVENT" = push ] && echo --new)
+      - name: Сообщить о снижениях в Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m radar notify
+      - name: Сохранить базу данных
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/radar.db
+          git diff --cached --quiet && exit 0
+          git commit -m "Цены на $(TZ=Asia/Almaty date '+%d.%m.%Y %H:%M')"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1

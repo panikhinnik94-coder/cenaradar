@@ -1,0 +1,15 @@
+<!--{"title":"db.title","desc":"db.desc","script":"database","nav":"database"}-->
+<div class="wrap">
+<div class="head"><h1>{{t db.h1}}</h1><p>{{t db.lead}}</p></div>
+<div class="sql">
+<aside id="tree" class="tree"></aside>
+<section class="sql-main">
+<div class="sql-bar"><label><span class="sr">{{t db.samples}}</span><select id="samples"></select></label><label><span class="sr">{{t db.history}}</span><select id="recent"></select></label></div>
+<label class="sr" for="sql">{{t db.query}}</label>
+<textarea id="sql" class="code" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="row sql-actions"><button type="button" class="btn" id="run" disabled>{{icon play}}{{t db.run}}</button><kbd class="no-touch">Ctrl Enter</kbd><button type="button" class="btn bare" id="share">{{icon share}}{{t db.share}}</button><a class="btn line push" id="download" href="{{base}}data/radar.db" download>{{icon load}}<span></span></a></div>
+<div id="out" role="status" aria-live="polite"></div>
+</section>
+</div>
+<section class="block"><h2>{{t db.er.h}}</h2><p class="soft">{{t db.er.text}}</p><div class="sheet"><div class="scroll" id="er"></div></div></section>
+</div>

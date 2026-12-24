@@ -10,7 +10,6 @@ product.saving = Самый дорогой магазин просит на {v} 
 product.saving.none = Во всех магазинах, где есть товар, цена одинаковая. | Тауар бар барлық дүкенде баға бірдей. | Every shop that has it asks the same price.
 product.saving.one = Сейчас товар есть только в одном магазине. | Қазір тауар тек бір дүкенде бар. | Only one shop has it right now.
 product.goto = Открыть в {shop} | {shop} дүкенінде ашу | Open at {shop}
-product.rail.h = Цены на рейке | Сөредегі бағалар | Prices on the rail
 product.offers.h = Предложения магазинов | Дүкендердің ұсыныстары | Shop offers
 product.offers.return = Возврат {n:day} | Қайтару {n:day} | Returns within {n:day}
 product.offers.failed = Последняя проверка: {v} | Соңғы тексеру: {v} | Last check: {v}

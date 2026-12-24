@@ -11,7 +11,7 @@ class Schema(unittest.TestCase):
     def test_migrations_run_once(self):
         con = make_db(self)
         self.assertEqual(db.migrate(con), [])
-        self.assertEqual(con.execute('SELECT count(*) FROM schema_migrations').fetchone()[0], 3)
+        self.assertEqual(con.execute('SELECT count(*) FROM schema_migrations').fetchone()[0], 4)
 
     def test_constraints(self):
         con = make_db(self)

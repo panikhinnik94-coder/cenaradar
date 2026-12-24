@@ -1,0 +1,27 @@
+name: Тесты
+on:
+  push:
+    branches: [main]
+    paths-ignore: [data/radar.db]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    name: Python и JavaScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Каталог
+        run: python -m radar check
+      - name: Сборщик, база и выгрузка
+        run: python -m unittest discover -s tests -t . -v
+      - name: Логика сайта
+        run: node --test web/tests/*.test.js

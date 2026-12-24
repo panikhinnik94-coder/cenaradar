@@ -1,0 +1,38 @@
+name: Поиск ссылок
+on:
+  workflow_dispatch:
+    inputs:
+      product:
+        description: Код модели, если нужна только одна
+        type: string
+        default: ''
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: discover
+jobs:
+  discover:
+    name: Карты сайтов магазинов
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      PRODUCT: ${{ inputs.product }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python -m radar discover ${PRODUCT:+--product "$PRODUCT"}
+      - run: python -m radar check
+      - name: Сохранить каталог
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add config/catalog.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Каталог: найденные ссылки"
+          git pull --rebase origin main && git push origin HEAD:main
+          gh workflow run collect.yml        # новые ссылки сразу получат цены

@@ -134,6 +134,7 @@ def build_assets(out, strings):
         paths['t-' + lang] = asset(out, 't-' + lang, 'js', 'window.CR_T=' + export.compact(table) + ';\n')
     for folder in ('fonts', 'img', 'vendor'):
         shutil.copytree(os.path.join(WEB, folder), os.path.join(out, 'assets', folder), dirs_exist_ok=True)
+    shutil.copytree(os.path.join(WEB, 'js', 'workers'), os.path.join(out, 'assets', 'workers'), dirs_exist_ok=True)
     return paths
 
 
@@ -241,7 +242,7 @@ def build(con, out, site, log=print):
                    {'extra_head': product_extra(site, product, offers, shops, b, lang, tpl), 'og_type': 'product',
                     'body_attrs': ' data-product="%s"' % product['id'], 'product_title': html.escape(title),
                     'noscript': noscript_table(offers, shops, export.money, tpl.text, lang)})
-        render('product.html', 'product.html', lang, tpl.text('product.unknown', lang), tpl.text('product.unknown', lang),
+        render('product.html', 'product.html', lang, tpl.text('product.unknown', lang), tpl.text('product.unknown.text', lang),
                {'robots': 'noindex', 'product_title': '', 'noscript': ''})
 
     build_data(con, out, site, data)

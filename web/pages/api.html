@@ -1,0 +1,16 @@
+<!--{"title":"api.title","desc":"api.desc","script":"api","nav":"api"}-->
+<div class="wrap">
+<div class="head"><h1>{{t api.h1}}</h1><p>{{t api.lead}}</p></div>
+<section><h2 class="block-title">{{t api.json.h}}</h2><div id="list"></div></section>
+<div class="grid2 block">
+<section><h2>{{t api.code.h}}</h2><p class="soft" style="margin:8px 0 16px">{{t api.code.text}}</p><div class="seg" role="group" id="langs"></div><pre class="code codebox" id="code"></pre><button type="button" class="btn line small" id="copy">{{icon copy}}{{t api.code.copy}}</button></section>
+<section><h2>{{t api.files.h}}</h2><p class="soft" style="margin:8px 0 16px">{{t api.files.csv}}</p><ul class="rows sheet">
+<li><span>{{t api.files.prices}}</span><a class="btn line small" href="{{base}}data/prices.csv" download>{{icon load}}CSV</a></li>
+<li><span>{{t api.files.history}}</span><a class="btn line small" href="{{base}}data/history.csv" download>{{icon load}}CSV</a></li>
+<li><span>{{t api.files.changes}}</span><a class="btn line small" href="{{base}}data/changes.csv" download>{{icon load}}CSV</a></li>
+<li><span>{{t api.files.db}}</span><a class="btn line small" href="{{base}}data/radar.db" download>{{icon load}}SQLite</a></li>
+<li><span>{{t api.files.feed}}</span><a class="btn line small" href="{{base}}feed.xml">{{icon feed}}RSS</a></li>
+</ul>
+<h2 style="margin:36px 0 14px">{{t api.rules.h}}</h2><ul class="marks"><li>{{t api.rules.1}}</li><li>{{t api.rules.2}}</li></ul></section>
+</div>
+</div>

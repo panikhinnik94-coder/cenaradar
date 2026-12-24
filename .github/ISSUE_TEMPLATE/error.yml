@@ -1,0 +1,17 @@
+name: Сообщить об ошибке
+description: Неверная цена, не та модель или что-то не работает
+labels: [ошибка]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Адрес страницы
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Что не так
+      placeholder: Например, на сайте магазина цена другая
+    validations:
+      required: true

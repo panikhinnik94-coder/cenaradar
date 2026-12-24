@@ -1,0 +1,27 @@
+name: Предложить модель
+description: Добавить в каталог технику, которой в нем нет
+title: 'Заявка: '
+labels: [заявка]
+body:
+  - type: markdown
+    attributes:
+      value: Укажите точное название модели и хотя бы одну ссылку на магазин. Ссылки проверятся автоматически, ответ появится здесь же.
+  - type: input
+    id: title
+    attributes:
+      label: Название модели
+      placeholder: Apple iPhone 17, 256 ГБ
+    validations:
+      required: true
+  - type: textarea
+    id: urls
+    attributes:
+      label: Ссылки на магазины
+      description: По одной в строке. Подходят Technodom, Белый Ветер, Evrika, iSpace, ITMag, Sulpak и Alser.
+      placeholder: https://www.technodom.kz/p/...
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Что еще стоит знать

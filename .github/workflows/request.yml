@@ -1,0 +1,28 @@
+name: Проверка заявки
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    name: Проверить ссылки посетителя
+    if: contains(github.event.issue.labels.*.name, 'заявка')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Открыть ссылки
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: python -m radar request > answer.md
+      - name: Ответить в заявке
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          GH_REPO: ${{ github.repository }}
+        run: gh issue comment "$NUMBER" --body-file answer.md
